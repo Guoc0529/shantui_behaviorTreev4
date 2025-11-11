@@ -1,0 +1,76 @@
+# 自主装载机器人配置文件
+# 料仓和料斗位置配置
+
+# 料仓位置配置（适配 shuju::cangdou.cang）
+cang:
+  1:
+    x: 10.0
+    y: 10.0
+    z: 0.0
+    yaw: 0.0
+  2:
+    x: 15.0
+    y: 15.0
+    z: 0.0
+    yaw: 0.0
+  3:
+    x: 20.0
+    y: 20.0
+    z: 0.0
+    yaw: 0.0
+
+# 料斗位置配置（适配 shuju::cangdou.dou）
+dou:
+  1:
+    x: 5.0
+    y: 5.0
+    z: 0.0
+    yaw: 0.0
+  2:
+    x: 25.0
+    y: 25.0
+    z: 0.0
+    yaw: 0.0
+  3:
+    x: 30.0
+    y: 30.0
+    z: 0.0
+    yaw: 0.0
+
+# 停车点配置
+parking:
+  main_parking:
+    pose:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      yaw: 0.0
+    description: "主停车点"
+    
+  corridor_parking:
+    pose:
+      x: 35.0
+      y: 35.0
+      z: 0.0
+      yaw: 0.0
+    description: "过道停车点"
+
+# 工作参数配置
+work_parameters:
+  # 距离阈值（米）
+  distance_thresholds:
+    raise_arm_distance: 6.0      # 抬大臂距离
+    lower_bucket_distance: 6.0   # 放平铲斗距离
+    start_scoop_distance: 3.0    # 开始铲料距离
+    start_dump_distance: 0.0      # 开始卸料距离
+  
+  # 超时时间（秒）
+  timeouts:
+    navigation_timeout: 300.0     # 导航超时
+    work_device_timeout: 60.0    # 工作装置超时
+    scoop_timeout: 120.0          # 铲料超时
+    
+  # 循环参数
+  loop_parameters:
+    max_task_retries: 3          # 最大重试次数
+    task_check_interval: 1.0     # 任务检查间隔（秒）
