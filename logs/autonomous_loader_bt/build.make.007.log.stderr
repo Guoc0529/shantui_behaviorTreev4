@@ -1,0 +1,12 @@
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp: In member function ‘virtual BT::NodeStatus autonomous_loader_bt::SendNavigationGoalParking::tick()’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1034:11: warning: unused variable ‘state’ [-Wunused-variable]
+ 1034 |     auto& state = GlobalState::getInstance();
+      |           ^~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp: In member function ‘virtual BT::NodeStatus autonomous_loader_bt::WaitForWorkDeviceCompletion::onStart()’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1075:11: warning: unused variable ‘config’ [-Wunused-variable]
+ 1075 |     auto& config = ConfigManager::getInstance();
+      |           ^~~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp: In function ‘void autonomous_loader_bt::RegisterNodes(BT::BehaviorTreeFactory&, ros::NodeHandle&)’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1582:71: warning: unused parameter ‘nh’ [-Wunused-parameter]
+ 1582 | void RegisterNodes(BT::BehaviorTreeFactory& factory, ros::NodeHandle& nh)
+      |                                                      ~~~~~~~~~~~~~~~~~^~

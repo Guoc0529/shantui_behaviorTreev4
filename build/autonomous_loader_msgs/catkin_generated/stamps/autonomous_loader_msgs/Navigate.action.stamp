@@ -1,0 +1,14 @@
+# Goal
+geometry_msgs/PoseStamped target_pose
+float64 xy_tolerance
+float64 yaw_tolerance
+---
+# Result
+bool success
+string message
+geometry_msgs/PoseStamped final_pose
+---
+# Feedback
+float64 distance_to_goal
+string state
+

@@ -1,0 +1,7 @@
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:14:10: fatal error: autonomous_loader_msgs/NavigateAction.h: 没有那个文件或目录
+   14 | #include <autonomous_loader_msgs/NavigateAction.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+make[2]: *** [CMakeFiles/autonomous_loader_bt_lib.dir/build.make:63：CMakeFiles/autonomous_loader_bt_lib.dir/src/loader_bt_nodes.cpp.o] 错误 1
+make[1]: *** [CMakeFiles/Makefile2:1305：CMakeFiles/autonomous_loader_bt_lib.dir/all] 错误 2
+make: *** [Makefile:141：all] 错误 2

@@ -1,0 +1,1 @@
+/home/wh/shantui/behaviorTreev4_ws/devel/.private/autonomous_loader_msgs/share/gennodejs/ros/autonomous_loader_msgs/srv/_index.js

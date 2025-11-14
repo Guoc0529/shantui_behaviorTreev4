@@ -1,0 +1,12 @@
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In member function ‘[01m[Kvirtual BT::NodeStatus autonomous_loader_bt::SendNavigationGoalParking::tick()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1037:11:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kstate[m[K’ [[01;35m[K-Wunused-variable[m[K]
+ 1037 |     auto& [01;35m[Kstate[m[K = GlobalState::getInstance();
+      |           [01;35m[K^~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In member function ‘[01m[Kvirtual BT::NodeStatus autonomous_loader_bt::WaitForWorkDeviceCompletion::onStart()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1078:11:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kconfig[m[K’ [[01;35m[K-Wunused-variable[m[K]
+ 1078 |     auto& [01;35m[Kconfig[m[K = ConfigManager::getInstance();
+      |           [01;35m[K^~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[Kvoid autonomous_loader_bt::RegisterNodes(BT::BehaviorTreeFactory&, ros::NodeHandle&)[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1585:71:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Knh[m[K’ [[01;35m[K-Wunused-parameter[m[K]
+ 1585 | void RegisterNodes(BT::BehaviorTreeFactory& factory, [01;35m[Kros::NodeHandle& nh[m[K)
+      |                                                      [01;35m[K~~~~~~~~~~~~~~~~~^~[m[K

@@ -1,0 +1,13 @@
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[Kstd::vector<int> autonomous_loader_bt::parseFailures(const string&)[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:250:9:[m[K [01;35m[Kwarning: [m[Kthis ‘[01m[Kif[m[K’ clause does not guard... [[01;35m[K-Wmisleading-indentation[m[K]
+  250 |         [01;35m[Kif[m[K(token.empty()) continue; try{ out.push_back(std::stoi(token)); } catch(...){ }
+      |         [01;35m[K^~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:250:37:[m[K [01;36m[Knote: [m[K...this statement, but the latter is misleadingly indented as if it were guarded by the ‘[01m[Kif[m[K’
+  250 |         if(token.empty()) continue; [01;36m[Ktry[m[K{ out.push_back(std::stoi(token)); } catch(...){ }
+      |                                     [01;36m[K^~~[m[K
+/usr/bin/ld: /home/wh/shantui/behaviorTreev4_ws/devel/.private/autonomous_loader_bt/lib/libautonomous_loader_bt_lib.so: undefined reference to `vtable for autonomous_loader_bt::ResetNavigationPlanningSuccess'
+/usr/bin/ld: /home/wh/shantui/behaviorTreev4_ws/devel/.private/autonomous_loader_bt/lib/libautonomous_loader_bt_lib.so: undefined reference to `vtable for autonomous_loader_bt::ResetNavigationArrived'
+collect2: error: ld returned 1 exit status
+make[2]: *** [CMakeFiles/autonomous_loader_bt_node.dir/build.make:122：/home/wh/shantui/behaviorTreev4_ws/devel/.private/autonomous_loader_bt/lib/autonomous_loader_bt/autonomous_loader_bt_node] 错误 1
+make[1]: *** [CMakeFiles/Makefile2:765：CMakeFiles/autonomous_loader_bt_node.dir/all] 错误 2
+make: *** [Makefile:141：all] 错误 2

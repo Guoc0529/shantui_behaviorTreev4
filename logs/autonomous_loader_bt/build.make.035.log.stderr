@@ -1,0 +1,15 @@
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/autonomous_loader_bt_node.cpp:16[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/ros_topic_manager.h:14:10:[m[K [01;31m[Kfatal error: [m[Kmove_base_msgs/MoveBaseAction.h: 没有那个文件或目录
+   14 | #include [01;31m[K<move_base_msgs/MoveBaseAction.h>[m[K
+      |          [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:2[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/ros_topic_manager.h:14:10:[m[K [01;31m[Kfatal error: [m[Kmove_base_msgs/MoveBaseAction.h: 没有那个文件或目录
+   14 | #include [01;31m[K<move_base_msgs/MoveBaseAction.h>[m[K
+      |          [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+compilation terminated.
+compilation terminated.
+make[2]: *** [CMakeFiles/autonomous_loader_bt_node.dir/build.make:63：CMakeFiles/autonomous_loader_bt_node.dir/src/autonomous_loader_bt_node.cpp.o] 错误 1
+make[2]: *** 正在等待未完成的任务....
+make[2]: *** [CMakeFiles/autonomous_loader_bt_node.dir/build.make:76：CMakeFiles/autonomous_loader_bt_node.dir/src/loader_bt_nodes.cpp.o] 错误 1
+make[1]: *** [CMakeFiles/Makefile2:219：CMakeFiles/autonomous_loader_bt_node.dir/all] 错误 2
+make: *** [Makefile:141：all] 错误 2

@@ -1,0 +1,29 @@
+... logging to /home/wh/.ros/log/8592a7c4-c05a-11f0-b7a3-651ea548e4bb/roslaunch-wh-NUC-140742.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/launch/autonomous_loader_bt.launch
+[1mstarted roslaunch server http://wh-NUC:44399/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /autonomous_loader_bt_node/enable_logging: True
+ * /autonomous_loader_bt_node/log_file: autonomous_loader...
+ * /autonomous_loader_bt_node/tree_file: autonomous_loader...
+ * /autonomous_loader_bt_node/tree_loop_rate: 10.0
+ * /rosdistro: noetic
+ * /rosversion: 1.16.0
+
+NODES
+  /
+    autonomous_loader_bt_node (autonomous_loader_bt/autonomous_loader_bt_node)
+
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/launch/autonomous_loader_bt.launch http://localhost:11311
+[1mprocess[autonomous_loader_bt_node-1]: started with pid [140764][0m
+all processes on machine have died, roslaunch will exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

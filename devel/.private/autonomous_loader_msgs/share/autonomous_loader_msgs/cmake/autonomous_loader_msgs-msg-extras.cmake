@@ -1,0 +1,2 @@
+set(autonomous_loader_msgs_MESSAGE_FILES "/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_msgs/msg/TaskCommand.msg;/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_msgs/msg/ScoopPointRequest.msg;/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_msgs/msg/TaskProgress.msg")
+set(autonomous_loader_msgs_SERVICE_FILES "/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_msgs/srv/spadingPose.srv")

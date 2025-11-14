@@ -1,0 +1,1 @@
+/home/wh/shantui/behaviorTreev4_ws/devel/.private/shuju/share/roseus/ros/shuju/manifest.l

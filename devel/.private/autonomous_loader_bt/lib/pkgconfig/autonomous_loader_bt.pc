@@ -1,0 +1,8 @@
+prefix=/home/wh/shantui/behaviorTreev4_ws/devel/.private/autonomous_loader_bt
+
+Name: autonomous_loader_bt
+Description: Description of autonomous_loader_bt
+Version: 1.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: roscpp std_msgs geometry_msgs rosbag actionlib actionlib_msgs move_base_msgs autonomous_loader_msgs shuju

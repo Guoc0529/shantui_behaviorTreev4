@@ -1,0 +1,73 @@
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1580:2: error: #endif without #if
+ 1580 | #endif // end of action-based nodes
+      |  ^~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp: In member function ‘virtual BT::NodeStatus autonomous_loader_bt::SendNavigationGoalParking::tick()’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1037:11: warning: unused variable ‘state’ [-Wunused-variable]
+ 1037 |     auto& state = GlobalState::getInstance();
+      |           ^~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp: In member function ‘virtual BT::NodeStatus autonomous_loader_bt::WaitForWorkDeviceCompletion::onStart()’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1078:11: warning: unused variable ‘config’ [-Wunused-variable]
+ 1078 |     auto& config = ConfigManager::getInstance();
+      |           ^~~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp: At global scope:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1473:75: error: ‘ScoopAction’ is not a member of ‘autonomous_loader_msgs’
+ 1473 | using ScoopClient = actionlib::SimpleActionClient<autonomous_loader_msgs::ScoopAction>;
+      |                                                                           ^~~~~~~~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1473:86: error: template argument 1 is invalid
+ 1473 | using ScoopClient = actionlib::SimpleActionClient<autonomous_loader_msgs::ScoopAction>;
+      |                                                                                      ^
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1474:75: error: ‘DumpAction’ is not a member of ‘autonomous_loader_msgs’
+ 1474 | using DumpClient  = actionlib::SimpleActionClient<autonomous_loader_msgs::DumpAction>;
+      |                                                                           ^~~~~~~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1474:85: error: template argument 1 is invalid
+ 1474 | using DumpClient  = actionlib::SimpleActionClient<autonomous_loader_msgs::DumpAction>;
+      |                                                                                     ^
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1476:1: error: ‘ScoopClient’ does not name a type
+ 1476 | ScoopClient& scoopClient()
+      | ^~~~~~~~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1492:1: error: ‘DumpClient’ does not name a type
+ 1492 | DumpClient& dumpClient()
+      | ^~~~~~~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp: In member function ‘virtual BT::NodeStatus autonomous_loader_bt::ActionScoop::onStart()’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1525:29: error: ‘ScoopGoal’ is not a member of ‘autonomous_loader_msgs’
+ 1525 |     autonomous_loader_msgs::ScoopGoal goal;
+      |                             ^~~~~~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1526:5: error: ‘goal’ was not declared in this scope
+ 1526 |     goal.aggression_level = aggression;
+      |     ^~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1528:20: error: ‘scoopClient’ was not declared in this scope
+ 1528 |     auto& client = scoopClient();
+      |                    ^~~~~~~~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp: In member function ‘virtual BT::NodeStatus autonomous_loader_bt::ActionScoop::onRunning()’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1537:20: error: ‘scoopClient’ was not declared in this scope
+ 1537 |     auto& client = scoopClient();
+      |                    ^~~~~~~~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp: In member function ‘virtual void autonomous_loader_bt::ActionScoop::onHalted()’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1545:9: error: ‘scoopClient’ was not declared in this scope
+ 1545 |         scoopClient().cancelGoal();
+      |         ^~~~~~~~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp: In member function ‘virtual BT::NodeStatus autonomous_loader_bt::ActionDump::onStart()’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1555:29: error: ‘DumpGoal’ is not a member of ‘autonomous_loader_msgs’
+ 1555 |     autonomous_loader_msgs::DumpGoal goal;
+      |                             ^~~~~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1556:5: error: ‘goal’ was not declared in this scope
+ 1556 |     goal.hopper_id = task.hopper_id;
+      |     ^~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1558:20: error: ‘dumpClient’ was not declared in this scope
+ 1558 |     auto& client = dumpClient();
+      |                    ^~~~~~~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp: In member function ‘virtual BT::NodeStatus autonomous_loader_bt::ActionDump::onRunning()’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1567:20: error: ‘dumpClient’ was not declared in this scope
+ 1567 |     auto& client = dumpClient();
+      |                    ^~~~~~~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp: In member function ‘virtual void autonomous_loader_bt::ActionDump::onHalted()’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1575:9: error: ‘dumpClient’ was not declared in this scope
+ 1575 |         dumpClient().cancelGoal();
+      |         ^~~~~~~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp: In function ‘void autonomous_loader_bt::RegisterNodes(BT::BehaviorTreeFactory&, ros::NodeHandle&)’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1584:71: warning: unused parameter ‘nh’ [-Wunused-parameter]
+ 1584 | void RegisterNodes(BT::BehaviorTreeFactory& factory, ros::NodeHandle& nh)
+      |                                                      ~~~~~~~~~~~~~~~~~^~
+make[2]: *** [CMakeFiles/autonomous_loader_bt_lib.dir/build.make:63：CMakeFiles/autonomous_loader_bt_lib.dir/src/loader_bt_nodes.cpp.o] 错误 1
+make[1]: *** [CMakeFiles/Makefile2:1305：CMakeFiles/autonomous_loader_bt_lib.dir/all] 错误 2
+make: *** [Makefile:141：all] 错误 2
