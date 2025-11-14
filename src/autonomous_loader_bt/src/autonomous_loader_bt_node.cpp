@@ -115,7 +115,7 @@ private:
         // 0) 允许通过参数覆盖（便于部署/测试）
         std::string param_path;
         if (nh_.getParam("package_root", param_path) && exists(param_path)) {
-            ROS_WARN("[PATH] Using param(~package_root): %s", param_path.c_str());
+            ROS_INFO("[PATH] Using param(~package_root): %s", param_path.c_str());
             return param_path;
         }
 
@@ -131,7 +131,7 @@ private:
         {
             std::string rospack_path = ros::package::getPath("autonomous_loader_bt");
             if (exists(rospack_path)) {
-                ROS_WARN("[PATH] Using ros::package::getPath(): %s", rospack_path.c_str());
+                ROS_INFO("[PATH] Using ros::package::getPath(): %s", rospack_path.c_str());
                 return rospack_path;
             }
         }
@@ -148,12 +148,12 @@ private:
                     std::string candidate = dir;
                     // 首选典型源码路径
                     if (exists(candidate + "/src/autonomous_loader_bt")) {
-                        ROS_WARN("[PATH] Fallback to discovered src path: %s", (candidate + "/src/autonomous_loader_bt").c_str());
+                        ROS_INFO("[PATH] Fallback to discovered src path: %s", (candidate + "/src/autonomous_loader_bt").c_str());
                         return candidate + "/src/autonomous_loader_bt";
                     }
                     // 其次查找包含 trees/ 与 config/
                     if (exists(candidate + "/trees") && exists(candidate + "/config")) {
-                        ROS_WARN("[PATH] Fallback to discovered package-like path: %s", candidate.c_str());
+                        ROS_INFO("[PATH] Fallback to discovered package-like path: %s", candidate.c_str());
                         return candidate;
                     }
                     // 向上一级
@@ -170,10 +170,10 @@ private:
             if (getcwd(cwd, sizeof(cwd))) {
                 std::string guess = std::string(cwd) + "/src/autonomous_loader_bt";
                 if (exists(guess)) {
-                    ROS_WARN("[PATH] Fallback to CWD/src path: %s", guess.c_str());
+                    ROS_INFO("[PATH] Fallback to CWD/src path: %s", guess.c_str());
                     return guess;
                 }
-                ROS_WARN("[PATH] Fallback to CWD: %s", cwd);
+                ROS_INFO("[PATH] Fallback to CWD: %s", cwd);
                 return std::string(cwd);
             }
         }

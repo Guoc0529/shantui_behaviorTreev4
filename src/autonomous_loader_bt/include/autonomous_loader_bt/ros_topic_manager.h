@@ -52,7 +52,7 @@ public:
         
         ROS_INFO("ROS topic manager initialized");
     }
-
+    
     // ===== Callbacks registration for navigation feedback/result wiring =====
     void setDistanceUpdateCallback(const std::function<void(double)>& cb) { on_distance_update_ = cb; }
     void setPlanningActiveCallback(const std::function<void(bool)>& cb) { on_planning_active_ = cb; }

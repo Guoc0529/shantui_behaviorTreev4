@@ -817,25 +817,22 @@ BT::NodeStatus RequestScoopPoint::tick()
     
     if (topic_manager.requestScoopPoint(pileID, scoop_point))
     {
-        // 判断是否为(0,0)
         const double x = scoop_point.pose.position.x;
         const double y = scoop_point.pose.position.y;
-        if (std::abs(x) < 1e-3 && std::abs(y) < 1e-3)
+
+        if (std::abs(x) > 1e-3 || std::abs(y) > 1e-3)
         {
-            // (0,0) → 使用料仓中心（后续到达中心后再触发点云积累+再次请求）
-            geometry_msgs::PoseStamped bin_center = config.getBinCenter(current_task.bin_id);
-            state.setScoopPoint(bin_center);
-            ROS_INFO("Scoop point is (0,0). Use bin center: (%.2f, %.2f)", 
-                     bin_center.pose.position.x, bin_center.pose.position.y);
-        }
-        else
-        {
-            // 有效点：按规则x-3m，y不变
+            // 非(0,0)：按规则x-3m
             scoop_point.pose.position.x -= 3.0;
-            state.setScoopPoint(scoop_point);
             ROS_INFO("Scoop point adjusted to (x-3m): (%.2f, %.2f)", 
                      scoop_point.pose.position.x, scoop_point.pose.position.y);
         }
+        else
+        {
+            ROS_INFO("Scoop point is (0,0), wait for BT zero-case handling");
+        }
+
+        state.setScoopPoint(scoop_point);
         return BT::NodeStatus::SUCCESS;
     }
     else
