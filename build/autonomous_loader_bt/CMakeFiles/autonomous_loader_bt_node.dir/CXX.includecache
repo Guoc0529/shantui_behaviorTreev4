@@ -175,11 +175,7 @@ std_msgs/String.h
 -
 std_msgs/Bool.h
 -
-std_msgs/Float64.h
--
 std_msgs/Int8.h
--
-geometry_msgs/PoseStamped.h
 -
 cstdlib
 -

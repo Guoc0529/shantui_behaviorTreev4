@@ -5,9 +5,7 @@
 #include <behaviortree_cpp/loggers/bt_file_logger_v2.h>
 #include <std_msgs/String.h>
 #include <std_msgs/Bool.h>
-#include <std_msgs/Float64.h>
 #include <std_msgs/Int8.h>
-#include <geometry_msgs/PoseStamped.h>
 #include <cstdlib>
 #include <unistd.h>
 #include <cmath>
@@ -200,10 +198,7 @@ private:
         // 发布者
         status_pub_ = nh_.advertise<std_msgs::String>("state_machine/status", 10);
         workstate_pub_ = nh_.advertise<std_msgs::Int8>("workstate", 10);
-        raise_arm_pub_ = nh_.advertise<std_msgs::Bool>("work_device/raise_arm", 10);
-        lower_bucket_pub_ = nh_.advertise<std_msgs::Bool>("work_device/lower_bucket", 10);
-        start_scoop_pub_ = nh_.advertise<std_msgs::Bool>("scoop/start_scoop", 10);
-        navigation_goal_pub_ = nh_.advertise<geometry_msgs::PoseStamped>("navigation/goal", 10);
+        // 仅保留暂停导航（如仍需）；导航目标改用 /move_base action
         navigation_pause_pub_ = nh_.advertise<std_msgs::Bool>("navigation/pause", 10);
         
         // 订阅者
@@ -367,74 +362,7 @@ private:
         ROS_INFO("Received end task command: %s", msg->data ? "yes" : "no");
     }
 
-    void workDeviceCompletedCallback(const std_msgs::Bool::ConstPtr& msg)
-    {
-        auto& state = autonomous_loader_bt::GlobalState::getInstance();
-        state.setWorkDeviceCompleted(msg->data);
-        ROS_INFO("Work device task completion status: %s", msg->data ? "completed" : "not completed");
-    }
-
-    void armRaisedCallback(const std_msgs::Bool::ConstPtr& msg)
-    {
-        if (msg->data) {
-            ROS_INFO("Received arm raised completion acknowledgment");
-            auto& state = autonomous_loader_bt::GlobalState::getInstance();
-            state.setArmRaisedAck(true);
-            state.setWorkDeviceCompleted(true);
-        }
-    }
-
-    void bucketLoweredCallback(const std_msgs::Bool::ConstPtr& msg)
-    {
-        if (msg->data) {
-            ROS_INFO("Received bucket lowered completion acknowledgment");
-            auto& state = autonomous_loader_bt::GlobalState::getInstance();
-            state.setBucketLoweredAck(true);
-            state.setWorkDeviceCompleted(true);
-        }
-    }
-
-    void scoopCompletedCallback(const std_msgs::Bool::ConstPtr& msg)
-    {
-        auto& state = autonomous_loader_bt::GlobalState::getInstance();
-        bool previous = state.isScoopCompleted();
-        state.setScoopCompleted(msg->data);
-        if (previous != msg->data) {
-            ROS_INFO("Scoop task completion status: %s", msg->data ? "completed" : "not completed");
-        }
-    }
-
-    void navigationPlanningSuccessCallback(const std_msgs::Bool::ConstPtr& msg)
-    {
-        auto& state = autonomous_loader_bt::GlobalState::getInstance();
-        state.setNavigationPlanningSuccess(msg->data);
-        ROS_INFO("Navigation path planning status: %s", msg->data ? "success" : "failed");
-    }
-
-    void navigationArrivedCallback(const std_msgs::Bool::ConstPtr& msg)
-    {
-        auto& state = autonomous_loader_bt::GlobalState::getInstance();
-        state.setNavigationArrived(msg->data);
-        ROS_INFO("Navigation arrival status: %s", msg->data ? "arrived" : "not arrived");
-    }
-
-    void distanceToGoalCallback(const std_msgs::Float64::ConstPtr& msg)
-    {
-        auto& state = autonomous_loader_bt::GlobalState::getInstance();
-        double previous = state.getDistanceToGoal();
-        state.setDistanceToGoal(msg->data);
-
-        // 仅当距离发生明显变化时才记录日志，避免刷屏
-        if (std::fabs(previous - msg->data) >= 0.1) {
-            ROS_INFO("Distance to goal updated: %.2f meters", msg->data);
-        }
-    }
-
-    void currentPoseCallback(const geometry_msgs::PoseStamped::ConstPtr& msg)
-    {
-        auto& state = autonomous_loader_bt::GlobalState::getInstance();
-        state.setCurrentPose(*msg);
-    }
+    // Deprecated callbacks removed (parameter-server protocol and /move_base action are used)
 
     // Service callback: receive task from scheduler and respond
     bool taskServiceCallback(shuju::cangdou::Request& req, shuju::cangdou::Response& res)
@@ -473,24 +401,12 @@ private:
     // ROS发布者
     ros::Publisher status_pub_;
     ros::Publisher workstate_pub_;
-    ros::Publisher raise_arm_pub_;
-    ros::Publisher lower_bucket_pub_;
-    ros::Publisher start_scoop_pub_;
-    ros::Publisher navigation_goal_pub_;
     ros::Publisher navigation_pause_pub_;
     
     // ROS订阅者
     ros::Subscriber start_task_sub_;
     ros::Subscriber pause_task_sub_;
     ros::Subscriber end_task_sub_;
-    ros::Subscriber work_device_completed_sub_;
-    ros::Subscriber arm_raised_sub_;
-    ros::Subscriber bucket_lowered_sub_;
-    ros::Subscriber scoop_completed_sub_;
-    ros::Subscriber navigation_planning_success_sub_;
-    ros::Subscriber navigation_arrived_sub_;
-    ros::Subscriber distance_to_goal_sub_;
-    ros::Subscriber current_pose_sub_;
     
     // 服务端
     ros::ServiceServer task_service_;
