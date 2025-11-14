@@ -59,18 +59,20 @@ parking:
 work_parameters:
   # 距离阈值（米）
   distance_thresholds:
-    raise_arm_distance: 6.0      # 抬大臂距离
-    lower_bucket_distance: 6.0   # 放平铲斗距离
-    start_scoop_distance: 3.0    # 开始铲料距离
-    start_dump_distance: 0.0      # 开始卸料距离
+    raise_arm_distance: 7.0       # 抬大臂距离（卸料前）
+    lower_bucket_distance: 3.0    # 放平铲斗距离（铲料前）
+    dump_guard_distance: 4.0      # 卸料前守护距离（若<=4m仍未抬臂完成则失败）
+    start_scoop_distance: 3.0     # 开始铲料距离（保留，如需要）
+    start_dump_distance: 0.0      # 开始卸料距离（到点）
   
   # 超时时间（秒）
   timeouts:
     navigation_timeout: 300.0     # 导航超时
-    work_device_timeout: 60.0    # 工作装置超时
-    scoop_timeout: 120.0          # 铲料超时
+    work_device_timeout: 60.0     # 工作装置超时
+    scoop_timeout: 120.0          # 铲料/卸料超时
+    accumulation_timeout: 120.0   # 点云积累/计算超时
     
   # 循环参数
   loop_parameters:
-    max_task_retries: 3          # 最大重试次数
-    task_check_interval: 1.0     # 任务检查间隔（秒）
+    max_task_retries: 3           # 最大重试次数
+    task_check_interval: 1.0      # 任务检查间隔（秒）

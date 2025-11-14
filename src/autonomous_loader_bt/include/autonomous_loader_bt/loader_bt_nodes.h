@@ -374,6 +374,76 @@ public:
 
 // ========== 动作节点 ==========
 
+// 设置 ArmBucketState 参数
+class SetArmBucketState : public BT::SyncActionNode
+{
+public:
+    SetArmBucketState(const std::string& name, const BT::NodeConfiguration& config)
+        : BT::SyncActionNode(name, config) {}
+
+    static BT::PortsList providedPorts()
+    {
+        return { BT::InputPort<int>("code", "ArmBucketState code") };
+    }
+
+    BT::NodeStatus tick() override;
+};
+
+// 等待 ArmBucketState 完成 (==10) 或失败(<0)
+class WaitForArmBucketCompletion : public BT::StatefulActionNode
+{
+public:
+    WaitForArmBucketCompletion(const std::string& name, const BT::NodeConfiguration& config)
+        : BT::StatefulActionNode(name, config) {}
+
+    static BT::PortsList providedPorts()
+    {
+        return { BT::InputPort<double>("timeout_s", 0.0, "timeout seconds, 0=use config") };
+    }
+
+    BT::NodeStatus onStart() override;
+    BT::NodeStatus onRunning() override;
+    void onHalted() override;
+private:
+    ros::Time start_time_;
+    double timeout_s_ = 0.0;
+};
+
+// 设置 PointAccumulation=1
+class SetPointAccumulationStart : public BT::SyncActionNode
+{
+public:
+    SetPointAccumulationStart(const std::string& name, const BT::NodeConfiguration& config)
+        : BT::SyncActionNode(name, config) {}
+
+    static BT::PortsList providedPorts()
+    {
+        return {};
+    }
+
+    BT::NodeStatus tick() override;
+};
+
+// 等待 PointAccumulation==10 或 ==-1
+class WaitForPointAccumulationDone : public BT::StatefulActionNode
+{
+public:
+    WaitForPointAccumulationDone(const std::string& name, const BT::NodeConfiguration& config)
+        : BT::StatefulActionNode(name, config) {}
+
+    static BT::PortsList providedPorts()
+    {
+        return { BT::InputPort<double>("timeout_s", 0.0, "timeout seconds, 0=use config") };
+    }
+
+    BT::NodeStatus onStart() override;
+    BT::NodeStatus onRunning() override;
+    void onHalted() override;
+private:
+    ros::Time start_time_;
+    double timeout_s_ = 0.0;
+};
+
 // 发送抬大臂指令
 class SendRaiseArmCommand : public BT::SyncActionNode
 {

@@ -621,6 +621,102 @@ BT::NodeStatus CheckForNextCycle::tick()
 
 // ========== 动作节点实现 ==========
 
+BT::NodeStatus SetArmBucketState::tick()
+{
+    int code;
+    if (!getInput("code", code)) {
+        ROS_ERROR("SetArmBucketState: missing input 'code'");
+        return BT::NodeStatus::FAILURE;
+    }
+    auto& tm = ROSTopicManager::getInstance();
+    tm.setParam<int>("ArmBucketState", code);
+    ROS_INFO("[PARAM] Set ArmBucketState=%d", code);
+    return BT::NodeStatus::SUCCESS;
+}
+
+BT::NodeStatus WaitForArmBucketCompletion::onStart()
+{
+    // read timeout from port, fallback to config
+    if (!getInput("timeout_s", timeout_s_) || timeout_s_ <= 0.0) {
+        auto& cfg = ConfigManager::getInstance();
+        timeout_s_ = cfg.getTimeout("work_device_timeout");
+    }
+    start_time_ = ros::Time::now();
+    ROS_INFO("Waiting ArmBucketState completion (timeout=%.1fs)", timeout_s_);
+    return BT::NodeStatus::RUNNING;
+}
+
+BT::NodeStatus WaitForArmBucketCompletion::onRunning()
+{
+    int value = 0;
+    ros::NodeHandle nh("~");
+    if (nh.getParam("ArmBucketState", value)) {
+        if (value == 10) {
+            ROS_INFO("ArmBucketState completion detected (=10)");
+            return BT::NodeStatus::SUCCESS;
+        }
+        if (value < 0) {
+            ROS_ERROR("ArmBucketState failure detected (%d)", value);
+            return BT::NodeStatus::FAILURE;
+        }
+    }
+    if ((ros::Time::now() - start_time_).toSec() > timeout_s_) {
+        ROS_ERROR("WaitForArmBucketCompletion timeout after %.1fs", timeout_s_);
+        return BT::NodeStatus::FAILURE;
+    }
+    return BT::NodeStatus::RUNNING;
+}
+
+void WaitForArmBucketCompletion::onHalted()
+{
+    ROS_INFO("WaitForArmBucketCompletion halted");
+}
+
+BT::NodeStatus SetPointAccumulationStart::tick()
+{
+    ros::NodeHandle nh("~");
+    nh.setParam("PointAccumulation", 1);
+    ROS_INFO("[PARAM] Set PointAccumulation=1 (start accumulation)");
+    return BT::NodeStatus::SUCCESS;
+}
+
+BT::NodeStatus WaitForPointAccumulationDone::onStart()
+{
+    if (!getInput("timeout_s", timeout_s_) || timeout_s_ <= 0.0) {
+        auto& cfg = ConfigManager::getInstance();
+        timeout_s_ = cfg.getTimeout("accumulation_timeout");
+    }
+    start_time_ = ros::Time::now();
+    ROS_INFO("Waiting PointAccumulation done (timeout=%.1fs)", timeout_s_);
+    return BT::NodeStatus::RUNNING;
+}
+
+BT::NodeStatus WaitForPointAccumulationDone::onRunning()
+{
+    int value = 0;
+    ros::NodeHandle nh("~");
+    if (nh.getParam("PointAccumulation", value)) {
+        if (value == 10) {
+            ROS_INFO("PointAccumulation completion detected (=10)");
+            return BT::NodeStatus::SUCCESS;
+        }
+        if (value < 0) {
+            ROS_ERROR("PointAccumulation failure detected (%d)", value);
+            return BT::NodeStatus::FAILURE;
+        }
+    }
+    if ((ros::Time::now() - start_time_).toSec() > timeout_s_) {
+        ROS_ERROR("WaitForPointAccumulationDone timeout after %.1fs", timeout_s_);
+        return BT::NodeStatus::FAILURE;
+    }
+    return BT::NodeStatus::RUNNING;
+}
+
+void WaitForPointAccumulationDone::onHalted()
+{
+    ROS_INFO("WaitForPointAccumulationDone halted");
+}
+
 BT::NodeStatus SendRaiseArmCommand::tick()
 {
     ROS_INFO("[STEP 1] Raise Arm - Sending raise arm command to work device module");
@@ -717,15 +813,29 @@ BT::NodeStatus RequestScoopPoint::tick()
     // 通过ROS Service调用获取铲料点
     geometry_msgs::PoseStamped scoop_point;
     auto& topic_manager = ROSTopicManager::getInstance();
+    auto& config = ConfigManager::getInstance();
     
     if (topic_manager.requestScoopPoint(pileID, scoop_point))
     {
-        // Successfully obtained scoop point
-        state.setScoopPoint(scoop_point);
-        
-        ROS_INFO("Successfully obtained scoop point location: (%.2f, %.2f)", 
-                 scoop_point.pose.position.x, scoop_point.pose.position.y);
-        
+        // 判断是否为(0,0)
+        const double x = scoop_point.pose.position.x;
+        const double y = scoop_point.pose.position.y;
+        if (std::abs(x) < 1e-3 && std::abs(y) < 1e-3)
+        {
+            // (0,0) → 使用料仓中心（后续到达中心后再触发点云积累+再次请求）
+            geometry_msgs::PoseStamped bin_center = config.getBinCenter(current_task.bin_id);
+            state.setScoopPoint(bin_center);
+            ROS_INFO("Scoop point is (0,0). Use bin center: (%.2f, %.2f)", 
+                     bin_center.pose.position.x, bin_center.pose.position.y);
+        }
+        else
+        {
+            // 有效点：按规则x-3m，y不变
+            scoop_point.pose.position.x -= 3.0;
+            state.setScoopPoint(scoop_point);
+            ROS_INFO("Scoop point adjusted to (x-3m): (%.2f, %.2f)", 
+                     scoop_point.pose.position.x, scoop_point.pose.position.y);
+        }
         return BT::NodeStatus::SUCCESS;
     }
     else
@@ -733,21 +843,11 @@ BT::NodeStatus RequestScoopPoint::tick()
         // Service call failed, use default location based on bin_id
         ROS_WARN("Service call failed, using default scoop point location");
         
-        // Calculate default scoop point based on bin_id (add 0.5 offset from bin center)
-        auto& config = ConfigManager::getInstance();
         geometry_msgs::PoseStamped bin_center = config.getBinCenter(current_task.bin_id);
+        state.setScoopPoint(bin_center);
         
-        scoop_point.header.frame_id = "map";
-        scoop_point.header.stamp = ros::Time::now();
-        scoop_point.pose.position.x = bin_center.pose.position.x + 0.5;
-        scoop_point.pose.position.y = bin_center.pose.position.y + 0.5;
-        scoop_point.pose.position.z = 0.0;
-        scoop_point.pose.orientation.w = 1.0;
-        
-        state.setScoopPoint(scoop_point);
-        
-        ROS_INFO("Using default scoop point location: (%.2f, %.2f) for bin %d", 
-                 scoop_point.pose.position.x, scoop_point.pose.position.y, current_task.bin_id);
+        ROS_INFO("Using bin center as fallback scoop point: (%.2f, %.2f) for bin %d", 
+                 bin_center.pose.position.x, bin_center.pose.position.y, current_task.bin_id);
         
         return BT::NodeStatus::SUCCESS;  // Continue workflow even if service failed
     }
@@ -769,7 +869,7 @@ BT::NodeStatus SendNavigationGoalBinCenter::tick()
     
     // 发布导航目标
     auto& topic_manager = ROSTopicManager::getInstance();
-    topic_manager.publishNavigationGoal(bin_center);
+    topic_manager.sendMoveBaseGoal(bin_center);
     
     // 注意：距离重置由导航模块负责，在发送导航目标时设置初始距离
     // 不要在这里重置距离，避免与导航模块的距离更新产生竞争
@@ -792,7 +892,7 @@ BT::NodeStatus SendNavigationGoalScoopPoint::tick()
     
     // 发布导航目标
     auto& topic_manager = ROSTopicManager::getInstance();
-    topic_manager.publishNavigationGoal(scoop_point);
+    topic_manager.sendMoveBaseGoal(scoop_point);
     
     // 注意：距离重置由导航模块负责，在发送导航目标时设置初始距离
     // 不要在这里重置距离，避免与导航模块的距离更新产生竞争
@@ -821,7 +921,7 @@ BT::NodeStatus SendNavigationGoalHopper::tick()
     
     // 发布导航目标
     auto& topic_manager = ROSTopicManager::getInstance();
-    topic_manager.publishNavigationGoal(hopper_pose);
+    topic_manager.sendMoveBaseGoal(hopper_pose);
     
     // 注意：距离重置由导航模块负责，在发送导航目标时设置初始距离
     // 不要在这里重置距离，避免与导航模块的距离更新产生竞争
@@ -844,7 +944,7 @@ BT::NodeStatus SendNavigationGoalParking::tick()
     
     // 发布导航目标
     auto& topic_manager = ROSTopicManager::getInstance();
-    topic_manager.publishNavigationGoal(parking_pose);
+    topic_manager.sendMoveBaseGoal(parking_pose);
     
     // Simulate navigation planning success
     auto& state = GlobalState::getInstance();
@@ -1100,10 +1200,17 @@ void RegisterNodes(BT::BehaviorTreeFactory& factory, ros::NodeHandle& nh)
     factory.registerNodeType<CheckArmRaisedAck>("CheckArmRaisedAck");
     factory.registerNodeType<CheckBucketLoweredAck>("CheckBucketLoweredAck");
     
-    // 注册动作节点
+    // 注册动作节点（新增参数协议节点）
+    factory.registerNodeType<SetArmBucketState>("SetArmBucketState");
+    factory.registerNodeType<WaitForArmBucketCompletion>("WaitForArmBucketCompletion");
+    factory.registerNodeType<SetPointAccumulationStart>("SetPointAccumulationStart");
+    factory.registerNodeType<WaitForPointAccumulationDone>("WaitForPointAccumulationDone");
+
+    // 兼容旧节点（BT中将不再使用，但保留注册不影响）
     factory.registerNodeType<SendRaiseArmCommand>("SendRaiseArmCommand");
     factory.registerNodeType<SendLowerBucketCommand>("SendLowerBucketCommand");
     factory.registerNodeType<SendScoopCommand>("SendScoopCommand");
+    
     factory.registerNodeType<RequestScoopPoint>("RequestScoopPoint");
     factory.registerNodeType<SendNavigationGoalBinCenter>("SendNavigationGoalBinCenter");
     factory.registerNodeType<SendNavigationGoalScoopPoint>("SendNavigationGoalScoopPoint");

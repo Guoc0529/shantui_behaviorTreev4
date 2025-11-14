@@ -58,6 +58,20 @@ public:
         auto& topic_manager = autonomous_loader_bt::ROSTopicManager::getInstance();
         topic_manager.initialize(nh_);
 
+        // Wire action feedback to GlobalState
+        topic_manager.setDistanceUpdateCallback([](double dist){
+            auto& st = autonomous_loader_bt::GlobalState::getInstance();
+            st.setDistanceToGoal(dist);
+        });
+        topic_manager.setPlanningActiveCallback([](bool active){
+            auto& st = autonomous_loader_bt::GlobalState::getInstance();
+            st.setNavigationPlanningSuccess(active);
+        });
+        topic_manager.setArrivalCallback([](bool arrived){
+            auto& st = autonomous_loader_bt::GlobalState::getInstance();
+            st.setNavigationArrived(arrived);
+        });
+
         // 创建BehaviorTree工厂
         BT::BehaviorTreeFactory factory;
 
@@ -98,26 +112,77 @@ private:
      * 这避免了使用 ros::package::getPath() (可能导致堆损坏)     */
     std::string getPackagePath()
     {
-        // 1. 从 CMake 宏获取路径
-        // XSTR(AUTONOMOUS_LOADER_BT_PATH) 会将宏转换为C字符串
-        // 例如: "/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt"
-        std::string path = XSTR(AUTONOMOUS_LOADER_BT_PATH);
+        auto exists = [](const std::string& p){ return !p.empty() && access(p.c_str(), F_OK) == 0; };
 
-        // 2. （重要）验证路径是否为空或未定义
-        if (path.empty() || path == "AUTONOMOUS_LOADER_BT_PATH") {
-            // 如果 CMake 配置失败，这将防止静默错误
-            throw std::runtime_error("AUTONOMOUS_LOADER_BT_PATH 未在 CMake 中正确设置!");
+        // 0) 允许通过参数覆盖（便于部署/测试）
+        std::string param_path;
+        if (nh_.getParam("package_root", param_path) && exists(param_path)) {
+            ROS_WARN("[PATH] Using param(~package_root): %s", param_path.c_str());
+            return param_path;
         }
 
-        // 3. （可选）验证路径是否真的存在
-        if (access(path.c_str(), F_OK) != 0) {
-            // 如果路径不存在，发出警告或抛出错误
-            // (这不应该发生，除非您在编译后移动了文件)
-            throw std::runtime_error("Package path " + path + " not found!");
+        // 1) 编译期注入路径
+        {
+            std::string macro_path = XSTR(AUTONOMOUS_LOADER_BT_PATH);
+            if (!macro_path.empty() && macro_path != "AUTONOMOUS_LOADER_BT_PATH" && exists(macro_path)) {
+                return macro_path;
+            }
         }
 
-        // 4. 返回在编译时确定的正确路径
-        return path;
+        // 2) rospack 查询
+        {
+            std::string rospack_path = ros::package::getPath("autonomous_loader_bt");
+            if (exists(rospack_path)) {
+                ROS_WARN("[PATH] Using ros::package::getPath(): %s", rospack_path.c_str());
+                return rospack_path;
+            }
+        }
+
+        // 3) 从可执行程序路径向上搜索包含 trees/ 与 config/ 的目录
+        {
+            char exe_buf[4096] = {0};
+            ssize_t n = readlink("/proc/self/exe", exe_buf, sizeof(exe_buf)-1);
+            if (n > 0) {
+                std::string exe_path(exe_buf);
+                // 去掉文件名，向上爬若干层
+                auto dir = exe_path.substr(0, exe_path.find_last_of('/'));
+                for (int i = 0; i < 8 && !dir.empty(); ++i) {
+                    std::string candidate = dir;
+                    // 首选典型源码路径
+                    if (exists(candidate + "/src/autonomous_loader_bt")) {
+                        ROS_WARN("[PATH] Fallback to discovered src path: %s", (candidate + "/src/autonomous_loader_bt").c_str());
+                        return candidate + "/src/autonomous_loader_bt";
+                    }
+                    // 其次查找包含 trees/ 与 config/
+                    if (exists(candidate + "/trees") && exists(candidate + "/config")) {
+                        ROS_WARN("[PATH] Fallback to discovered package-like path: %s", candidate.c_str());
+                        return candidate;
+                    }
+                    // 向上一级
+                    auto pos = dir.find_last_of('/');
+                    if (pos == std::string::npos) break;
+                    dir = dir.substr(0, pos);
+                }
+            }
+        }
+
+        // 4) 最后尝试 CWD/src/autonomous_loader_bt 或 CWD
+        {
+            char cwd[4096] = {0};
+            if (getcwd(cwd, sizeof(cwd))) {
+                std::string guess = std::string(cwd) + "/src/autonomous_loader_bt";
+                if (exists(guess)) {
+                    ROS_WARN("[PATH] Fallback to CWD/src path: %s", guess.c_str());
+                    return guess;
+                }
+                ROS_WARN("[PATH] Fallback to CWD: %s", cwd);
+                return std::string(cwd);
+            }
+        }
+
+        // 理论不应到此，仍返回当前目录
+        ROS_ERROR("[PATH] Unable to resolve package path; using '.'");
+        return std::string(".");
     }
     
     void loadConfigFile(const std::string& config_file)
@@ -148,22 +213,17 @@ private:
                                        &AutonomousLoaderBTNode::pauseTaskCallback, this);
         end_task_sub_ = nh_.subscribe("scheduler/end_task", 10, 
                                      &AutonomousLoaderBTNode::endTaskCallback, this);
-        work_device_completed_sub_ = nh_.subscribe("work_device/task_completed", 10, 
-                                                  &AutonomousLoaderBTNode::workDeviceCompletedCallback, this);
-        arm_raised_sub_ = nh_.subscribe("work_device/arm_raised", 10, 
-                                       &AutonomousLoaderBTNode::armRaisedCallback, this);
-        bucket_lowered_sub_ = nh_.subscribe("work_device/bucket_lowered", 10, 
-                                           &AutonomousLoaderBTNode::bucketLoweredCallback, this);
-        scoop_completed_sub_ = nh_.subscribe("scoop/scoop_completed", 10, 
-                                            &AutonomousLoaderBTNode::scoopCompletedCallback, this);
-        navigation_planning_success_sub_ = nh_.subscribe("navigation/planning_success", 10, 
-                                                        &AutonomousLoaderBTNode::navigationPlanningSuccessCallback, this);
-        navigation_arrived_sub_ = nh_.subscribe("navigation/arrived", 10, 
-                                               &AutonomousLoaderBTNode::navigationArrivedCallback, this);
-        distance_to_goal_sub_ = nh_.subscribe("navigation/distance_to_goal", 10, 
-                                             &AutonomousLoaderBTNode::distanceToGoalCallback, this);
-        current_pose_sub_ = nh_.subscribe("navigation/current_pose", 10, 
-                                         &AutonomousLoaderBTNode::currentPoseCallback, this);
+        // Deprecated (parameter protocol in use):
+        // work_device_completed_sub_ = nh_.subscribe("work_device/task_completed", 10, 
+        //                                           &AutonomousLoaderBTNode::workDeviceCompletedCallback, this);
+        // Deprecated subscriptions (replaced by parameter protocol and /move_base action)
+        // arm_raised_sub_ = nh_.subscribe("work_device/arm_raised", 10, &AutonomousLoaderBTNode::armRaisedCallback, this);
+        // bucket_lowered_sub_ = nh_.subscribe("work_device/bucket_lowered", 10, &AutonomousLoaderBTNode::bucketLoweredCallback, this);
+        // scoop_completed_sub_ = nh_.subscribe("scoop/scoop_completed", 10, &AutonomousLoaderBTNode::scoopCompletedCallback, this);
+        // navigation_planning_success_sub_ = nh_.subscribe("navigation/planning_success", 10, &AutonomousLoaderBTNode::navigationPlanningSuccessCallback, this);
+        // navigation_arrived_sub_ = nh_.subscribe("navigation/arrived", 10, &AutonomousLoaderBTNode::navigationArrivedCallback, this);
+        // distance_to_goal_sub_ = nh_.subscribe("navigation/distance_to_goal", 10, &AutonomousLoaderBTNode::distanceToGoalCallback, this);
+        // current_pose_sub_ = nh_.subscribe("navigation/current_pose", 10, &AutonomousLoaderBTNode::currentPoseCallback, this);
         
         // 服务端：接收调度下发任务
         task_service_ = nh_.advertiseService("liaodou", &AutonomousLoaderBTNode::taskServiceCallback, this);
@@ -283,6 +343,10 @@ private:
         
         // Add to task queue
         state.addTask(task);
+
+        // Set initial ArmBucketState=2 per spec
+        nh_.setParam("ArmBucketState", 2);
+        ROS_INFO("Set param ArmBucketState=2 (prepare raise arm)");
         
         // Check queue size after adding
         bool has_new = state.hasNewTask();

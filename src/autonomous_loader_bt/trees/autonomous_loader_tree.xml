@@ -2,278 +2,143 @@
 <root BTCPP_format="4">
 
     <BehaviorTree ID="AutonomousLoaderTree">
-        
-        <!-- 根节点：响应式选择器，确保高优先级指令能被立即响应 -->
+        <!-- 根：响应式，优先处理停止/暂停 -->
         <ReactiveFallback name="ROOT">
-            
-            <!-- 分支1：处理停止 (最高优先级) -->
+
+            <!-- 1) 停止 -->
             <Sequence name="SEQ_STOP">
-                <!-- 1.1 检查是否收到结束任务指令 -->
                 <CheckEndTask name="CheckEndTask"/>
-                
-                <!-- 1.2 重置所有状态 -->
+
+                <!-- 重置内部标志（兼容保留） -->
                 <ResetWorkDeviceCompleted name="ResetWorkDeviceCompleted"/>
                 <ResetScoopCompleted name="ResetScoopCompleted"/>
                 <ResetNavigationArrived name="ResetNavigationArrived"/>
                 <ResetNavigationPlanningSuccess name="ResetNavigationPlanningSuccess"/>
-                
-                <!-- 1.3 发送导航目标：停车点 -->
+
+                <!-- 回到停车点 -->
                 <SendNavigationGoalParking name="SendNavigationGoalParking"/>
-                
-                <!-- 1.4 等待导航到达 -->
-                <WaitForNavigationArrival name="WaitForParkingStop"/>
-                
-                <!-- 1.5 更新任务进度 -->
-                <UpdateTaskProgress name="UpdateStopProgress" 
-                                   phase="stopping" 
-                                   progress="100.0" 
-                                   message="任务结束，返回停车点"/>
+                <WaitForNavigationArrival name="WaitForParking"/>
+
+                <UpdateTaskProgress name="StopProgress" phase="stopping" progress="100.0" message="任务结束，返回停车点"/>
             </Sequence>
-            
-            <!-- 分支2：处理暂停 (中等优先级) -->
+
+            <!-- 2) 暂停 -->
             <Sequence name="SEQ_PAUSE">
-                <!-- 2.1 检查是否收到暂停任务指令 -->
                 <CheckPauseTask name="CheckPauseTask"/>
-                
-                <!-- 2.2 暂停导航 -->
                 <PauseNavigation name="PauseNavigation"/>
-                
-                <!-- 2.3 更新任务进度 -->
-                <UpdateTaskProgress name="UpdatePauseProgress" 
-                                   phase="paused" 
-                                   progress="0.0" 
-                                   message="任务暂停"/>
+                <UpdateTaskProgress name="PauseProgress" phase="paused" progress="0.0" message="任务暂停"/>
             </Sequence>
-            
-            <!-- 分支3：工作或空闲 (常规优先级) -->
+
+            <!-- 3) 工作/空闲 -->
             <Fallback name="SEL_WORK_IDLE">
-                
-                <!-- 3.1 尝试工作 -->
+
+                <!-- 3.1 任务循环入口 -->
                 <Sequence name="SEQ_TASK_LOOP">
-                    <!-- 3.1.1 检查是否有新任务 -->
                     <CheckNewTask name="CheckNewTask"/>
-                    
-                    <!-- 3.1.2 获取并设置当前任务 -->
                     <GetAndSetCurrentTask name="GetAndSetCurrentTask"/>
-                    
-                    <!-- 3.1.3 重置所有完成标志 -->
+
+                    <!-- 每轮循环前的清理/重置（兼容保留） -->
                     <ResetWorkDeviceCompleted name="ResetWorkDeviceCompletedStart"/>
                     <ResetScoopCompleted name="ResetScoopCompletedStart"/>
                     <ResetNavigationArrived name="ResetNavigationArrivedStart"/>
                     <ResetNavigationPlanningSuccess name="ResetNavigationPlanningSuccessStart"/>
-                    <ResetArmRaisedAck name="ResetArmRaisedAckStart"/>
-                    <ResetBucketLoweredAck name="ResetBucketLoweredAckStart"/>
-                    
-                    <!-- 3.1.4 循环执行铲卸任务 -->
+
+                    <!-- 收到任务：ArmBucketState=2 并等待完成 -->
+                    <SetArmBucketState name="SetABS_2" code="2"/>
+                    <WaitForArmBucketCompletion name="WaitABS_2" timeout_s="0"/>
+
+                    <!-- 多循环 -->
                     <KeepRunningUntilFailure name="RepeatUntilFail">
                         <Sequence name="SEQ_ONE_CYCLE">
-                            
-                            <!-- A. 准备阶段：抬大臂 -->
-                            <Sequence name="SEQ_PREPARE">
-                                <!-- A.1 更新任务进度 -->
-                                <UpdateTaskProgress name="UpdatePrepareProgress" 
-                                                   phase="preparing" 
-                                                   progress="10.0" 
-                                                   message="准备阶段：抬大臂"/>
-                                
-                                <!-- A.2 重置抬大臂标志 -->
-                                <ResetArmRaisedAck name="ResetArmRaisedAckPrepare"/>
-                                <ResetWorkDeviceCompleted name="ResetWorkDeviceCompletedPrepare"/>
-                                
-                                <!-- A.3 发送抬大臂指令 -->
-                                <SendRaiseArmCommand name="SendRaiseArmCommand"/>
-                                
-                                <!-- A.4 等待抬大臂回令 -->
-                                <WaitForWorkDeviceCompletion name="WaitForRaiseArmCompletion"/>
-                            </Sequence>
-                            
-                            <!-- B. 铲料阶段 -->
-                            <Sequence name="SEQ_SCOOP">
-                                <!-- B.1 更新任务进度 -->
-                                <UpdateTaskProgress name="UpdateScoopProgress" 
-                                                   phase="scooping" 
-                                                   progress="30.0" 
-                                                   message="铲料阶段：请求铲料点"/>
-                                
-                                <!-- B.2 重置铲料完成标志 -->
-                                <ResetScoopCompleted name="ResetScoopCompletedScoop"/>
-                                
-                                <!-- B.3 请求铲料点位置 -->
+
+                            <!-- A: 铲料点选择/到达 -->
+                            <Sequence name="SEQ_SCOOP_POINT">
+                                <UpdateTaskProgress name="UP_SCP_REQ" phase="scooping" progress="20.0" message="请求铲料点"/>
                                 <RequestScoopPoint name="RequestScoopPoint"/>
-                                
-                                <!-- B.4 处理铲料点 -->
+
                                 <Fallback name="SEL_HANDLE_SCOOP_POINT">
-                                    <!-- B.4.1 处理(0,0)情况：先导航到料仓中心 -->
+                                    <!-- (0,0) 情况：去料仓中心 → 启动点云积累 → 等待完成 → 再次请求 -->
                                     <Sequence name="SEQ_ZERO_CASE">
                                         <CheckScoopPointZero name="CheckScoopPointZero"/>
-                                        
-                                        <!-- 重置导航标志 -->
-                                        <ResetNavigationArrived name="ResetNavigationArrivedBinCenter"/>
-                                        <ResetNavigationPlanningSuccess name="ResetNavigationPlanningSuccessBinCenter"/>
-                                        
-                                        <!-- 发送导航目标：料仓中心 -->
-                                        <SendNavigationGoalBinCenter name="SendNavigationGoalBinCenter"/>
-                                        
-                                        <!-- 等待导航规划成功 -->
-                                        <Sequence name="WaitForNavigationPlanning">
-                                            <WaitForNavigationPlanningSuccess name="WaitForBinCenterPlanning"/>
-                                            <WaitForNavigationArrival name="WaitForBinCenterArrival"/>
-                                        </Sequence>
-                                        
-                                        <!-- 重新请求铲料点 -->
-                                        <RequestScoopPoint name="RequestScoopPointAgain"/>
+                                        <ResetNavigationArrived name="ResetArrived_Bin"/>
+                                        <ResetNavigationPlanningSuccess name="ResetPlan_Bin"/>
+                                        <SendNavigationGoalBinCenter name="SendGoal_BinCenter"/>
+                                        <WaitForNavigationPlanningSuccess name="WaitPlan_BinCenter"/>
+                                        <WaitForNavigationArrival name="WaitArrive_BinCenter"/>
+
+                                        <!-- 到达中心后启动点云积累，并等待完成 -->
+                                        <SetPointAccumulationStart name="StartAccumulation"/>
+                                        <WaitForPointAccumulationDone name="WaitAccumulation" timeout_s="0"/>
+
+                                        <!-- 再次请求铲料点（新计算结果） -->
+                                        <RequestScoopPoint name="RequestScoopPoint_Again"/>
                                     </Sequence>
-                                    
-                                    <!-- B.4.2 处理非(0,0)铲料点：直接导航到铲料点 -->
+
+                                    <!-- 非(0,0) 情况：直接前往调整后的铲料点 (内部已x-3m) -->
                                     <Sequence name="SEQ_NORMAL_CASE">
-                                        <!-- 重置导航标志 -->
-                                        <ResetNavigationArrived name="ResetNavigationArrivedScoopPoint"/>
-                                        <ResetNavigationPlanningSuccess name="ResetNavigationPlanningSuccessScoopPoint"/>
-                                        
-                                        <!-- 发送导航目标：铲料点 -->
-                                        <SendNavigationGoalScoopPoint name="SendNavigationGoalScoopPoint"/>
-                                        
-                                        <!-- 等待导航规划成功 -->
-                                        <WaitForNavigationPlanningSuccess name="WaitForScoopPointPlanning"/>
+                                        <ResetNavigationArrived name="ResetArrived_SCP"/>
+                                        <ResetNavigationPlanningSuccess name="ResetPlan_SCP"/>
+                                        <SendNavigationGoalScoopPoint name="SendGoal_ScoopPoint"/>
+                                        <WaitForNavigationPlanningSuccess name="WaitPlan_ScoopPoint"/>
                                     </Sequence>
                                 </Fallback>
-                                
-                                <!-- B.5 铲料过程：持续监控距离（使用ReactiveFallback确保持续重试） -->
-                                <ReactiveFallback name="SEQ_SCOOP_PROCESS">
-                                    <!-- 如果已完成铲料，直接成功 -->
-                                    <CheckScoopCompleted name="CheckScoopCompletedInProcess"/>
-                                    
-                                    <!-- 否则持续监控和执行（使用ReactiveFallback确保持续重试） -->
-                                    <ReactiveFallback name="SEQ_SCOOP_MONITOR">
-                                        <!-- B.5.1 检查并执行放平铲斗（当距离<=6米且未执行过） -->
-                                        <ReactiveSequence name="SEQ_LOWER_BUCKET">
-                                            <!-- 检查距离是否小于等于6米 -->
-                                            <CheckDistanceThreshold name="CheckLowerBucketDistance" 
-                                                                  threshold_name="lower_bucket_distance"/>
-                                            
-                                            <!-- 检查是否已经执行过放平铲斗（通过检查回令，避免重复执行） -->
-                                            <Inverter name="InvertBucketLoweredAck">
-                                                <CheckBucketLoweredAck name="CheckBucketLoweredAckNotYet"/>
-                                            </Inverter>
-                                            
-                                            <!-- 重置放平铲斗标志 -->
-                                            <ResetBucketLoweredAck name="ResetBucketLoweredAckScoop"/>
-                                            <ResetWorkDeviceCompleted name="ResetWorkDeviceCompletedLowerBucket"/>
-                                            
-                                            <!-- 发送放平铲斗指令 -->
-                                            <SendLowerBucketCommand name="SendLowerBucketCommand"/>
-                                            
-                                            <!-- 等待放平铲斗完成 -->
-                                            <WaitForWorkDeviceCompletion name="WaitForLowerBucketCompletion"/>
-                                        </ReactiveSequence>
-                                        
-                                        <!-- B.5.2 检查并执行铲料（当距离<=3米且已放平铲斗） -->
-                                        <ReactiveSequence name="SEQ_START_SCOOP">
-                                            <!-- 检查放平铲斗回令 -->
-                                            <CheckBucketLoweredAck name="CheckBucketLoweredAckScoop"/>
-                                            
-                                            <!-- 检查距离是否小于等于3米 -->
-                                            <CheckDistanceThreshold name="CheckStartScoopDistance" 
-                                                                  threshold_name="start_scoop_distance"/>
-                                            
-                                            <!-- 发送铲料指令 -->
-                                            <SendScoopCommand name="SendScoopCommand"/>
-                                            
-                                            <!-- 等待铲料完成 -->
-                                            <WaitForScoopCompletion name="WaitForScoopCompletion"/>
-                                        </ReactiveSequence>
-                                    </ReactiveFallback>
-                                </ReactiveFallback>
                             </Sequence>
-                            
-                            <!-- C. 卸料阶段 -->
-                            <Sequence name="SEQ_DUMP">
-                                <!-- C.1 更新任务进度 -->
-                                <UpdateTaskProgress name="UpdateDumpProgress" 
-                                                   phase="dumping" 
-                                                   progress="70.0" 
-                                                   message="卸料阶段：导航到料斗"/>
-                                
-                                <!-- C.2 重置导航标志 -->
-                                <ResetNavigationArrived name="ResetNavigationArrivedHopper"/>
-                                <ResetNavigationPlanningSuccess name="ResetNavigationPlanningSuccessHopper"/>
-                                
-                                <!-- C.3 发送导航目标：料斗 -->
-                                <SendNavigationGoalHopper name="SendNavigationGoalHopper"/>
-                                
-                                <!-- C.4 等待导航到达 -->
-                                <Sequence name="WaitForHopperPlanningAndArrival">
-                                    <WaitForNavigationPlanningSuccess name="WaitForHopperPlanning"/>
-                                    <WaitForNavigationArrival name="WaitForHopperArrival"/>
+
+                            <!-- B: 距离≤3m 放平铲斗 ArmBucketState=3 → 等待完成；若到达铲料点仍未完成则失败 -->
+                            <ReactiveFallback name="SEQ_LOWER_BUCKET">
+                                <!-- 若已经完成可直接跳过 -->
+                                <WaitForArmBucketCompletion name="CheckABS_3_Completed" timeout_s="0.1"/>
+                                <Sequence name="DO_LOWER_BUCKET">
+                                    <CheckDistanceThreshold name="CH_LOWER_DIST" threshold_name="lower_bucket_distance"/>
+                                    <SetArmBucketState name="SetABS_3" code="3"/>
+                                    <WaitForArmBucketCompletion name="WaitABS_3" timeout_s="0"/>
                                 </Sequence>
-                                
-                                <!-- C.5 卸料过程：持续监控距离（使用ReactiveFallback确保持续重试） -->
-                                <ReactiveFallback name="SEQ_DUMP_PROCESS">
-                                    <!-- 如果已完成卸料，直接成功 -->
-                                    <Sequence name="CheckDumpCompleted">
-                                        <CheckScoopCompleted name="CheckScoopCompletedDump"/>
-                                        <ResetScoopCompleted name="ResetScoopCompletedAfterDump"/>
+                            </ReactiveFallback>
+
+                            <!-- C: 执行铲料（到达铲料点后动作逻辑由ArmBucketState=3完成即可；此处保持原循环语义） -->
+                            <UpdateTaskProgress name="UP_SCOOP_DONE" phase="scooping" progress="50.0" message="铲料阶段完成或由下游触发"/>
+
+                            <!-- D: 卸料阶段：前往料斗 → 距离≤7m 抬臂(4) → 守护至≤4m必须完成 → 到点卸料(6) -->
+                            <Sequence name="SEQ_DUMP">
+                                <UpdateTaskProgress name="UP_DUMP_START" phase="dumping" progress="60.0" message="卸料阶段：前往料斗"/>
+                                <ResetNavigationArrived name="ResetArrived_Hopper"/>
+                                <ResetNavigationPlanningSuccess name="ResetPlan_Hopper"/>
+                                <SendNavigationGoalHopper name="SendGoal_Hopper"/>
+                                <WaitForNavigationPlanningSuccess name="WaitPlan_Hopper"/>
+
+                                <!-- ≤7m 抬大臂(4)并等待完成 -->
+                                <ReactiveFallback name="SEQ_RAISE_ARM_AT_7M">
+                                    <WaitForArmBucketCompletion name="CheckABS_4_Completed" timeout_s="0.1"/>
+                                    <Sequence name="DO_RAISE_ARM">
+                                        <CheckDistanceThreshold name="CH_RAISE_DIST" threshold_name="raise_arm_distance"/>
+                                        <SetArmBucketState name="SetABS_4" code="4"/>
+                                        <WaitForArmBucketCompletion name="WaitABS_4" timeout_s="0"/>
                                     </Sequence>
-                                    
-                                    <!-- 否则持续监控和执行（使用ReactiveFallback确保持续重试） -->
-                                    <ReactiveFallback name="SEQ_DUMP_MONITOR">
-                                        <!-- C.5.1 检查并执行抬大臂（当距离<=6米且未执行过） -->
-                                        <ReactiveSequence name="SEQ_RAISE_ARM_DUMP">
-                                            <!-- 检查距离是否小于等于6米 -->
-                                            <CheckDistanceThreshold name="CheckRaiseArmDistance" 
-                                                                  threshold_name="raise_arm_distance"/>
-                                            
-                                            <!-- 检查是否已经执行过抬大臂（通过检查回令，避免重复执行） -->
-                                            <Inverter name="InvertArmRaisedAck">
-                                                <CheckArmRaisedAck name="CheckArmRaisedAckNotYet"/>
-                                            </Inverter>
-                                            
-                                            <!-- 重置抬大臂标志 -->
-                                            <ResetArmRaisedAck name="ResetArmRaisedAckDump"/>
-                                            <ResetWorkDeviceCompleted name="ResetWorkDeviceCompletedRaiseArm"/>
-                                            
-                                            <!-- 发送抬大臂指令 -->
-                                            <SendRaiseArmCommand name="SendRaiseArmCommandDump"/>
-                                            
-                                            <!-- 等待抬大臂完成 -->
-                                            <WaitForWorkDeviceCompletion name="WaitForRaiseArmCompletionDump"/>
-                                        </ReactiveSequence>
-                                        
-                                        <!-- C.5.2 检查并执行卸料（当距离<=0米且已抬大臂） -->
-                                        <ReactiveSequence name="SEQ_START_DUMP">
-                                            <!-- 检查抬大臂回令 -->
-                                            <CheckArmRaisedAck name="CheckArmRaisedAckDump"/>
-                                            
-                                            <!-- 检查距离是否小于等于0米 -->
-                                            <CheckDistanceThreshold name="CheckStartDumpDistance" 
-                                                                  threshold_name="start_dump_distance"/>
-                                            
-                                            <!-- 发送卸料指令（使用铲料指令，但语义上这是卸料操作） -->
-                                            <SendScoopCommand name="SendDumpCommand"/>
-                                            
-                                            <!-- 等待卸料完成 -->
-                                            <WaitForScoopCompletion name="WaitForDumpCompletion"/>
-                                        </ReactiveSequence>
-                                    </ReactiveFallback>
                                 </ReactiveFallback>
+
+                                <!-- 守护：≤4m 若仍未完成则快速失败（-4由执行模块写入） -->
+                                <Sequence name="GUARD_RAISE_BY_4M">
+                                    <CheckDistanceThreshold name="CH_GUARD_4M" threshold_name="dump_guard_distance"/>
+                                    <WaitForArmBucketCompletion name="GuardABS_4_FastCheck" timeout_s="0.2"/>
+                                </Sequence>
+
+                                <!-- 到达卸料点后：卸料(6)并等待完成 -->
+                                <WaitForNavigationArrival name="WaitArrive_Hopper"/>
+                                <SetArmBucketState name="SetABS_6" code="6"/>
+                                <WaitForArmBucketCompletion name="WaitABS_6" timeout_s="0"/>
                             </Sequence>
-                            
-                            <!-- D. 检查是否需要下一循环 -->
+
+                            <!-- E: 检查是否继续下一个循环 -->
                             <CheckForNextCycle name="CheckForNextCycle"/>
                         </Sequence>
                     </KeepRunningUntilFailure>
                 </Sequence>
-                
-                <!-- 3.2 保持空闲 (等待调度任务) -->
-                <UpdateTaskProgress name="UpdateIdleStatus" 
-                                   phase="idle" 
-                                   progress="100.0" 
-                                   message="保持空闲状态，等待调度任务"/>
-                
+
+                <!-- 无任务：空闲提示 -->
+                <UpdateTaskProgress name="IdleStatus" phase="idle" progress="100.0" message="保持空闲状态，等待调度任务"/>
             </Fallback>
-            
+
         </ReactiveFallback>
-        
     </BehaviorTree>
 
 </root>

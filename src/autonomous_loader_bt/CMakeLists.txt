@@ -7,6 +7,9 @@ find_package(catkin REQUIRED COMPONENTS
   std_msgs
   geometry_msgs
   rosbag
+  actionlib
+  actionlib_msgs
+  move_base_msgs
   autonomous_loader_msgs
   shuju
 )
@@ -17,7 +20,7 @@ find_package(yaml-cpp REQUIRED)
 
 # 步骤 3: (非常重要) 添加 catkin_package()
 catkin_package(
-  CATKIN_DEPENDS roscpp std_msgs geometry_msgs rosbag autonomous_loader_msgs shuju
+  CATKIN_DEPENDS roscpp std_msgs geometry_msgs rosbag actionlib actionlib_msgs move_base_msgs autonomous_loader_msgs shuju
 )
 
 # --- 编译设置 ---
@@ -28,6 +31,9 @@ endif()
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Inject package source path as C++ macro for runtime resource location
+add_definitions(-DAUTONOMOUS_LOADER_BT_PATH="${CMAKE_CURRENT_SOURCE_DIR}")
 
 # 步骤 4: 包含头文件目录 (使用变量)
 # [修正] 链接 BT::behaviortree_cpp 会自动处理它的头文件
