@@ -34,9 +34,15 @@
                     <CheckNewTask name="CheckNewTask"/>
                     <GetAndSetCurrentTask name="GetAndSetCurrentTask"/>
 
-                    <!-- On new task: Set ArmBucketState=2 and wait for completion -->
-                    <SetArmBucketState name="SetABS_2_Init" code="2"/>
-                    <WaitForArmBucketCompletion name="WaitABS_2_Init" timeout_s="0" message="Task started, preparing arm"/>
+                    <!-- On new task: Set ArmBucketState=2 and wait for completion (only on the very first task) -->
+                    <Fallback name="FALLBACK_PREPARE_ARM_FIRST_TASK">
+                        <Sequence name="SEQ_PREPARE_ARM_IF_FIRST">
+                            <IsFirstTask name="IsFirstTask"/>
+                            <SetArmBucketState name="SetABS_2_Init" code="2"/>
+                            <WaitForArmBucketCompletion name="WaitABS_2_Init" timeout_s="0" message="Task started, preparing arm"/>
+                        </Sequence>
+                        <AlwaysSuccess/>
+                    </Fallback>
 
                     <!-- Multi-cycle loop -->
                     <KeepRunningUntilFailure name="RepeatUntilFail">
@@ -73,6 +79,15 @@
                             <Sequence name="SEQUENTIAL_SCOOP_ACTIONS">
                                 <!-- B: On approach to scoop point, lower the bucket -->
                                 <Sequence name="SEQ_LOWER_BUCKET_ON_APPROACH">
+                                    <!-- Only for non-first tasks, ensure previous task lowering completed -->
+                                    <Fallback name="FB_WAIT_PREV_LOWER_IF_NOT_FIRST">
+                                        <Sequence>
+                                            <Inverter><IsFirstTask name="IsFirstTask_Check"/></Inverter>
+                                            <WaitForArmBucketCompletion name="WaitPrevLowerDone" timeout_s="0" message="Ensure previous task lowering completed"/>
+                                        </Sequence>
+                                        <AlwaysSuccess/>
+                                    </Fallback>
+
                                     <CheckDistanceThreshold name="CH_LOWER_DIST" threshold_name="lower_bucket_distance"/>
                                     <SetArmBucketState name="SetABS_3" code="3"/>
                                     <WaitForArmBucketCompletion name="WaitABS_3" timeout_s="0" message="Approaching scoop point (<=3m), lowering bucket"/>

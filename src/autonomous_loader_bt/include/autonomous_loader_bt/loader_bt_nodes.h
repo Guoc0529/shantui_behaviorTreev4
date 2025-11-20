@@ -69,6 +69,10 @@ public:
     void clearTasks();
     void setCurrentTask(const Task& task);
     Task getCurrentTask() const;
+
+    // Task start counter
+    void incrementTasksStarted();
+    int getTasksStarted() const;
     
     void setPauseTask(bool pause);
     void setEndTask(bool end);
@@ -98,6 +102,7 @@ private:
     
     std::queue<Task> task_queue_;
     Task current_task_;
+    int tasks_started_ = 0;
     bool pause_task_ = false;
     bool end_task_ = false;
     
@@ -174,6 +179,14 @@ class CheckDistanceFromLastHopper : public BT::ConditionNode
 public:
     CheckDistanceFromLastHopper(const std::string& name, const BT::NodeConfiguration& config) : BT::ConditionNode(name, config) {}
     static BT::PortsList providedPorts() { return {BT::InputPort<double>("distance_gt")}; }
+    BT::NodeStatus tick() override;
+};
+
+class IsFirstTask : public BT::ConditionNode
+{
+public:
+    IsFirstTask(const std::string& name, const BT::NodeConfiguration& config) : BT::ConditionNode(name, config) {}
+    static BT::PortsList providedPorts() { return {}; }
     BT::NodeStatus tick() override;
 };
 

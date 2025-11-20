@@ -135,6 +135,18 @@ void GlobalState::addTask(const Task& task)
     task_queue_.push(task);
 }
 
+void GlobalState::incrementTasksStarted()
+{
+    std::lock_guard<std::mutex> lock(mutex_);
+    tasks_started_++;
+}
+
+int GlobalState::getTasksStarted() const
+{
+    std::lock_guard<std::mutex> lock(mutex_);
+    return tasks_started_;
+}
+
 bool GlobalState::hasNewTask() const
 {
     std::lock_guard<std::mutex> lock(mutex_);
@@ -344,6 +356,12 @@ BT::NodeStatus CheckDistanceFromLastHopper::tick()
     return BT::NodeStatus::RUNNING;
 }
 
+BT::NodeStatus IsFirstTask::tick()
+{
+    int n = GlobalState::getInstance().getTasksStarted();
+    return (n == 1) ? BT::NodeStatus::SUCCESS : BT::NodeStatus::FAILURE;
+}
+
 
 // ========== 动作节点实现 ==========
 
@@ -517,6 +535,7 @@ BT::NodeStatus GetAndSetCurrentTask::tick()
     auto& state = GlobalState::getInstance();
     if (state.hasNewTask()) {
         state.setCurrentTask(state.getNextTask());
+        state.incrementTasksStarted();
         return BT::NodeStatus::SUCCESS;
     }
     return BT::NodeStatus::FAILURE;
@@ -548,6 +567,7 @@ void RegisterNodes(BT::BehaviorTreeFactory& factory, ros::NodeHandle& nh)
     factory.registerNodeType<CheckScoopPointZero>("CheckScoopPointZero");
     factory.registerNodeType<CheckForNextCycle>("CheckForNextCycle");
     factory.registerNodeType<CheckDistanceFromLastHopper>("CheckDistanceFromLastHopper");
+    factory.registerNodeType<IsFirstTask>("IsFirstTask");
     
     // Actions
     factory.registerNodeType<SetArmBucketState>("SetArmBucketState");
