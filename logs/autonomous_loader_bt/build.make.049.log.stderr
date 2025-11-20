@@ -1,0 +1,1057 @@
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:[m[K In static member function ‘[01m[Kstatic BT::PortsList autonomous_loader_bt::WaitForArmBucketCompletion::providedPorts()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:187:91:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KInputPort<double>(const char [10], double)[m[K’
+  187 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0[01;31m[K)[m[K }; }
+      |                                                                                           [01;31m[K^[m[K
+In file included from [01m[K/usr/local/include/behaviortree_cpp/tree_node.h:21[m[K,
+                 from [01m[K/usr/local/include/behaviortree_cpp/control_node.h:17[m[K,
+                 from [01m[K/usr/local/include/behaviortree_cpp/controls/parallel_node.h:17[m[K,
+                 from [01m[K/usr/local/include/behaviortree_cpp/behavior_tree.h:16[m[K,
+                 from [01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:25[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/basic_types.h:476:1:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Kstd::pair<std::__cxx11::basic_string<char>, BT::PortInfo> BT::InputPort(BT::StringView, BT::StringView) [with T = double; BT::StringView = std::basic_string_view<char>][m[K’
+  476 | [01;36m[KInputPort[m[K(StringView name, StringView description = {})
+      | [01;36m[K^~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/basic_types.h:476:39:[m[K [01;36m[Knote: [m[K  no known conversion for argument 2 from ‘[01m[Kdouble[m[K’ to ‘[01m[KBT::StringView[m[K’ {aka ‘[01m[Kstd::basic_string_view<char>[m[K’}
+  476 | InputPort(StringView name, [01;36m[KStringView description = {}[m[K)
+      |                            [01;36m[K~~~~~~~~~~~^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/basic_types.h:546:1:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class DefaultT> std::pair<std::__cxx11::basic_string<char>, BT::PortInfo> BT::InputPort(BT::StringView, const DefaultT&, BT::StringView)[m[K’
+  546 | [01;36m[KInputPort[m[K(StringView name, const DefaultT& default_value, StringView description)
+      | [01;36m[K^~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/basic_types.h:546:1:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:187:91:[m[K [01;36m[Knote: [m[K  candidate expects 3 arguments, 2 provided
+  187 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0[01;36m[K)[m[K }; }
+      |                                                                                           [01;36m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:187:93:[m[K [01;31m[Kerror: [m[Kcould not convert ‘[01m[K{<expression error>}[m[K’ from ‘[01m[K<brace-enclosed initializer list>[m[K’ to ‘[01m[KBT::PortsList[m[K’ {aka ‘[01m[Kstd::unordered_map<std::__cxx11::basic_string<char>, BT::PortInfo>[m[K’}
+  187 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0) [01;31m[K}[m[K; }
+      |                                                                                             [01;31m[K^[m[K
+      |                                                                                             [01;31m[K|[m[K
+      |                                                                                             [01;31m[K<brace-enclosed initializer list>[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:[m[K In static member function ‘[01m[Kstatic BT::PortsList autonomous_loader_bt::WaitForPointAccumulationDone::providedPorts()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:207:91:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KInputPort<double>(const char [10], double)[m[K’
+  207 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0[01;31m[K)[m[K }; }
+      |                                                                                           [01;31m[K^[m[K
+In file included from [01m[K/usr/local/include/behaviortree_cpp/tree_node.h:21[m[K,
+                 from [01m[K/usr/local/include/behaviortree_cpp/control_node.h:17[m[K,
+                 from [01m[K/usr/local/include/behaviortree_cpp/controls/parallel_node.h:17[m[K,
+                 from [01m[K/usr/local/include/behaviortree_cpp/behavior_tree.h:16[m[K,
+                 from [01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:25[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/basic_types.h:476:1:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Kstd::pair<std::__cxx11::basic_string<char>, BT::PortInfo> BT::InputPort(BT::StringView, BT::StringView) [with T = double; BT::StringView = std::basic_string_view<char>][m[K’
+  476 | [01;36m[KInputPort[m[K(StringView name, StringView description = {})
+      | [01;36m[K^~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/basic_types.h:476:39:[m[K [01;36m[Knote: [m[K  no known conversion for argument 2 from ‘[01m[Kdouble[m[K’ to ‘[01m[KBT::StringView[m[K’ {aka ‘[01m[Kstd::basic_string_view<char>[m[K’}
+  476 | InputPort(StringView name, [01;36m[KStringView description = {}[m[K)
+      |                            [01;36m[K~~~~~~~~~~~^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/basic_types.h:546:1:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class DefaultT> std::pair<std::__cxx11::basic_string<char>, BT::PortInfo> BT::InputPort(BT::StringView, const DefaultT&, BT::StringView)[m[K’
+  546 | [01;36m[KInputPort[m[K(StringView name, const DefaultT& default_value, StringView description)
+      | [01;36m[K^~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/basic_types.h:546:1:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:207:91:[m[K [01;36m[Knote: [m[K  candidate expects 3 arguments, 2 provided
+  207 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0[01;36m[K)[m[K }; }
+      |                                                                                           [01;36m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:207:93:[m[K [01;31m[Kerror: [m[Kcould not convert ‘[01m[K{<expression error>}[m[K’ from ‘[01m[K<brace-enclosed initializer list>[m[K’ to ‘[01m[KBT::PortsList[m[K’ {aka ‘[01m[Kstd::unordered_map<std::__cxx11::basic_string<char>, BT::PortInfo>[m[K’}
+  207 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0) [01;31m[K}[m[K; }
+      |                                                                                             [01;31m[K^[m[K
+      |                                                                                             [01;31m[K|[m[K
+      |                                                                                             [01;31m[K<brace-enclosed initializer list>[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/autonomous_loader_bt_node.cpp:13[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:[m[K In static member function ‘[01m[Kstatic BT::PortsList autonomous_loader_bt::WaitForArmBucketCompletion::providedPorts()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:187:91:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KInputPort<double>(const char [10], double)[m[K’
+  187 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0[01;31m[K)[m[K }; }
+      |                                                                                           [01;31m[K^[m[K
+In file included from [01m[K/usr/local/include/behaviortree_cpp/tree_node.h:21[m[K,
+                 from [01m[K/usr/local/include/behaviortree_cpp/control_node.h:17[m[K,
+                 from [01m[K/usr/local/include/behaviortree_cpp/controls/parallel_node.h:17[m[K,
+                 from [01m[K/usr/local/include/behaviortree_cpp/behavior_tree.h:16[m[K,
+                 from [01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:25[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/autonomous_loader_bt_node.cpp:3[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/basic_types.h:476:1:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Kstd::pair<std::__cxx11::basic_string<char>, BT::PortInfo> BT::InputPort(BT::StringView, BT::StringView) [with T = double; BT::StringView = std::basic_string_view<char>][m[K’
+  476 | [01;36m[KInputPort[m[K(StringView name, StringView description = {})
+      | [01;36m[K^~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/basic_types.h:476:39:[m[K [01;36m[Knote: [m[K  no known conversion for argument 2 from ‘[01m[Kdouble[m[K’ to ‘[01m[KBT::StringView[m[K’ {aka ‘[01m[Kstd::basic_string_view<char>[m[K’}
+  476 | InputPort(StringView name, [01;36m[KStringView description = {}[m[K)
+      |                            [01;36m[K~~~~~~~~~~~^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/basic_types.h:546:1:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class DefaultT> std::pair<std::__cxx11::basic_string<char>, BT::PortInfo> BT::InputPort(BT::StringView, const DefaultT&, BT::StringView)[m[K’
+  546 | [01;36m[KInputPort[m[K(StringView name, const DefaultT& default_value, StringView description)
+      | [01;36m[K^~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/basic_types.h:546:1:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/autonomous_loader_bt_node.cpp:13[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:187:91:[m[K [01;36m[Knote: [m[K  candidate expects 3 arguments, 2 provided
+  187 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0[01;36m[K)[m[K }; }
+      |                                                                                           [01;36m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:187:93:[m[K [01;31m[Kerror: [m[Kcould not convert ‘[01m[K{<expression error>}[m[K’ from ‘[01m[K<brace-enclosed initializer list>[m[K’ to ‘[01m[KBT::PortsList[m[K’ {aka ‘[01m[Kstd::unordered_map<std::__cxx11::basic_string<char>, BT::PortInfo>[m[K’}
+  187 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0) [01;31m[K}[m[K; }
+      |                                                                                             [01;31m[K^[m[K
+      |                                                                                             [01;31m[K|[m[K
+      |                                                                                             [01;31m[K<brace-enclosed initializer list>[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:[m[K In static member function ‘[01m[Kstatic BT::PortsList autonomous_loader_bt::WaitForPointAccumulationDone::providedPorts()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:207:91:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KInputPort<double>(const char [10], double)[m[K’
+  207 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0[01;31m[K)[m[K }; }
+      |                                                                                           [01;31m[K^[m[K
+In file included from [01m[K/usr/local/include/behaviortree_cpp/tree_node.h:21[m[K,
+                 from [01m[K/usr/local/include/behaviortree_cpp/control_node.h:17[m[K,
+                 from [01m[K/usr/local/include/behaviortree_cpp/controls/parallel_node.h:17[m[K,
+                 from [01m[K/usr/local/include/behaviortree_cpp/behavior_tree.h:16[m[K,
+                 from [01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:25[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/autonomous_loader_bt_node.cpp:3[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/basic_types.h:476:1:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Kstd::pair<std::__cxx11::basic_string<char>, BT::PortInfo> BT::InputPort(BT::StringView, BT::StringView) [with T = double; BT::StringView = std::basic_string_view<char>][m[K’
+  476 | [01;36m[KInputPort[m[K(StringView name, StringView description = {})
+      | [01;36m[K^~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/basic_types.h:476:39:[m[K [01;36m[Knote: [m[K  no known conversion for argument 2 from ‘[01m[Kdouble[m[K’ to ‘[01m[KBT::StringView[m[K’ {aka ‘[01m[Kstd::basic_string_view<char>[m[K’}
+  476 | InputPort(StringView name, [01;36m[KStringView description = {}[m[K)
+      |                            [01;36m[K~~~~~~~~~~~^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/basic_types.h:546:1:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class DefaultT> std::pair<std::__cxx11::basic_string<char>, BT::PortInfo> BT::InputPort(BT::StringView, const DefaultT&, BT::StringView)[m[K’
+  546 | [01;36m[KInputPort[m[K(StringView name, const DefaultT& default_value, StringView description)
+      | [01;36m[K^~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/basic_types.h:546:1:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/autonomous_loader_bt_node.cpp:13[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:207:91:[m[K [01;36m[Knote: [m[K  candidate expects 3 arguments, 2 provided
+  207 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0[01;36m[K)[m[K }; }
+      |                                                                                           [01;36m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:207:93:[m[K [01;31m[Kerror: [m[Kcould not convert ‘[01m[K{<expression error>}[m[K’ from ‘[01m[K<brace-enclosed initializer list>[m[K’ to ‘[01m[KBT::PortsList[m[K’ {aka ‘[01m[Kstd::unordered_map<std::__cxx11::basic_string<char>, BT::PortInfo>[m[K’}
+  207 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0) [01;31m[K}[m[K; }
+      |                                                                                             [01;31m[K^[m[K
+      |                                                                                             [01;31m[K|[m[K
+      |                                                                                             [01;31m[K<brace-enclosed initializer list>[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K At global scope:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:268:6:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kvoid autonomous_loader_bt::GlobalState::setWorkDeviceCompleted(bool)[m[K’
+  268 | void [01;31m[KGlobalState[m[K::setWorkDeviceCompleted(bool completed)
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:268:6:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kvoid autonomous_loader_bt::GlobalState::setWorkDeviceCompleted(bool)[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:281:6:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kbool autonomous_loader_bt::GlobalState::isWorkDeviceCompleted() const[m[K’
+  281 | bool [01;31m[KGlobalState[m[K::isWorkDeviceCompleted() const
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:281:6:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kbool autonomous_loader_bt::GlobalState::isWorkDeviceCompleted() const[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:287:6:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kvoid autonomous_loader_bt::GlobalState::setScoopCompleted(bool)[m[K’
+  287 | void [01;31m[KGlobalState[m[K::setScoopCompleted(bool completed)
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:287:6:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kvoid autonomous_loader_bt::GlobalState::setScoopCompleted(bool)[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:300:6:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kbool autonomous_loader_bt::GlobalState::isScoopCompleted() const[m[K’
+  300 | bool [01;31m[KGlobalState[m[K::isScoopCompleted() const
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:300:6:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kbool autonomous_loader_bt::GlobalState::isScoopCompleted() const[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:334:6:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kvoid autonomous_loader_bt::GlobalState::setCurrentPose(const PoseStamped&)[m[K’
+  334 | void [01;31m[KGlobalState[m[K::setCurrentPose(const geometry_msgs::PoseStamped& pose)
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:334:6:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kvoid autonomous_loader_bt::GlobalState::setCurrentPose(const PoseStamped&)[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:358:28:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kgeometry_msgs::PoseStamped autonomous_loader_bt::GlobalState::getCurrentPose() const[m[K’
+  358 | geometry_msgs::PoseStamped [01;31m[KGlobalState[m[K::getCurrentPose() const
+      |                            [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:358:28:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kgeometry_msgs::PoseStamped autonomous_loader_bt::GlobalState::getCurrentPose() const[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:395:6:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kvoid autonomous_loader_bt::GlobalState::resetWorkDeviceCompleted()[m[K’
+  395 | void [01;31m[KGlobalState[m[K::resetWorkDeviceCompleted()
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:395:6:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kvoid autonomous_loader_bt::GlobalState::resetWorkDeviceCompleted()[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:402:6:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kvoid autonomous_loader_bt::GlobalState::resetScoopCompleted()[m[K’
+  402 | void [01;31m[KGlobalState[m[K::resetScoopCompleted()
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:402:6:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kvoid autonomous_loader_bt::GlobalState::resetScoopCompleted()[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:432:6:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[Kvoid autonomous_loader_bt::GlobalState::resetDistanceToGoal()[m[K’
+  432 | void [01;31m[KGlobalState[m[K::resetDistanceToGoal()
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:425:6:[m[K [01;36m[Knote: [m[K‘[01m[Kvoid autonomous_loader_bt::GlobalState::resetDistanceToGoal()[m[K’ previously defined here
+  425 | void [01;36m[KGlobalState[m[K::resetDistanceToGoal()
+      |      [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:438:5:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kint autonomous_loader_bt::GlobalState::getCycleCount() const[m[K’
+  438 | int [01;31m[KGlobalState[m[K::getCycleCount() const
+      |     [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:438:5:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kint autonomous_loader_bt::GlobalState::getCycleCount() const[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:444:6:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kvoid autonomous_loader_bt::GlobalState::incrementCycleCount()[m[K’
+  444 | void [01;31m[KGlobalState[m[K::incrementCycleCount()
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:444:6:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kvoid autonomous_loader_bt::GlobalState::incrementCycleCount()[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:450:6:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kvoid autonomous_loader_bt::GlobalState::resetCycleCount()[m[K’
+  450 | void [01;31m[KGlobalState[m[K::resetCycleCount()
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:450:6:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kvoid autonomous_loader_bt::GlobalState::resetCycleCount()[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:456:6:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kvoid autonomous_loader_bt::GlobalState::setArmRaisedAck(bool)[m[K’
+  456 | void [01;31m[KGlobalState[m[K::setArmRaisedAck(bool ack)
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:456:6:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kvoid autonomous_loader_bt::GlobalState::setArmRaisedAck(bool)[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:462:6:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kbool autonomous_loader_bt::GlobalState::isArmRaisedAck() const[m[K’
+  462 | bool [01;31m[KGlobalState[m[K::isArmRaisedAck() const
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:462:6:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kbool autonomous_loader_bt::GlobalState::isArmRaisedAck() const[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:468:6:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kvoid autonomous_loader_bt::GlobalState::resetArmRaisedAck()[m[K’
+  468 | void [01;31m[KGlobalState[m[K::resetArmRaisedAck()
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:468:6:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kvoid autonomous_loader_bt::GlobalState::resetArmRaisedAck()[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:474:6:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kvoid autonomous_loader_bt::GlobalState::setBucketLoweredAck(bool)[m[K’
+  474 | void [01;31m[KGlobalState[m[K::setBucketLoweredAck(bool ack)
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:474:6:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kvoid autonomous_loader_bt::GlobalState::setBucketLoweredAck(bool)[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:480:6:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kbool autonomous_loader_bt::GlobalState::isBucketLoweredAck() const[m[K’
+  480 | bool [01;31m[KGlobalState[m[K::isBucketLoweredAck() const
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:480:6:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kbool autonomous_loader_bt::GlobalState::isBucketLoweredAck() const[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:486:6:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kvoid autonomous_loader_bt::GlobalState::resetBucketLoweredAck()[m[K’
+  486 | void [01;31m[KGlobalState[m[K::resetBucketLoweredAck()
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:486:6:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kvoid autonomous_loader_bt::GlobalState::resetBucketLoweredAck()[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:492:6:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kvoid autonomous_loader_bt::GlobalState::setScoopCommandActive(bool)[m[K’
+  492 | void [01;31m[KGlobalState[m[K::setScoopCommandActive(bool active)
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:492:6:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kvoid autonomous_loader_bt::GlobalState::setScoopCommandActive(bool)[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:498:6:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kbool autonomous_loader_bt::GlobalState::isScoopCommandActive() const[m[K’
+  498 | bool [01;31m[KGlobalState[m[K::isScoopCommandActive() const
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:498:6:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kbool autonomous_loader_bt::GlobalState::isScoopCommandActive() const[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:504:6:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kvoid autonomous_loader_bt::GlobalState::setDumpCommandActive(bool)[m[K’
+  504 | void [01;31m[KGlobalState[m[K::setDumpCommandActive(bool active)
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:504:6:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kvoid autonomous_loader_bt::GlobalState::setDumpCommandActive(bool)[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:510:6:[m[K [01;31m[Kerror: [m[Kno declaration matches ‘[01m[Kbool autonomous_loader_bt::GlobalState::isDumpCommandActive() const[m[K’
+  510 | bool [01;31m[KGlobalState[m[K::isDumpCommandActive() const
+      |      [01;31m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:510:6:[m[K [01;36m[Knote: [m[Kno functions named ‘[01m[Kbool autonomous_loader_bt::GlobalState::isDumpCommandActive() const[m[K’
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:64:7:[m[K [01;36m[Knote: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ defined here
+   64 | class [01;36m[KGlobalState[m[K
+      |       [01;36m[K^~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:545:16:[m[K [01;31m[Kerror: [m[K‘[01m[KCheckWorkDeviceCompleted[m[K’ has not been declared
+  545 | BT::NodeStatus [01;31m[KCheckWorkDeviceCompleted[m[K::tick()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:548:28:[m[K [01;31m[Kerror: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ has no member named ‘[01m[KisWorkDeviceCompleted[m[K’
+  548 |     bool completed = state.[01;31m[KisWorkDeviceCompleted[m[K();
+      |                            [01;31m[K^~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K At global scope:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:554:16:[m[K [01;31m[Kerror: [m[K‘[01m[KCheckScoopCompleted[m[K’ has not been declared
+  554 | BT::NodeStatus [01;31m[KCheckScoopCompleted[m[K::tick()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:554:16:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:545:16:[m[K [01;36m[Knote: [m[K‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’ previously defined here
+  545 | BT::NodeStatus [01;36m[KCheckWorkDeviceCompleted[m[K::tick()
+      |                [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:557:28:[m[K [01;31m[Kerror: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ has no member named ‘[01m[KisScoopCompleted[m[K’
+  557 |     bool completed = state.[01;31m[KisScoopCompleted[m[K();
+      |                            [01;31m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K At global scope:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:565:16:[m[K [01;31m[Kerror: [m[K‘[01m[KCheckNavigationPlanningSuccess[m[K’ has not been declared
+  565 | BT::NodeStatus [01;31m[KCheckNavigationPlanningSuccess[m[K::tick()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:565:16:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:545:16:[m[K [01;36m[Knote: [m[K‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’ previously defined here
+  545 | BT::NodeStatus [01;36m[KCheckWorkDeviceCompleted[m[K::tick()
+      |                [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:620:16:[m[K [01;31m[Kerror: [m[K‘[01m[KCheckForNextCycle[m[K’ has not been declared
+  620 | BT::NodeStatus [01;31m[KCheckForNextCycle[m[K::tick()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:620:16:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:545:16:[m[K [01;36m[Knote: [m[K‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’ previously defined here
+  545 | BT::NodeStatus [01;36m[KCheckWorkDeviceCompleted[m[K::tick()
+      |                [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:727:16:[m[K [01;31m[Kerror: [m[K‘[01m[KSendRaiseArmCommand[m[K’ has not been declared
+  727 | BT::NodeStatus [01;31m[KSendRaiseArmCommand[m[K::tick()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:727:16:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:545:16:[m[K [01;36m[Knote: [m[K‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’ previously defined here
+  545 | BT::NodeStatus [01;36m[KCheckWorkDeviceCompleted[m[K::tick()
+      |                [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:736:11:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kstate[m[K’ [[01;35m[K-Wunused-variable[m[K]
+  736 |     auto& [01;35m[Kstate[m[K = GlobalState::getInstance();
+      |           [01;35m[K^~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K At global scope:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:744:16:[m[K [01;31m[Kerror: [m[K‘[01m[KSendLowerBucketCommand[m[K’ has not been declared
+  744 | BT::NodeStatus [01;31m[KSendLowerBucketCommand[m[K::tick()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:744:16:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:545:16:[m[K [01;36m[Knote: [m[K‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’ previously defined here
+  545 | BT::NodeStatus [01;36m[KCheckWorkDeviceCompleted[m[K::tick()
+      |                [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:753:11:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kstate[m[K’ [[01;35m[K-Wunused-variable[m[K]
+  753 |     auto& [01;35m[Kstate[m[K = GlobalState::getInstance();
+      |           [01;35m[K^~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K At global scope:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:761:16:[m[K [01;31m[Kerror: [m[K‘[01m[KSendScoopCommand[m[K’ has not been declared
+  761 | BT::NodeStatus [01;31m[KSendScoopCommand[m[K::tick()
+      |                [01;31m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:761:16:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:545:16:[m[K [01;36m[Knote: [m[K‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’ previously defined here
+  545 | BT::NodeStatus [01;36m[KCheckWorkDeviceCompleted[m[K::tick()
+      |                [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:778:41:[m[K [01;31m[Kerror: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ has no member named ‘[01m[KisDumpCommandActive[m[K’
+  778 |     bool already_sent = is_dump ? state.[01;31m[KisDumpCommandActive[m[K() : state.isScoopCommandActive();
+      |                                         [01;31m[K^~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:778:71:[m[K [01;31m[Kerror: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ has no member named ‘[01m[KisScoopCommandActive[m[K’
+  778 |     bool already_sent = is_dump ? state.isDumpCommandActive() : state.[01;31m[KisScoopCommandActive[m[K();
+      |                                                                       [01;31m[K^~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:800:15:[m[K [01;31m[Kerror: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ has no member named ‘[01m[KsetDumpCommandActive[m[K’
+  800 |         state.[01;31m[KsetDumpCommandActive[m[K(true);
+      |               [01;31m[K^~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:803:15:[m[K [01;31m[Kerror: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ has no member named ‘[01m[KsetScoopCommandActive[m[K’
+  803 |         state.[01;31m[KsetScoopCommandActive[m[K(true);
+      |               [01;31m[K^~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In member function ‘[01m[Kvirtual BT::NodeStatus autonomous_loader_bt::SendNavigationGoalParking::tick()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:954:11:[m[K [01;35m[Kwarning: [m[Kunused variable ‘[01m[Kstate[m[K’ [[01;35m[K-Wunused-variable[m[K]
+  954 |     auto& [01;35m[Kstate[m[K = GlobalState::getInstance();
+      |           [01;35m[K^~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K At global scope:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:992:16:[m[K [01;31m[Kerror: [m[K‘[01m[KWaitForWorkDeviceCompletion[m[K’ has not been declared
+  992 | BT::NodeStatus [01;31m[KWaitForWorkDeviceCompletion[m[K::onStart()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:998:16:[m[K [01;31m[Kerror: [m[K‘[01m[KWaitForWorkDeviceCompletion[m[K’ has not been declared
+  998 | BT::NodeStatus [01;31m[KWaitForWorkDeviceCompletion[m[K::onRunning()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[KBT::NodeStatus autonomous_loader_bt::onRunning()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1001:15:[m[K [01;31m[Kerror: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ has no member named ‘[01m[KisWorkDeviceCompleted[m[K’
+ 1001 |     if (state.[01;31m[KisWorkDeviceCompleted[m[K()) {
+      |               [01;31m[K^~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K At global scope:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1008:6:[m[K [01;31m[Kerror: [m[K‘[01m[KWaitForWorkDeviceCompletion[m[K’ has not been declared
+ 1008 | void [01;31m[KWaitForWorkDeviceCompletion[m[K::onHalted()
+      |      [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1013:16:[m[K [01;31m[Kerror: [m[K‘[01m[KWaitForScoopCompletion[m[K’ has not been declared
+ 1013 | BT::NodeStatus [01;31m[KWaitForScoopCompletion[m[K::onStart()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1013:16:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[KBT::NodeStatus autonomous_loader_bt::onStart()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:992:16:[m[K [01;36m[Knote: [m[K‘[01m[KBT::NodeStatus autonomous_loader_bt::onStart()[m[K’ previously defined here
+  992 | BT::NodeStatus [01;36m[KWaitForWorkDeviceCompletion[m[K::onStart()
+      |                [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1019:16:[m[K [01;31m[Kerror: [m[K‘[01m[KWaitForScoopCompletion[m[K’ has not been declared
+ 1019 | BT::NodeStatus [01;31m[KWaitForScoopCompletion[m[K::onRunning()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1019:16:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[KBT::NodeStatus autonomous_loader_bt::onRunning()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:998:16:[m[K [01;36m[Knote: [m[K‘[01m[KBT::NodeStatus autonomous_loader_bt::onRunning()[m[K’ previously defined here
+  998 | BT::NodeStatus [01;36m[KWaitForWorkDeviceCompletion[m[K::onRunning()
+      |                [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[KBT::NodeStatus autonomous_loader_bt::onRunning()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1022:15:[m[K [01;31m[Kerror: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ has no member named ‘[01m[KisScoopCompleted[m[K’
+ 1022 |     if (state.[01;31m[KisScoopCompleted[m[K()) {
+      |               [01;31m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K At global scope:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1029:6:[m[K [01;31m[Kerror: [m[K‘[01m[KWaitForScoopCompletion[m[K’ has not been declared
+ 1029 | void [01;31m[KWaitForScoopCompletion[m[K::onHalted()
+      |      [01;31m[K^~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1029:6:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[Kvoid autonomous_loader_bt::onHalted()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1008:6:[m[K [01;36m[Knote: [m[K‘[01m[Kvoid autonomous_loader_bt::onHalted()[m[K’ previously defined here
+ 1008 | void [01;36m[KWaitForWorkDeviceCompletion[m[K::onHalted()
+      |      [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1065:16:[m[K [01;31m[Kerror: [m[K‘[01m[KWaitForNavigationPlanningSuccess[m[K’ has not been declared
+ 1065 | BT::NodeStatus [01;31m[KWaitForNavigationPlanningSuccess[m[K::onStart()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1065:16:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[KBT::NodeStatus autonomous_loader_bt::onStart()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:992:16:[m[K [01;36m[Knote: [m[K‘[01m[KBT::NodeStatus autonomous_loader_bt::onStart()[m[K’ previously defined here
+  992 | BT::NodeStatus [01;36m[KWaitForWorkDeviceCompletion[m[K::onStart()
+      |                [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1071:16:[m[K [01;31m[Kerror: [m[K‘[01m[KWaitForNavigationPlanningSuccess[m[K’ has not been declared
+ 1071 | BT::NodeStatus [01;31m[KWaitForNavigationPlanningSuccess[m[K::onRunning()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1071:16:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[KBT::NodeStatus autonomous_loader_bt::onRunning()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:998:16:[m[K [01;36m[Knote: [m[K‘[01m[KBT::NodeStatus autonomous_loader_bt::onRunning()[m[K’ previously defined here
+  998 | BT::NodeStatus [01;36m[KWaitForWorkDeviceCompletion[m[K::onRunning()
+      |                [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1081:6:[m[K [01;31m[Kerror: [m[K‘[01m[KWaitForNavigationPlanningSuccess[m[K’ has not been declared
+ 1081 | void [01;31m[KWaitForNavigationPlanningSuccess[m[K::onHalted()
+      |      [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1081:6:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[Kvoid autonomous_loader_bt::onHalted()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1008:6:[m[K [01;36m[Knote: [m[K‘[01m[Kvoid autonomous_loader_bt::onHalted()[m[K’ previously defined here
+ 1008 | void [01;36m[KWaitForWorkDeviceCompletion[m[K::onHalted()
+      |      [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1103:16:[m[K [01;31m[Kerror: [m[K‘[01m[KResetWorkDeviceCompleted[m[K’ has not been declared
+ 1103 | BT::NodeStatus [01;31m[KResetWorkDeviceCompleted[m[K::tick()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1103:16:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:545:16:[m[K [01;36m[Knote: [m[K‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’ previously defined here
+  545 | BT::NodeStatus [01;36m[KCheckWorkDeviceCompleted[m[K::tick()
+      |                [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1106:11:[m[K [01;31m[Kerror: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ has no member named ‘[01m[KresetWorkDeviceCompleted[m[K’
+ 1106 |     state.[01;31m[KresetWorkDeviceCompleted[m[K();
+      |           [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K At global scope:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1110:16:[m[K [01;31m[Kerror: [m[K‘[01m[KResetScoopCompleted[m[K’ has not been declared
+ 1110 | BT::NodeStatus [01;31m[KResetScoopCompleted[m[K::tick()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1110:16:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:545:16:[m[K [01;36m[Knote: [m[K‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’ previously defined here
+  545 | BT::NodeStatus [01;36m[KCheckWorkDeviceCompleted[m[K::tick()
+      |                [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1113:11:[m[K [01;31m[Kerror: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ has no member named ‘[01m[KresetScoopCompleted[m[K’
+ 1113 |     state.[01;31m[KresetScoopCompleted[m[K();
+      |           [01;31m[K^~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K At global scope:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1124:16:[m[K [01;31m[Kerror: [m[K‘[01m[KResetNavigationPlanningSuccess[m[K’ has not been declared
+ 1124 | BT::NodeStatus [01;31m[KResetNavigationPlanningSuccess[m[K::tick()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1124:16:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:545:16:[m[K [01;36m[Knote: [m[K‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’ previously defined here
+  545 | BT::NodeStatus [01;36m[KCheckWorkDeviceCompleted[m[K::tick()
+      |                [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1138:16:[m[K [01;31m[Kerror: [m[K‘[01m[KResetArmRaisedAck[m[K’ has not been declared
+ 1138 | BT::NodeStatus [01;31m[KResetArmRaisedAck[m[K::tick()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1138:16:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:545:16:[m[K [01;36m[Knote: [m[K‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’ previously defined here
+  545 | BT::NodeStatus [01;36m[KCheckWorkDeviceCompleted[m[K::tick()
+      |                [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1141:11:[m[K [01;31m[Kerror: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ has no member named ‘[01m[KresetArmRaisedAck[m[K’
+ 1141 |     state.[01;31m[KresetArmRaisedAck[m[K();
+      |           [01;31m[K^~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K At global scope:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1145:16:[m[K [01;31m[Kerror: [m[K‘[01m[KResetBucketLoweredAck[m[K’ has not been declared
+ 1145 | BT::NodeStatus [01;31m[KResetBucketLoweredAck[m[K::tick()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1145:16:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:545:16:[m[K [01;36m[Knote: [m[K‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’ previously defined here
+  545 | BT::NodeStatus [01;36m[KCheckWorkDeviceCompleted[m[K::tick()
+      |                [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1148:11:[m[K [01;31m[Kerror: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ has no member named ‘[01m[KresetBucketLoweredAck[m[K’
+ 1148 |     state.[01;31m[KresetBucketLoweredAck[m[K();
+      |           [01;31m[K^~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K At global scope:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1152:16:[m[K [01;31m[Kerror: [m[K‘[01m[KCheckDistanceGreaterThan[m[K’ has not been declared
+ 1152 | BT::NodeStatus [01;31m[KCheckDistanceGreaterThan[m[K::tick()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1152:16:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:545:16:[m[K [01;36m[Knote: [m[K‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’ previously defined here
+  545 | BT::NodeStatus [01;36m[KCheckWorkDeviceCompleted[m[K::tick()
+      |                [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1155:10:[m[K [01;31m[Kerror: [m[K‘[01m[KgetInput[m[K’ was not declared in this scope; did you mean ‘[01m[Kgetopt[m[K’?
+ 1155 |     if (![01;31m[KgetInput[m[K("threshold_name", threshold_name)) {
+      |          [01;31m[K^~~~~~~~[m[K
+      |          [32m[Kgetopt[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K At global scope:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1175:16:[m[K [01;31m[Kerror: [m[K‘[01m[KCheckArmRaisedAck[m[K’ has not been declared
+ 1175 | BT::NodeStatus [01;31m[KCheckArmRaisedAck[m[K::tick()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1175:16:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:545:16:[m[K [01;36m[Knote: [m[K‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’ previously defined here
+  545 | BT::NodeStatus [01;36m[KCheckWorkDeviceCompleted[m[K::tick()
+      |                [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1178:22:[m[K [01;31m[Kerror: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ has no member named ‘[01m[KisArmRaisedAck[m[K’
+ 1178 |     bool ack = state.[01;31m[KisArmRaisedAck[m[K();
+      |                      [01;31m[K^~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K At global scope:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1184:16:[m[K [01;31m[Kerror: [m[K‘[01m[KCheckBucketLoweredAck[m[K’ has not been declared
+ 1184 | BT::NodeStatus [01;31m[KCheckBucketLoweredAck[m[K::tick()
+      |                [01;31m[K^~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1184:16:[m[K [01;31m[Kerror: [m[Kredefinition of ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:545:16:[m[K [01;36m[Knote: [m[K‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’ previously defined here
+  545 | BT::NodeStatus [01;36m[KCheckWorkDeviceCompleted[m[K::tick()
+      |                [01;36m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[KBT::NodeStatus autonomous_loader_bt::tick()[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1187:22:[m[K [01;31m[Kerror: [m[K‘[01m[Kclass autonomous_loader_bt::GlobalState[m[K’ has no member named ‘[01m[KisBucketLoweredAck[m[K’
+ 1187 |     bool ack = state.[01;31m[KisBucketLoweredAck[m[K();
+      |                      [01;31m[K^~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[Kvoid autonomous_loader_bt::RegisterNodes(BT::BehaviorTreeFactory&, ros::NodeHandle&)[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1203:30:[m[K [01;31m[Kerror: [m[K‘[01m[KCheckWorkDeviceCompleted[m[K’ was not declared in this scope
+ 1203 |     factory.registerNodeType<[01;31m[KCheckWorkDeviceCompleted[m[K>("CheckWorkDeviceCompleted");
+      |                              [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1203:82:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KBT::BehaviorTreeFactory::registerNodeType<<expression error> >(const char [25])[m[K’
+ 1203 |     factory.registerNodeType<CheckWorkDeviceCompleted>("CheckWorkDeviceCompleted"[01;31m[K)[m[K;
+      |                                                                                  [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, const PortsList&, ExtraArgs ...)[m[K’
+  325 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, const PortsList& ports, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1203:82:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1203 |     factory.registerNodeType<CheckWorkDeviceCompleted>("CheckWorkDeviceCompleted"[01;31m[K)[m[K;
+      |                                                                                  [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...)[m[K’
+  361 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1203:82:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1203 |     factory.registerNodeType<CheckWorkDeviceCompleted>("CheckWorkDeviceCompleted"[01;31m[K)[m[K;
+      |                                                                                  [01;31m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1204:30:[m[K [01;31m[Kerror: [m[K‘[01m[KCheckScoopCompleted[m[K’ was not declared in this scope
+ 1204 |     factory.registerNodeType<[01;31m[KCheckScoopCompleted[m[K>("CheckScoopCompleted");
+      |                              [01;31m[K^~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1204:72:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KBT::BehaviorTreeFactory::registerNodeType<<expression error> >(const char [20])[m[K’
+ 1204 |     factory.registerNodeType<CheckScoopCompleted>("CheckScoopCompleted"[01;31m[K)[m[K;
+      |                                                                        [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, const PortsList&, ExtraArgs ...)[m[K’
+  325 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, const PortsList& ports, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1204:72:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1204 |     factory.registerNodeType<CheckScoopCompleted>("CheckScoopCompleted"[01;31m[K)[m[K;
+      |                                                                        [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...)[m[K’
+  361 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1204:72:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1204 |     factory.registerNodeType<CheckScoopCompleted>("CheckScoopCompleted"[01;31m[K)[m[K;
+      |                                                                        [01;31m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1205:30:[m[K [01;31m[Kerror: [m[K‘[01m[KCheckNavigationPlanningSuccess[m[K’ was not declared in this scope
+ 1205 |     factory.registerNodeType<[01;31m[KCheckNavigationPlanningSuccess[m[K>("CheckNavigationPlanningSuccess");
+      |                              [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1205:94:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KBT::BehaviorTreeFactory::registerNodeType<<expression error> >(const char [31])[m[K’
+ 1205 |     factory.registerNodeType<CheckNavigationPlanningSuccess>("CheckNavigationPlanningSuccess"[01;31m[K)[m[K;
+      |                                                                                              [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, const PortsList&, ExtraArgs ...)[m[K’
+  325 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, const PortsList& ports, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1205:94:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1205 |     factory.registerNodeType<CheckNavigationPlanningSuccess>("CheckNavigationPlanningSuccess"[01;31m[K)[m[K;
+      |                                                                                              [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...)[m[K’
+  361 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1205:94:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1205 |     factory.registerNodeType<CheckNavigationPlanningSuccess>("CheckNavigationPlanningSuccess"[01;31m[K)[m[K;
+      |                                                                                              [01;31m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1208:30:[m[K [01;31m[Kerror: [m[K‘[01m[KCheckDistanceGreaterThan[m[K’ was not declared in this scope
+ 1208 |     factory.registerNodeType<[01;31m[KCheckDistanceGreaterThan[m[K>("CheckDistanceGreaterThan");
+      |                              [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1208:82:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KBT::BehaviorTreeFactory::registerNodeType<<expression error> >(const char [25])[m[K’
+ 1208 |     factory.registerNodeType<CheckDistanceGreaterThan>("CheckDistanceGreaterThan"[01;31m[K)[m[K;
+      |                                                                                  [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, const PortsList&, ExtraArgs ...)[m[K’
+  325 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, const PortsList& ports, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1208:82:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1208 |     factory.registerNodeType<CheckDistanceGreaterThan>("CheckDistanceGreaterThan"[01;31m[K)[m[K;
+      |                                                                                  [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...)[m[K’
+  361 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1208:82:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1208 |     factory.registerNodeType<CheckDistanceGreaterThan>("CheckDistanceGreaterThan"[01;31m[K)[m[K;
+      |                                                                                  [01;31m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1210:30:[m[K [01;31m[Kerror: [m[K‘[01m[KCheckForNextCycle[m[K’ was not declared in this scope
+ 1210 |     factory.registerNodeType<[01;31m[KCheckForNextCycle[m[K>("CheckForNextCycle");
+      |                              [01;31m[K^~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1210:68:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KBT::BehaviorTreeFactory::registerNodeType<<expression error> >(const char [18])[m[K’
+ 1210 |     factory.registerNodeType<CheckForNextCycle>("CheckForNextCycle"[01;31m[K)[m[K;
+      |                                                                    [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, const PortsList&, ExtraArgs ...)[m[K’
+  325 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, const PortsList& ports, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1210:68:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1210 |     factory.registerNodeType<CheckForNextCycle>("CheckForNextCycle"[01;31m[K)[m[K;
+      |                                                                    [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...)[m[K’
+  361 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1210:68:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1210 |     factory.registerNodeType<CheckForNextCycle>("CheckForNextCycle"[01;31m[K)[m[K;
+      |                                                                    [01;31m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1211:30:[m[K [01;31m[Kerror: [m[K‘[01m[KCheckArmRaisedAck[m[K’ was not declared in this scope
+ 1211 |     factory.registerNodeType<[01;31m[KCheckArmRaisedAck[m[K>("CheckArmRaisedAck");
+      |                              [01;31m[K^~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1211:68:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KBT::BehaviorTreeFactory::registerNodeType<<expression error> >(const char [18])[m[K’
+ 1211 |     factory.registerNodeType<CheckArmRaisedAck>("CheckArmRaisedAck"[01;31m[K)[m[K;
+      |                                                                    [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, const PortsList&, ExtraArgs ...)[m[K’
+  325 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, const PortsList& ports, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1211:68:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1211 |     factory.registerNodeType<CheckArmRaisedAck>("CheckArmRaisedAck"[01;31m[K)[m[K;
+      |                                                                    [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...)[m[K’
+  361 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1211:68:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1211 |     factory.registerNodeType<CheckArmRaisedAck>("CheckArmRaisedAck"[01;31m[K)[m[K;
+      |                                                                    [01;31m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1212:30:[m[K [01;31m[Kerror: [m[K‘[01m[KCheckBucketLoweredAck[m[K’ was not declared in this scope
+ 1212 |     factory.registerNodeType<[01;31m[KCheckBucketLoweredAck[m[K>("CheckBucketLoweredAck");
+      |                              [01;31m[K^~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1212:76:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KBT::BehaviorTreeFactory::registerNodeType<<expression error> >(const char [22])[m[K’
+ 1212 |     factory.registerNodeType<CheckBucketLoweredAck>("CheckBucketLoweredAck"[01;31m[K)[m[K;
+      |                                                                            [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, const PortsList&, ExtraArgs ...)[m[K’
+  325 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, const PortsList& ports, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1212:76:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1212 |     factory.registerNodeType<CheckBucketLoweredAck>("CheckBucketLoweredAck"[01;31m[K)[m[K;
+      |                                                                            [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...)[m[K’
+  361 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1212:76:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1212 |     factory.registerNodeType<CheckBucketLoweredAck>("CheckBucketLoweredAck"[01;31m[K)[m[K;
+      |                                                                            [01;31m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1221:30:[m[K [01;31m[Kerror: [m[K‘[01m[KSendRaiseArmCommand[m[K’ was not declared in this scope
+ 1221 |     factory.registerNodeType<[01;31m[KSendRaiseArmCommand[m[K>("SendRaiseArmCommand");
+      |                              [01;31m[K^~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1221:72:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KBT::BehaviorTreeFactory::registerNodeType<<expression error> >(const char [20])[m[K’
+ 1221 |     factory.registerNodeType<SendRaiseArmCommand>("SendRaiseArmCommand"[01;31m[K)[m[K;
+      |                                                                        [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, const PortsList&, ExtraArgs ...)[m[K’
+  325 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, const PortsList& ports, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1221:72:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1221 |     factory.registerNodeType<SendRaiseArmCommand>("SendRaiseArmCommand"[01;31m[K)[m[K;
+      |                                                                        [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...)[m[K’
+  361 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1221:72:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1221 |     factory.registerNodeType<SendRaiseArmCommand>("SendRaiseArmCommand"[01;31m[K)[m[K;
+      |                                                                        [01;31m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1222:30:[m[K [01;31m[Kerror: [m[K‘[01m[KSendLowerBucketCommand[m[K’ was not declared in this scope
+ 1222 |     factory.registerNodeType<[01;31m[KSendLowerBucketCommand[m[K>("SendLowerBucketCommand");
+      |                              [01;31m[K^~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1222:78:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KBT::BehaviorTreeFactory::registerNodeType<<expression error> >(const char [23])[m[K’
+ 1222 |     factory.registerNodeType<SendLowerBucketCommand>("SendLowerBucketCommand"[01;31m[K)[m[K;
+      |                                                                              [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, const PortsList&, ExtraArgs ...)[m[K’
+  325 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, const PortsList& ports, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1222:78:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1222 |     factory.registerNodeType<SendLowerBucketCommand>("SendLowerBucketCommand"[01;31m[K)[m[K;
+      |                                                                              [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...)[m[K’
+  361 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1222:78:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1222 |     factory.registerNodeType<SendLowerBucketCommand>("SendLowerBucketCommand"[01;31m[K)[m[K;
+      |                                                                              [01;31m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1223:30:[m[K [01;31m[Kerror: [m[K‘[01m[KSendScoopCommand[m[K’ was not declared in this scope
+ 1223 |     factory.registerNodeType<[01;31m[KSendScoopCommand[m[K>("SendScoopCommand");
+      |                              [01;31m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1223:66:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KBT::BehaviorTreeFactory::registerNodeType<<expression error> >(const char [17])[m[K’
+ 1223 |     factory.registerNodeType<SendScoopCommand>("SendScoopCommand"[01;31m[K)[m[K;
+      |                                                                  [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, const PortsList&, ExtraArgs ...)[m[K’
+  325 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, const PortsList& ports, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1223:66:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1223 |     factory.registerNodeType<SendScoopCommand>("SendScoopCommand"[01;31m[K)[m[K;
+      |                                                                  [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...)[m[K’
+  361 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1223:66:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1223 |     factory.registerNodeType<SendScoopCommand>("SendScoopCommand"[01;31m[K)[m[K;
+      |                                                                  [01;31m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1232:30:[m[K [01;31m[Kerror: [m[K‘[01m[KWaitForWorkDeviceCompletion[m[K’ was not declared in this scope; did you mean ‘[01m[KWaitForArmBucketCompletion[m[K’?
+ 1232 |     factory.registerNodeType<[01;31m[KWaitForWorkDeviceCompletion[m[K>("WaitForWorkDeviceCompletion");
+      |                              [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+      |                              [32m[KWaitForArmBucketCompletion[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1232:88:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KBT::BehaviorTreeFactory::registerNodeType<<expression error> >(const char [28])[m[K’
+ 1232 |     factory.registerNodeType<WaitForWorkDeviceCompletion>("WaitForWorkDeviceCompletion"[01;31m[K)[m[K;
+      |                                                                                        [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, const PortsList&, ExtraArgs ...)[m[K’
+  325 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, const PortsList& ports, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1232:88:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1232 |     factory.registerNodeType<WaitForWorkDeviceCompletion>("WaitForWorkDeviceCompletion"[01;31m[K)[m[K;
+      |                                                                                        [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...)[m[K’
+  361 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1232:88:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1232 |     factory.registerNodeType<WaitForWorkDeviceCompletion>("WaitForWorkDeviceCompletion"[01;31m[K)[m[K;
+      |                                                                                        [01;31m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1233:30:[m[K [01;31m[Kerror: [m[K‘[01m[KWaitForScoopCompletion[m[K’ was not declared in this scope; did you mean ‘[01m[KWaitForArmBucketCompletion[m[K’?
+ 1233 |     factory.registerNodeType<[01;31m[KWaitForScoopCompletion[m[K>("WaitForScoopCompletion");
+      |                              [01;31m[K^~~~~~~~~~~~~~~~~~~~~~[m[K
+      |                              [32m[KWaitForArmBucketCompletion[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1233:78:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KBT::BehaviorTreeFactory::registerNodeType<<expression error> >(const char [23])[m[K’
+ 1233 |     factory.registerNodeType<WaitForScoopCompletion>("WaitForScoopCompletion"[01;31m[K)[m[K;
+      |                                                                              [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, const PortsList&, ExtraArgs ...)[m[K’
+  325 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, const PortsList& ports, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1233:78:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1233 |     factory.registerNodeType<WaitForScoopCompletion>("WaitForScoopCompletion"[01;31m[K)[m[K;
+      |                                                                              [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...)[m[K’
+  361 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1233:78:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1233 |     factory.registerNodeType<WaitForScoopCompletion>("WaitForScoopCompletion"[01;31m[K)[m[K;
+      |                                                                              [01;31m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1235:30:[m[K [01;31m[Kerror: [m[K‘[01m[KWaitForNavigationPlanningSuccess[m[K’ was not declared in this scope
+ 1235 |     factory.registerNodeType<[01;31m[KWaitForNavigationPlanningSuccess[m[K>("WaitForNavigationPlanningSuccess");
+      |                              [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1235:98:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KBT::BehaviorTreeFactory::registerNodeType<<expression error> >(const char [33])[m[K’
+ 1235 |     factory.registerNodeType<WaitForNavigationPlanningSuccess>("WaitForNavigationPlanningSuccess"[01;31m[K)[m[K;
+      |                                                                                                  [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, const PortsList&, ExtraArgs ...)[m[K’
+  325 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, const PortsList& ports, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1235:98:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1235 |     factory.registerNodeType<WaitForNavigationPlanningSuccess>("WaitForNavigationPlanningSuccess"[01;31m[K)[m[K;
+      |                                                                                                  [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...)[m[K’
+  361 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1235:98:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1235 |     factory.registerNodeType<WaitForNavigationPlanningSuccess>("WaitForNavigationPlanningSuccess"[01;31m[K)[m[K;
+      |                                                                                                  [01;31m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1237:30:[m[K [01;31m[Kerror: [m[K‘[01m[KResetWorkDeviceCompleted[m[K’ was not declared in this scope
+ 1237 |     factory.registerNodeType<[01;31m[KResetWorkDeviceCompleted[m[K>("ResetWorkDeviceCompleted");
+      |                              [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1237:82:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KBT::BehaviorTreeFactory::registerNodeType<<expression error> >(const char [25])[m[K’
+ 1237 |     factory.registerNodeType<ResetWorkDeviceCompleted>("ResetWorkDeviceCompleted"[01;31m[K)[m[K;
+      |                                                                                  [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, const PortsList&, ExtraArgs ...)[m[K’
+  325 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, const PortsList& ports, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1237:82:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1237 |     factory.registerNodeType<ResetWorkDeviceCompleted>("ResetWorkDeviceCompleted"[01;31m[K)[m[K;
+      |                                                                                  [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...)[m[K’
+  361 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1237:82:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1237 |     factory.registerNodeType<ResetWorkDeviceCompleted>("ResetWorkDeviceCompleted"[01;31m[K)[m[K;
+      |                                                                                  [01;31m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1238:30:[m[K [01;31m[Kerror: [m[K‘[01m[KResetScoopCompleted[m[K’ was not declared in this scope
+ 1238 |     factory.registerNodeType<[01;31m[KResetScoopCompleted[m[K>("ResetScoopCompleted");
+      |                              [01;31m[K^~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1238:72:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KBT::BehaviorTreeFactory::registerNodeType<<expression error> >(const char [20])[m[K’
+ 1238 |     factory.registerNodeType<ResetScoopCompleted>("ResetScoopCompleted"[01;31m[K)[m[K;
+      |                                                                        [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, const PortsList&, ExtraArgs ...)[m[K’
+  325 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, const PortsList& ports, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1238:72:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1238 |     factory.registerNodeType<ResetScoopCompleted>("ResetScoopCompleted"[01;31m[K)[m[K;
+      |                                                                        [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...)[m[K’
+  361 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1238:72:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1238 |     factory.registerNodeType<ResetScoopCompleted>("ResetScoopCompleted"[01;31m[K)[m[K;
+      |                                                                        [01;31m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1240:30:[m[K [01;31m[Kerror: [m[K‘[01m[KResetNavigationPlanningSuccess[m[K’ was not declared in this scope
+ 1240 |     factory.registerNodeType<[01;31m[KResetNavigationPlanningSuccess[m[K>("ResetNavigationPlanningSuccess");
+      |                              [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1240:94:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KBT::BehaviorTreeFactory::registerNodeType<<expression error> >(const char [31])[m[K’
+ 1240 |     factory.registerNodeType<ResetNavigationPlanningSuccess>("ResetNavigationPlanningSuccess"[01;31m[K)[m[K;
+      |                                                                                              [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, const PortsList&, ExtraArgs ...)[m[K’
+  325 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, const PortsList& ports, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1240:94:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1240 |     factory.registerNodeType<ResetNavigationPlanningSuccess>("ResetNavigationPlanningSuccess"[01;31m[K)[m[K;
+      |                                                                                              [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...)[m[K’
+  361 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1240:94:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1240 |     factory.registerNodeType<ResetNavigationPlanningSuccess>("ResetNavigationPlanningSuccess"[01;31m[K)[m[K;
+      |                                                                                              [01;31m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1242:30:[m[K [01;31m[Kerror: [m[K‘[01m[KResetArmRaisedAck[m[K’ was not declared in this scope
+ 1242 |     factory.registerNodeType<[01;31m[KResetArmRaisedAck[m[K>("ResetArmRaisedAck");
+      |                              [01;31m[K^~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1242:68:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KBT::BehaviorTreeFactory::registerNodeType<<expression error> >(const char [18])[m[K’
+ 1242 |     factory.registerNodeType<ResetArmRaisedAck>("ResetArmRaisedAck"[01;31m[K)[m[K;
+      |                                                                    [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, const PortsList&, ExtraArgs ...)[m[K’
+  325 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, const PortsList& ports, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1242:68:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1242 |     factory.registerNodeType<ResetArmRaisedAck>("ResetArmRaisedAck"[01;31m[K)[m[K;
+      |                                                                    [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...)[m[K’
+  361 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1242:68:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1242 |     factory.registerNodeType<ResetArmRaisedAck>("ResetArmRaisedAck"[01;31m[K)[m[K;
+      |                                                                    [01;31m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1243:30:[m[K [01;31m[Kerror: [m[K‘[01m[KResetBucketLoweredAck[m[K’ was not declared in this scope
+ 1243 |     factory.registerNodeType<[01;31m[KResetBucketLoweredAck[m[K>("ResetBucketLoweredAck");
+      |                              [01;31m[K^~~~~~~~~~~~~~~~~~~~~[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1243:76:[m[K [01;31m[Kerror: [m[Kno matching function for call to ‘[01m[KBT::BehaviorTreeFactory::registerNodeType<<expression error> >(const char [22])[m[K’
+ 1243 |     factory.registerNodeType<ResetBucketLoweredAck>("ResetBucketLoweredAck"[01;31m[K)[m[K;
+      |                                                                            [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, const PortsList&, ExtraArgs ...)[m[K’
+  325 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, const PortsList& ports, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:325:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1243:76:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1243 |     factory.registerNodeType<ResetBucketLoweredAck>("ResetBucketLoweredAck"[01;31m[K)[m[K;
+      |                                                                            [01;31m[K^[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[Kcandidate: ‘[01m[Ktemplate<class T, class ... ExtraArgs> void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...)[m[K’
+  361 |   void [01;36m[KregisterNodeType[m[K(const std::string& ID, ExtraArgs... args)
+      |        [01;36m[K^~~~~~~~~~~~~~~~[m[K
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:361:8:[m[K [01;36m[Knote: [m[K  template argument deduction/substitution failed:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1243:76:[m[K [01;31m[Kerror: [m[Ktemplate argument 1 is invalid
+ 1243 |     factory.registerNodeType<ResetBucketLoweredAck>("ResetBucketLoweredAck"[01;31m[K)[m[K;
+      |                                                                            [01;31m[K^[m[K
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1197:71:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Knh[m[K’ [[01;35m[K-Wunused-parameter[m[K]
+ 1197 | void RegisterNodes(BT::BehaviorTreeFactory& factory, [01;35m[Kros::NodeHandle& nh[m[K)
+      |                                                      [01;35m[K~~~~~~~~~~~~~~~~~^~[m[K
+In file included from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘[01m[Kvoid BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::CheckEndTask; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>][m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1200:58:[m[K   required from here
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:378:21:[m[K [01;31m[Kerror: [m[Kstatic assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+  378 |       static_assert([01;31m[K!(param_constructable && !has_static_ports_list)[m[K,
+      |                     [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘[01m[Kvoid BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::CheckPauseTask; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>][m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1201:62:[m[K   required from here
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:378:21:[m[K [01;31m[Kerror: [m[Kstatic assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘[01m[Kvoid BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::CheckNewTask; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>][m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1202:58:[m[K   required from here
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:378:21:[m[K [01;31m[Kerror: [m[Kstatic assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘[01m[Kvoid BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::CheckNavigationArrived; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>][m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1206:78:[m[K   required from here
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:378:21:[m[K [01;31m[Kerror: [m[Kstatic assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘[01m[Kvoid BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::CheckScoopPointZero; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>][m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1209:72:[m[K   required from here
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:378:21:[m[K [01;31m[Kerror: [m[Kstatic assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘[01m[Kvoid BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::SetPointAccumulationStart; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>][m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1217:84:[m[K   required from here
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:378:21:[m[K [01;31m[Kerror: [m[Kstatic assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘[01m[Kvoid BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::RequestScoopPoint; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>][m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1225:68:[m[K   required from here
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:378:21:[m[K [01;31m[Kerror: [m[Kstatic assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘[01m[Kvoid BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::SendNavigationGoalBinCenter; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>][m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1226:88:[m[K   required from here
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:378:21:[m[K [01;31m[Kerror: [m[Kstatic assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘[01m[Kvoid BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::SendNavigationGoalScoopPoint; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>][m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1227:90:[m[K   required from here
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:378:21:[m[K [01;31m[Kerror: [m[Kstatic assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘[01m[Kvoid BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::SendNavigationGoalHopper; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>][m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1228:82:[m[K   required from here
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:378:21:[m[K [01;31m[Kerror: [m[Kstatic assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘[01m[Kvoid BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::SendNavigationGoalParking; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>][m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1229:84:[m[K   required from here
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:378:21:[m[K [01;31m[Kerror: [m[Kstatic assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘[01m[Kvoid BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::PauseNavigation; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>][m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1230:64:[m[K   required from here
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:378:21:[m[K [01;31m[Kerror: [m[Kstatic assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘[01m[Kvoid BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::WaitForNavigationArrival; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>][m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1234:82:[m[K   required from here
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:378:21:[m[K [01;31m[Kerror: [m[Kstatic assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘[01m[Kvoid BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::GetAndSetCurrentTask; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>][m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1236:74:[m[K   required from here
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:378:21:[m[K [01;31m[Kerror: [m[Kstatic assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘[01m[Kvoid BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::ResetNavigationArrived; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>][m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1239:78:[m[K   required from here
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:378:21:[m[K [01;31m[Kerror: [m[Kstatic assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘[01m[Kvoid BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::ResetDistanceToGoal; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>][m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1241:72:[m[K   required from here
+[01m[K/usr/local/include/behaviortree_cpp/bt_factory.h:378:21:[m[K [01;31m[Kerror: [m[Kstatic assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+make[2]: *** [CMakeFiles/autonomous_loader_bt_node.dir/build.make:63：CMakeFiles/autonomous_loader_bt_node.dir/src/autonomous_loader_bt_node.cpp.o] 错误 1
+make[2]: *** 正在等待未完成的任务....
+make[2]: *** [CMakeFiles/autonomous_loader_bt_node.dir/build.make:76：CMakeFiles/autonomous_loader_bt_node.dir/src/loader_bt_nodes.cpp.o] 错误 1
+make[1]: *** [CMakeFiles/Makefile2:708：CMakeFiles/autonomous_loader_bt_node.dir/all] 错误 2
+make: *** [Makefile:141：all] 错误 2

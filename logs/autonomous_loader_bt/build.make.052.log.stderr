@@ -1,0 +1,225 @@
+In file included from /home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h: In static member function ‘static BT::PortsList autonomous_loader_bt::WaitForArmBucketCompletion::providedPorts()’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:187:91: error: no matching function for call to ‘InputPort<double>(const char [10], double)’
+  187 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0) }; }
+      |                                                                                           ^
+In file included from /usr/local/include/behaviortree_cpp/tree_node.h:21,
+                 from /usr/local/include/behaviortree_cpp/control_node.h:17,
+                 from /usr/local/include/behaviortree_cpp/controls/parallel_node.h:17,
+                 from /usr/local/include/behaviortree_cpp/behavior_tree.h:16,
+                 from /usr/local/include/behaviortree_cpp/bt_factory.h:25,
+                 from /home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4,
+                 from /home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1:
+/usr/local/include/behaviortree_cpp/basic_types.h:476:1: note: candidate: ‘std::pair<std::__cxx11::basic_string<char>, BT::PortInfo> BT::InputPort(BT::StringView, BT::StringView) [with T = double; BT::StringView = std::basic_string_view<char>]’
+  476 | InputPort(StringView name, StringView description = {})
+      | ^~~~~~~~~
+/usr/local/include/behaviortree_cpp/basic_types.h:476:39: note:   no known conversion for argument 2 from ‘double’ to ‘BT::StringView’ {aka ‘std::basic_string_view<char>’}
+  476 | InputPort(StringView name, StringView description = {})
+      |                            ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/usr/local/include/behaviortree_cpp/basic_types.h:546:1: note: candidate: ‘template<class T, class DefaultT> std::pair<std::__cxx11::basic_string<char>, BT::PortInfo> BT::InputPort(BT::StringView, const DefaultT&, BT::StringView)’
+  546 | InputPort(StringView name, const DefaultT& default_value, StringView description)
+      | ^~~~~~~~~
+/usr/local/include/behaviortree_cpp/basic_types.h:546:1: note:   template argument deduction/substitution failed:
+In file included from /home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:187:91: note:   candidate expects 3 arguments, 2 provided
+  187 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0) }; }
+      |                                                                                           ^
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:187:93: error: could not convert ‘{<expression error>}’ from ‘<brace-enclosed initializer list>’ to ‘BT::PortsList’ {aka ‘std::unordered_map<std::__cxx11::basic_string<char>, BT::PortInfo>’}
+  187 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0) }; }
+      |                                                                                             ^
+      |                                                                                             |
+      |                                                                                             <brace-enclosed initializer list>
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h: In static member function ‘static BT::PortsList autonomous_loader_bt::WaitForPointAccumulationDone::providedPorts()’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:207:91: error: no matching function for call to ‘InputPort<double>(const char [10], double)’
+  207 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0) }; }
+      |                                                                                           ^
+In file included from /usr/local/include/behaviortree_cpp/tree_node.h:21,
+                 from /usr/local/include/behaviortree_cpp/control_node.h:17,
+                 from /usr/local/include/behaviortree_cpp/controls/parallel_node.h:17,
+                 from /usr/local/include/behaviortree_cpp/behavior_tree.h:16,
+                 from /usr/local/include/behaviortree_cpp/bt_factory.h:25,
+                 from /home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4,
+                 from /home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1:
+/usr/local/include/behaviortree_cpp/basic_types.h:476:1: note: candidate: ‘std::pair<std::__cxx11::basic_string<char>, BT::PortInfo> BT::InputPort(BT::StringView, BT::StringView) [with T = double; BT::StringView = std::basic_string_view<char>]’
+  476 | InputPort(StringView name, StringView description = {})
+      | ^~~~~~~~~
+/usr/local/include/behaviortree_cpp/basic_types.h:476:39: note:   no known conversion for argument 2 from ‘double’ to ‘BT::StringView’ {aka ‘std::basic_string_view<char>’}
+  476 | InputPort(StringView name, StringView description = {})
+      |                            ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/usr/local/include/behaviortree_cpp/basic_types.h:546:1: note: candidate: ‘template<class T, class DefaultT> std::pair<std::__cxx11::basic_string<char>, BT::PortInfo> BT::InputPort(BT::StringView, const DefaultT&, BT::StringView)’
+  546 | InputPort(StringView name, const DefaultT& default_value, StringView description)
+      | ^~~~~~~~~
+/usr/local/include/behaviortree_cpp/basic_types.h:546:1: note:   template argument deduction/substitution failed:
+In file included from /home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:207:91: note:   candidate expects 3 arguments, 2 provided
+  207 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0) }; }
+      |                                                                                           ^
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:207:93: error: could not convert ‘{<expression error>}’ from ‘<brace-enclosed initializer list>’ to ‘BT::PortsList’ {aka ‘std::unordered_map<std::__cxx11::basic_string<char>, BT::PortInfo>’}
+  207 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0) }; }
+      |                                                                                             ^
+      |                                                                                             |
+      |                                                                                             <brace-enclosed initializer list>
+In file included from /home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/autonomous_loader_bt_node.cpp:13:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h: In static member function ‘static BT::PortsList autonomous_loader_bt::WaitForArmBucketCompletion::providedPorts()’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:187:91: error: no matching function for call to ‘InputPort<double>(const char [10], double)’
+  187 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0) }; }
+      |                                                                                           ^
+In file included from /usr/local/include/behaviortree_cpp/tree_node.h:21,
+                 from /usr/local/include/behaviortree_cpp/control_node.h:17,
+                 from /usr/local/include/behaviortree_cpp/controls/parallel_node.h:17,
+                 from /usr/local/include/behaviortree_cpp/behavior_tree.h:16,
+                 from /usr/local/include/behaviortree_cpp/bt_factory.h:25,
+                 from /home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/autonomous_loader_bt_node.cpp:3:
+/usr/local/include/behaviortree_cpp/basic_types.h:476:1: note: candidate: ‘std::pair<std::__cxx11::basic_string<char>, BT::PortInfo> BT::InputPort(BT::StringView, BT::StringView) [with T = double; BT::StringView = std::basic_string_view<char>]’
+  476 | InputPort(StringView name, StringView description = {})
+      | ^~~~~~~~~
+/usr/local/include/behaviortree_cpp/basic_types.h:476:39: note:   no known conversion for argument 2 from ‘double’ to ‘BT::StringView’ {aka ‘std::basic_string_view<char>’}
+  476 | InputPort(StringView name, StringView description = {})
+      |                            ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/usr/local/include/behaviortree_cpp/basic_types.h:546:1: note: candidate: ‘template<class T, class DefaultT> std::pair<std::__cxx11::basic_string<char>, BT::PortInfo> BT::InputPort(BT::StringView, const DefaultT&, BT::StringView)’
+  546 | InputPort(StringView name, const DefaultT& default_value, StringView description)
+      | ^~~~~~~~~
+/usr/local/include/behaviortree_cpp/basic_types.h:546:1: note:   template argument deduction/substitution failed:
+In file included from /home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/autonomous_loader_bt_node.cpp:13:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:187:91: note:   candidate expects 3 arguments, 2 provided
+  187 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0) }; }
+      |                                                                                           ^
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:187:93: error: could not convert ‘{<expression error>}’ from ‘<brace-enclosed initializer list>’ to ‘BT::PortsList’ {aka ‘std::unordered_map<std::__cxx11::basic_string<char>, BT::PortInfo>’}
+  187 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0) }; }
+      |                                                                                             ^
+      |                                                                                             |
+      |                                                                                             <brace-enclosed initializer list>
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h: In static member function ‘static BT::PortsList autonomous_loader_bt::WaitForPointAccumulationDone::providedPorts()’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:207:91: error: no matching function for call to ‘InputPort<double>(const char [10], double)’
+  207 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0) }; }
+      |                                                                                           ^
+In file included from /usr/local/include/behaviortree_cpp/tree_node.h:21,
+                 from /usr/local/include/behaviortree_cpp/control_node.h:17,
+                 from /usr/local/include/behaviortree_cpp/controls/parallel_node.h:17,
+                 from /usr/local/include/behaviortree_cpp/behavior_tree.h:16,
+                 from /usr/local/include/behaviortree_cpp/bt_factory.h:25,
+                 from /home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/autonomous_loader_bt_node.cpp:3:
+/usr/local/include/behaviortree_cpp/basic_types.h:476:1: note: candidate: ‘std::pair<std::__cxx11::basic_string<char>, BT::PortInfo> BT::InputPort(BT::StringView, BT::StringView) [with T = double; BT::StringView = std::basic_string_view<char>]’
+  476 | InputPort(StringView name, StringView description = {})
+      | ^~~~~~~~~
+/usr/local/include/behaviortree_cpp/basic_types.h:476:39: note:   no known conversion for argument 2 from ‘double’ to ‘BT::StringView’ {aka ‘std::basic_string_view<char>’}
+  476 | InputPort(StringView name, StringView description = {})
+      |                            ~~~~~~~~~~~^~~~~~~~~~~~~~~~
+/usr/local/include/behaviortree_cpp/basic_types.h:546:1: note: candidate: ‘template<class T, class DefaultT> std::pair<std::__cxx11::basic_string<char>, BT::PortInfo> BT::InputPort(BT::StringView, const DefaultT&, BT::StringView)’
+  546 | InputPort(StringView name, const DefaultT& default_value, StringView description)
+      | ^~~~~~~~~
+/usr/local/include/behaviortree_cpp/basic_types.h:546:1: note:   template argument deduction/substitution failed:
+In file included from /home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/autonomous_loader_bt_node.cpp:13:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:207:91: note:   candidate expects 3 arguments, 2 provided
+  207 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0) }; }
+      |                                                                                           ^
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:207:93: error: could not convert ‘{<expression error>}’ from ‘<brace-enclosed initializer list>’ to ‘BT::PortsList’ {aka ‘std::unordered_map<std::__cxx11::basic_string<char>, BT::PortInfo>’}
+  207 |     static BT::PortsList providedPorts() { return { BT::InputPort<double>("timeout_s", 0.0) }; }
+      |                                                                                             ^
+      |                                                                                             |
+      |                                                                                             <brace-enclosed initializer list>
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp: In function ‘void autonomous_loader_bt::RegisterNodes(BT::BehaviorTreeFactory&, ros::NodeHandle&)’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:527:13: error: ‘class BT::BehaviorTreeFactory’ has no member named ‘registerDummyNode’
+  527 |     factory.registerDummyNode<BT::SyncActionNode>("CheckForNextCycle");
+      |             ^~~~~~~~~~~~~~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:527:49: error: expected primary-expression before ‘>’ token
+  527 |     factory.registerDummyNode<BT::SyncActionNode>("CheckForNextCycle");
+      |                                                 ^
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:528:13: error: ‘class BT::BehaviorTreeFactory’ has no member named ‘registerDummyNode’
+  528 |     factory.registerDummyNode<BT::SyncActionNode>("ResetNavigationPlanningSuccess");
+      |             ^~~~~~~~~~~~~~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:528:49: error: expected primary-expression before ‘>’ token
+  528 |     factory.registerDummyNode<BT::SyncActionNode>("ResetNavigationPlanningSuccess");
+      |                                                 ^
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:499:71: warning: unused parameter ‘nh’ [-Wunused-parameter]
+  499 | void RegisterNodes(BT::BehaviorTreeFactory& factory, ros::NodeHandle& nh)
+      |                                                      ~~~~~~~~~~~~~~~~~^~
+In file included from /home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:4,
+                 from /home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1:
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::CheckEndTask; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>]’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:502:58:   required from here
+/usr/local/include/behaviortree_cpp/bt_factory.h:378:21: error: static assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+  378 |       static_assert(!(param_constructable && !has_static_ports_list),
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::CheckPauseTask; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>]’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:503:62:   required from here
+/usr/local/include/behaviortree_cpp/bt_factory.h:378:21: error: static assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::CheckNewTask; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>]’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:504:58:   required from here
+/usr/local/include/behaviortree_cpp/bt_factory.h:378:21: error: static assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::CheckNavigationArrived; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>]’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:505:78:   required from here
+/usr/local/include/behaviortree_cpp/bt_factory.h:378:21: error: static assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::CheckScoopPointZero; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>]’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:507:72:   required from here
+/usr/local/include/behaviortree_cpp/bt_factory.h:378:21: error: static assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::SetPointAccumulationStart; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>]’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:512:84:   required from here
+/usr/local/include/behaviortree_cpp/bt_factory.h:378:21: error: static assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::RequestScoopPoint; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>]’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:514:68:   required from here
+/usr/local/include/behaviortree_cpp/bt_factory.h:378:21: error: static assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::SendNavigationGoalBinCenter; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>]’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:515:88:   required from here
+/usr/local/include/behaviortree_cpp/bt_factory.h:378:21: error: static assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::SendNavigationGoalScoopPoint; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>]’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:516:90:   required from here
+/usr/local/include/behaviortree_cpp/bt_factory.h:378:21: error: static assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::SendNavigationGoalHopper; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>]’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:517:82:   required from here
+/usr/local/include/behaviortree_cpp/bt_factory.h:378:21: error: static assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::SendNavigationGoalParking; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>]’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:518:84:   required from here
+/usr/local/include/behaviortree_cpp/bt_factory.h:378:21: error: static assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::PauseNavigation; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>]’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:519:64:   required from here
+/usr/local/include/behaviortree_cpp/bt_factory.h:378:21: error: static assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::WaitForNavigationArrival; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>]’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:521:82:   required from here
+/usr/local/include/behaviortree_cpp/bt_factory.h:378:21: error: static assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::GetAndSetCurrentTask; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>]’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:522:74:   required from here
+/usr/local/include/behaviortree_cpp/bt_factory.h:378:21: error: static assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::ResetNavigationArrived; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>]’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:523:78:   required from here
+/usr/local/include/behaviortree_cpp/bt_factory.h:378:21: error: static assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+/usr/local/include/behaviortree_cpp/bt_factory.h: In instantiation of ‘void BT::BehaviorTreeFactory::registerNodeType(const string&, ExtraArgs ...) [with T = autonomous_loader_bt::ResetDistanceToGoal; ExtraArgs = {}; std::string = std::__cxx11::basic_string<char>]’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:524:72:   required from here
+/usr/local/include/behaviortree_cpp/bt_factory.h:378:21: error: static assertion failed: [registerNode]: you MUST implement the static method:
+  PortsList providedPorts();
+
+make[2]: *** [CMakeFiles/autonomous_loader_bt_node.dir/build.make:63：CMakeFiles/autonomous_loader_bt_node.dir/src/autonomous_loader_bt_node.cpp.o] 错误 1
+make[2]: *** 正在等待未完成的任务....
+make[2]: *** [CMakeFiles/autonomous_loader_bt_node.dir/build.make:76：CMakeFiles/autonomous_loader_bt_node.dir/src/loader_bt_nodes.cpp.o] 错误 1
+make[1]: *** [CMakeFiles/Makefile2:708：CMakeFiles/autonomous_loader_bt_node.dir/all] 错误 2
+make: *** [Makefile:141：all] 错误 2

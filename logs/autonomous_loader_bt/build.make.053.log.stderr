@@ -1,0 +1,20 @@
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp: In function ‘void autonomous_loader_bt::RegisterNodes(BT::BehaviorTreeFactory&, ros::NodeHandle&)’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:527:13: error: ‘class BT::BehaviorTreeFactory’ has no member named ‘registerDummyNode’
+  527 |     factory.registerDummyNode<BT::SyncActionNode>("CheckForNextCycle");
+      |             ^~~~~~~~~~~~~~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:527:49: error: expected primary-expression before ‘>’ token
+  527 |     factory.registerDummyNode<BT::SyncActionNode>("CheckForNextCycle");
+      |                                                 ^
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:528:13: error: ‘class BT::BehaviorTreeFactory’ has no member named ‘registerDummyNode’
+  528 |     factory.registerDummyNode<BT::SyncActionNode>("ResetNavigationPlanningSuccess");
+      |             ^~~~~~~~~~~~~~~~~
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:528:49: error: expected primary-expression before ‘>’ token
+  528 |     factory.registerDummyNode<BT::SyncActionNode>("ResetNavigationPlanningSuccess");
+      |                                                 ^
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:499:71: warning: unused parameter ‘nh’ [-Wunused-parameter]
+  499 | void RegisterNodes(BT::BehaviorTreeFactory& factory, ros::NodeHandle& nh)
+      |                                                      ~~~~~~~~~~~~~~~~~^~
+make[2]: *** [CMakeFiles/autonomous_loader_bt_node.dir/build.make:76：CMakeFiles/autonomous_loader_bt_node.dir/src/loader_bt_nodes.cpp.o] 错误 1
+make[2]: *** 正在等待未完成的任务....
+make[1]: *** [CMakeFiles/Makefile2:708：CMakeFiles/autonomous_loader_bt_node.dir/all] 错误 2
+make: *** [Makefile:141：all] 错误 2

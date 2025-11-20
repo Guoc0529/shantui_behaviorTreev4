@@ -179,6 +179,8 @@ if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/autonomous_loader_bt" TYPE PROGRAM FILES
     "/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/scripts/module_simulator.py"
     "/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/scripts/test_full_workflow.py"
+    "/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/scripts/interactive_tester.py"
+    "/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/scripts/mock_spading_service.py"
     )
 endif()
 

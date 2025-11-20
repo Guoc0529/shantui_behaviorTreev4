@@ -1,0 +1,4 @@
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[Kvoid autonomous_loader_bt::RegisterNodes(BT::BehaviorTreeFactory&, ros::NodeHandle&)[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:552:71:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Knh[m[K’ [[01;35m[K-Wunused-parameter[m[K]
+  552 | void RegisterNodes(BT::BehaviorTreeFactory& factory, [01;35m[Kros::NodeHandle& nh[m[K)
+      |                                                      [01;35m[K~~~~~~~~~~~~~~~~~^~[m[K

@@ -1,6 +1,0 @@
-[INFO] [1763017835.166032]: [Test] Dummy Navigate Action Server 'navigate' started
-[INFO] [1763017835.168268]: [Test] ParamEmulator started (ArmBucketState/PointAccumulation)
-[INFO] [1763017835.171892]: [Test] ParamEmulator: observed ArmBucketState=10
-[INFO] [1763017835.174182]: [Test] State machine test started. Ensure autonomous_loader_bt_node is running.
-[INFO] [1763017836.175116]: [Test] Published TaskCommand: id=1 bin=1 hopper=1 type=scoop
-[INFO] [1763017836.370939]: [Test] ParamEmulator: observed ArmBucketState=2

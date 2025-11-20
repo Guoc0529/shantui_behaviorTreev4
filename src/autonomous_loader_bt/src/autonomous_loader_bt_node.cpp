@@ -38,7 +38,7 @@ public:
         nh_.param<std::string>("config_file", config_file, "loader_config.yaml");
         nh_.param<double>("tree_loop_rate", loop_rate, 10.0);
         nh_.param<bool>("enable_logging", enable_logging, true);
-        nh_.param<bool>("enable_console_logging", enable_console_logging, false);  // Disable console logging by default
+        nh_.param<bool>("enable_console_logging", enable_console_logging, false);
         nh_.param<std::string>("log_file", log_file, "autonomous_loader_logs.btlog");
 
         ROS_INFO("Starting autonomous loader robot behavior tree node");
@@ -56,18 +56,15 @@ public:
         auto& topic_manager = autonomous_loader_bt::ROSTopicManager::getInstance();
         topic_manager.initialize(nh_);
 
-        // Wire action feedback to GlobalState
+        // 将Action的反馈连接到GlobalState
         topic_manager.setDistanceUpdateCallback([](double dist){
-            auto& st = autonomous_loader_bt::GlobalState::getInstance();
-            st.setDistanceToGoal(dist);
-        });
-        topic_manager.setPlanningActiveCallback([](bool active){
-            auto& st = autonomous_loader_bt::GlobalState::getInstance();
-            st.setNavigationPlanningSuccess(active);
+            autonomous_loader_bt::GlobalState::getInstance().setDistanceToGoal(dist);
         });
         topic_manager.setArrivalCallback([](bool arrived){
-            auto& st = autonomous_loader_bt::GlobalState::getInstance();
-            st.setNavigationArrived(arrived);
+            autonomous_loader_bt::GlobalState::getInstance().setNavigationArrived(arrived);
+        });
+        topic_manager.setPoseUpdateCallback([](const geometry_msgs::PoseStamped& pose){
+            autonomous_loader_bt::GlobalState::getInstance().setCurrentPose(pose);
         });
 
         // 创建BehaviorTree工厂
@@ -77,7 +74,7 @@ public:
         autonomous_loader_bt::RegisterNodes(factory, nh_);
 
         try {
-            // Build tree file path
+            // 构建行为树文件路径
             std::string tree_path = getPackagePath() + "/trees/" + tree_file;
             
             // 创建行为树
@@ -102,83 +99,59 @@ public:
     }
 
 private:
-    /**
-     * @brief 获取此包的根路径 (在 src/ 目录下)
-     *
-     * 此函数从 CMake 在编译时注入的 AUTONOMOUS_LOADER_BT_PATH 宏获取路径。
-     *
-     * 这避免了使用 ros::package::getPath() (可能导致堆损坏)     */
     std::string getPackagePath()
     {
         auto exists = [](const std::string& p){ return !p.empty() && access(p.c_str(), F_OK) == 0; };
 
-        // 0) 允许通过参数覆盖（便于部署/测试）
         std::string param_path;
         if (nh_.getParam("package_root", param_path) && exists(param_path)) {
             ROS_INFO("[PATH] Using param(~package_root): %s", param_path.c_str());
             return param_path;
         }
 
-        // 1) 编译期注入路径
-        {
-            std::string macro_path = XSTR(AUTONOMOUS_LOADER_BT_PATH);
-            if (!macro_path.empty() && macro_path != "AUTONOMOUS_LOADER_BT_PATH" && exists(macro_path)) {
-                return macro_path;
-            }
+        std::string macro_path = XSTR(AUTONOMOUS_LOADER_BT_PATH);
+        if (!macro_path.empty() && macro_path != "AUTONOMOUS_LOADER_BT_PATH" && exists(macro_path)) {
+            return macro_path;
         }
 
-        // 2) rospack 查询
-        {
-            std::string rospack_path = ros::package::getPath("autonomous_loader_bt");
-            if (exists(rospack_path)) {
-                ROS_INFO("[PATH] Using ros::package::getPath(): %s", rospack_path.c_str());
-                return rospack_path;
-            }
+        std::string rospack_path = ros::package::getPath("autonomous_loader_bt");
+        if (exists(rospack_path)) {
+            ROS_INFO("[PATH] Using ros::package::getPath(): %s", rospack_path.c_str());
+            return rospack_path;
         }
 
-        // 3) 从可执行程序路径向上搜索包含 trees/ 与 config/ 的目录
-        {
-            char exe_buf[4096] = {0};
-            ssize_t n = readlink("/proc/self/exe", exe_buf, sizeof(exe_buf)-1);
-            if (n > 0) {
-                std::string exe_path(exe_buf);
-                // 去掉文件名，向上爬若干层
-                auto dir = exe_path.substr(0, exe_path.find_last_of('/'));
-                for (int i = 0; i < 8 && !dir.empty(); ++i) {
-                    std::string candidate = dir;
-                    // 首选典型源码路径
-                    if (exists(candidate + "/src/autonomous_loader_bt")) {
-                        ROS_INFO("[PATH] Fallback to discovered src path: %s", (candidate + "/src/autonomous_loader_bt").c_str());
-                        return candidate + "/src/autonomous_loader_bt";
-                    }
-                    // 其次查找包含 trees/ 与 config/
-                    if (exists(candidate + "/trees") && exists(candidate + "/config")) {
-                        ROS_INFO("[PATH] Fallback to discovered package-like path: %s", candidate.c_str());
-                        return candidate;
-                    }
-                    // 向上一级
-                    auto pos = dir.find_last_of('/');
-                    if (pos == std::string::npos) break;
-                    dir = dir.substr(0, pos);
+        char exe_buf[4096] = {0};
+        ssize_t n = readlink("/proc/self/exe", exe_buf, sizeof(exe_buf)-1);
+        if (n > 0) {
+            std::string exe_path(exe_buf);
+            auto dir = exe_path.substr(0, exe_path.find_last_of('/'));
+            for (int i = 0; i < 8 && !dir.empty(); ++i) {
+                std::string candidate = dir;
+                if (exists(candidate + "/src/autonomous_loader_bt")) {
+                    ROS_INFO("[PATH] Fallback to discovered src path: %s", (candidate + "/src/autonomous_loader_bt").c_str());
+                    return candidate + "/src/autonomous_loader_bt";
                 }
-            }
-        }
-
-        // 4) 最后尝试 CWD/src/autonomous_loader_bt 或 CWD
-        {
-            char cwd[4096] = {0};
-            if (getcwd(cwd, sizeof(cwd))) {
-                std::string guess = std::string(cwd) + "/src/autonomous_loader_bt";
-                if (exists(guess)) {
-                    ROS_INFO("[PATH] Fallback to CWD/src path: %s", guess.c_str());
-                    return guess;
+                if (exists(candidate + "/trees") && exists(candidate + "/config")) {
+                    ROS_INFO("[PATH] Fallback to discovered package-like path: %s", candidate.c_str());
+                    return candidate;
                 }
-                ROS_INFO("[PATH] Fallback to CWD: %s", cwd);
-                return std::string(cwd);
+                auto pos = dir.find_last_of('/');
+                if (pos == std::string::npos) break;
+                dir = dir.substr(0, pos);
             }
         }
 
-        // 理论不应到此，仍返回当前目录
+        char cwd[4096] = {0};
+        if (getcwd(cwd, sizeof(cwd))) {
+            std::string guess = std::string(cwd) + "/src/autonomous_loader_bt";
+            if (exists(guess)) {
+                ROS_INFO("[PATH] Fallback to CWD/src path: %s", guess.c_str());
+                return guess;
+            }
+            ROS_INFO("[PATH] Fallback to CWD: %s", cwd);
+            return std::string(cwd);
+        }
+
         ROS_ERROR("[PATH] Unable to resolve package path; using '.'");
         return std::string(".");
     }
@@ -198,40 +171,22 @@ private:
         // 发布者
         status_pub_ = nh_.advertise<std_msgs::String>("state_machine/status", 10);
         workstate_pub_ = nh_.advertise<std_msgs::Int8>("workstate", 10);
-        // 仅保留暂停导航（如仍需）；导航目标改用 /move_base action
-        navigation_pause_pub_ = nh_.advertise<std_msgs::Bool>("navigation/pause", 10);
         
         // 订阅者
-        start_task_sub_ = nh_.subscribe("scheduler/start_task", 10, 
-                                        &AutonomousLoaderBTNode::startTaskCallback, this);
-        pause_task_sub_ = nh_.subscribe("scheduler/pause_task", 10, 
-                                       &AutonomousLoaderBTNode::pauseTaskCallback, this);
-        end_task_sub_ = nh_.subscribe("scheduler/end_task", 10, 
-                                     &AutonomousLoaderBTNode::endTaskCallback, this);
-        // Deprecated (parameter protocol in use):
-        // work_device_completed_sub_ = nh_.subscribe("work_device/task_completed", 10, 
-        //                                           &AutonomousLoaderBTNode::workDeviceCompletedCallback, this);
-        // Deprecated subscriptions (replaced by parameter protocol and /move_base action)
-        // arm_raised_sub_ = nh_.subscribe("work_device/arm_raised", 10, &AutonomousLoaderBTNode::armRaisedCallback, this);
-        // bucket_lowered_sub_ = nh_.subscribe("work_device/bucket_lowered", 10, &AutonomousLoaderBTNode::bucketLoweredCallback, this);
-        // scoop_completed_sub_ = nh_.subscribe("scoop/scoop_completed", 10, &AutonomousLoaderBTNode::scoopCompletedCallback, this);
-        // navigation_planning_success_sub_ = nh_.subscribe("navigation/planning_success", 10, &AutonomousLoaderBTNode::navigationPlanningSuccessCallback, this);
-        // navigation_arrived_sub_ = nh_.subscribe("navigation/arrived", 10, &AutonomousLoaderBTNode::navigationArrivedCallback, this);
-        // distance_to_goal_sub_ = nh_.subscribe("navigation/distance_to_goal", 10, &AutonomousLoaderBTNode::distanceToGoalCallback, this);
-        // current_pose_sub_ = nh_.subscribe("navigation/current_pose", 10, &AutonomousLoaderBTNode::currentPoseCallback, this);
+        start_task_sub_ = nh_.subscribe("scheduler/start_task", 10, &AutonomousLoaderBTNode::startTaskCallback, this);
+        pause_task_sub_ = nh_.subscribe("scheduler/pause_task", 10, &AutonomousLoaderBTNode::pauseTaskCallback, this);
+        end_task_sub_ = nh_.subscribe("scheduler/end_task", 10, &AutonomousLoaderBTNode::endTaskCallback, this);
         
         // 服务端：接收调度下发任务
         task_service_ = nh_.advertiseService("liaodou", &AutonomousLoaderBTNode::taskServiceCallback, this);
         
         ROS_INFO("Service /liaodou advertised (private namespace: %s/liaodou)", nh_.getNamespace().c_str());
         ROS_INFO("Waiting for task requests from scheduler...");
-
         ROS_INFO("All ROS topics set up");
     }
 
     void setupLoggers(const std::string& log_file, bool enable_console)
     {
-        // 控制台日志记录器（可选，默认禁用）
         if (enable_console) {
             console_logger_ = std::make_unique<BT::StdCoutLogger>(tree_);
             ROS_INFO("Console logging enabled");
@@ -239,7 +194,6 @@ private:
             ROS_INFO("Console logging disabled (use enable_console_logging:=true to enable)");
         }
         
-        // 文件日志记录器
         try {
             file_logger_ = std::make_unique<BT::FileLogger2>(tree_, log_file);
             ROS_INFO("File logging enabled: %s", log_file.c_str());
@@ -251,21 +205,12 @@ private:
     void executeTree(const ros::TimerEvent&)
     {
         try {
-            // 执行行为树的一个tick
             BT::NodeStatus status = tree_.tickOnce();
-            
-            // 发布状态信息
             publishStatus(status);
             publishWorkState(status);
             
-            // If tree execution completes, can restart or stop
             if (status == BT::NodeStatus::SUCCESS || status == BT::NodeStatus::FAILURE) {
-                // ROS_INFO("Behavior tree execution completed, status: %s", 
-                //         (status == BT::NodeStatus::SUCCESS) ? "SUCCESS" : "FAILURE");
-                
-                // Can restart the tree
                 tree_.haltTree();
-                // ROS_INFO("Restarting behavior tree");
             }
             
         } catch (const std::exception& e) {
@@ -277,120 +222,68 @@ private:
     {
         std_msgs::String status_msg;
         switch (status) {
-            case BT::NodeStatus::SUCCESS:
-                status_msg.data = "SUCCESS";
-                break;
-            case BT::NodeStatus::FAILURE:
-                status_msg.data = "FAILURE";
-                break;
-            case BT::NodeStatus::RUNNING:
-                status_msg.data = "RUNNING";
-                break;
-            case BT::NodeStatus::IDLE:
-                status_msg.data = "IDLE";
-                break;
-            case BT::NodeStatus::SKIPPED:
-                status_msg.data = "SKIPPED";
-                break;
+            case BT::NodeStatus::SUCCESS: status_msg.data = "SUCCESS"; break;
+            case BT::NodeStatus::FAILURE: status_msg.data = "FAILURE"; break;
+            case BT::NodeStatus::RUNNING: status_msg.data = "RUNNING"; break;
+            case BT::NodeStatus::IDLE:    status_msg.data = "IDLE";    break;
+            case BT::NodeStatus::SKIPPED: status_msg.data = "SKIPPED"; break;
         }
         status_pub_.publish(status_msg);
     }
 
-    // 0空闲 1执行中 2暂停中 3结束中 4已结束
     void publishWorkState(BT::NodeStatus bt_status)
     {
         int8_t work_state = 0;
-
         auto& state = autonomous_loader_bt::GlobalState::getInstance();
-        const bool is_pausing = state.isPauseTask();
-        const bool is_ending = state.isEndTask();
-        const bool has_tasks = state.hasNewTask();
 
-        if (is_pausing) {
+        if (state.isPauseTask()) {
             work_state = 2; // 暂停中
-        } else if (is_ending) {
-            // 若尚未完全结束，标记为结束中
-            work_state = (bt_status == BT::NodeStatus::IDLE) ? 4 : 3;
-        } else if (bt_status == BT::NodeStatus::RUNNING || has_tasks) {
+        } else if (state.isEndTask()) {
+            work_state = (bt_status == BT::NodeStatus::IDLE) ? 4 : 3; // 结束中/已结束
+        } else if (bt_status == BT::NodeStatus::RUNNING || state.hasNewTask()) {
             work_state = 1; // 执行中
-        } else if (bt_status == BT::NodeStatus::IDLE) {
+        } else {
             work_state = 0; // 空闲
         }
 
-        std_msgs::Int8 msg;
-        msg.data = work_state;
+        std_msgs::Int8 msg; msg.data = work_state;
         workstate_pub_.publish(msg);
         nh_.setParam("workstate", static_cast<int>(work_state));
     }
-
 
     // ========== ROS回调函数 ==========
 
     void startTaskCallback(const autonomous_loader_msgs::TaskCommand::ConstPtr& msg)
     {
-        ROS_INFO("Received start task command - Task ID: %d, Bin: %d, Hopper: %d, Type: %s", 
-                 msg->task_id, msg->bin_id, msg->hopper_id, msg->task_type.c_str());
-        
-        auto& state = autonomous_loader_bt::GlobalState::getInstance();
-        
-        // Create task
+        ROS_INFO("Received start task command - Task ID: %d, Bin: %d, Hopper: %d", msg->task_id, msg->bin_id, msg->hopper_id);
         autonomous_loader_bt::Task task(msg->task_id, msg->bin_id, msg->hopper_id, msg->task_type);
-        
-        // Add to task queue
-        state.addTask(task);
-
-        // Set initial ArmBucketState=2 per spec
+        autonomous_loader_bt::GlobalState::getInstance().addTask(task);
         nh_.setParam("ArmBucketState", 2);
         ROS_INFO("Set param ArmBucketState=2 (prepare raise arm)");
-        
-        // Check queue size after adding
-        bool has_new = state.hasNewTask();
-        ROS_INFO("Task added to queue. Has new task: %s", has_new ? "yes" : "no");
     }
 
     void pauseTaskCallback(const std_msgs::Bool::ConstPtr& msg)
     {
-        auto& state = autonomous_loader_bt::GlobalState::getInstance();
-        state.setPauseTask(msg->data);
+        autonomous_loader_bt::GlobalState::getInstance().setPauseTask(msg->data);
         ROS_INFO("Received pause task command: %s", msg->data ? "yes" : "no");
     }
 
     void endTaskCallback(const std_msgs::Bool::ConstPtr& msg)
     {
-        auto& state = autonomous_loader_bt::GlobalState::getInstance();
-        state.setEndTask(msg->data);
+        autonomous_loader_bt::GlobalState::getInstance().setEndTask(msg->data);
         ROS_INFO("Received end task command: %s", msg->data ? "yes" : "no");
     }
 
-    // Deprecated callbacks removed (parameter-server protocol and /move_base action are used)
-
-    // Service callback: receive task from scheduler and respond
     bool taskServiceCallback(shuju::cangdou::Request& req, shuju::cangdou::Response& res)
     {
         ROS_INFO("Received service task: taskID=%d, bin=%d, hopper=%d", req.taskID, req.cang, req.dou);
-
-        auto& state = autonomous_loader_bt::GlobalState::getInstance();
-
-        // Map service request to internal task (default type is "scoop")
-        autonomous_loader_bt::Task task(static_cast<int>(req.taskID),
-                                        static_cast<int>(req.cang),
-                                        static_cast<int>(req.dou),
-                                        "scoop");
-        state.addTask(task);
-
-        // Publish bin ID to parameter server
+        autonomous_loader_bt::Task task(req.taskID, req.cang, req.dou, "scoop");
+        autonomous_loader_bt::GlobalState::getInstance().addTask(task);
         nh_.setParam("canggoal", static_cast<int>(req.cang));
-        ROS_INFO("Parameter canggoal set to %d", static_cast<int>(req.cang));
-
-        // Respond immediately
         res.huiying = true;
-
-        // Update work state to running
         std_msgs::Int8 ws; ws.data = 1;
         workstate_pub_.publish(ws);
         nh_.setParam("workstate", 1);
-
-        ROS_INFO("Task added to queue and responded with huiying=true");
         return true;
     }
 
@@ -398,20 +291,15 @@ private:
     BT::Tree tree_;
     ros::Timer timer_;
     
-    // ROS发布者
     ros::Publisher status_pub_;
     ros::Publisher workstate_pub_;
-    ros::Publisher navigation_pause_pub_;
     
-    // ROS订阅者
     ros::Subscriber start_task_sub_;
     ros::Subscriber pause_task_sub_;
     ros::Subscriber end_task_sub_;
     
-    // 服务端
     ros::ServiceServer task_service_;
     
-    // 日志记录器
     std::unique_ptr<BT::StdCoutLogger> console_logger_;
     std::unique_ptr<BT::FileLogger2> file_logger_;
 };
@@ -419,7 +307,7 @@ private:
 int main(int argc, char** argv)
 {
     ros::init(argc, argv, "autonomous_loader_bt_node");
-    ros::NodeHandle nh("~");  // 私有命名空间
+    ros::NodeHandle nh("~");
     
     AutonomousLoaderBTNode node(nh);
     

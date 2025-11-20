@@ -1,0 +1,100 @@
+[  0%] Built target shuju_generate_messages_lisp
+[  0%] Built target std_srvs_generate_messages_lisp
+[  0%] Built target std_srvs_generate_messages_eus
+[  0%] Built target autonomous_loader_msgs_generate_messages_eus
+[  0%] Built target std_srvs_generate_messages_nodejs
+[  0%] Built target geometry_msgs_generate_messages_eus
+[  0%] Built target shuju_generate_messages_py
+[  0%] Built target shuju_generate_messages_nodejs
+[  0%] Built target std_msgs_generate_messages_py
+[  0%] Built target std_srvs_generate_messages_cpp
+[  0%] Built target std_msgs_generate_messages_cpp
+[  0%] Built target actionlib_generate_messages_cpp
+[  0%] Built target std_msgs_generate_messages_nodejs
+[  0%] Built target actionlib_msgs_generate_messages_py
+[  0%] Built target roscpp_generate_messages_lisp
+[  0%] Built target rosgraph_msgs_generate_messages_nodejs
+[  0%] Built target rosgraph_msgs_generate_messages_py
+[  0%] Built target rosgraph_msgs_generate_messages_lisp
+[  0%] Built target std_msgs_generate_messages_lisp
+[  0%] Built target geometry_msgs_generate_messages_py
+[  0%] Built target topic_tools_generate_messages_py
+[  0%] Built target roscpp_generate_messages_py
+[  0%] Built target roscpp_generate_messages_cpp
+[  0%] Built target roscpp_generate_messages_eus
+[  0%] Built target roscpp_generate_messages_nodejs
+[  0%] Built target geometry_msgs_generate_messages_lisp
+[  0%] Built target topic_tools_generate_messages_nodejs
+[  0%] Built target geometry_msgs_generate_messages_cpp
+[  0%] Built target std_srvs_generate_messages_py
+[  0%] Built target topic_tools_generate_messages_cpp
+[  0%] Built target geometry_msgs_generate_messages_nodejs
+[  0%] Built target shuju_generate_messages_eus
+[  0%] Built target actionlib_generate_messages_lisp
+[  0%] Built target move_base_msgs_generate_messages_cpp
+[  0%] Built target topic_tools_generate_messages_lisp
+[  0%] Built target topic_tools_generate_messages_eus
+[  0%] Built target rosgraph_msgs_generate_messages_eus
+[  0%] Built target rosgraph_msgs_generate_messages_cpp
+[  0%] Built target shuju_generate_messages_cpp
+[  0%] Built target actionlib_msgs_generate_messages_cpp
+[  0%] Built target actionlib_generate_messages_py
+[  0%] Built target actionlib_generate_messages_eus
+[  0%] Built target std_msgs_generate_messages_eus
+[  0%] Built target actionlib_msgs_generate_messages_nodejs
+[  0%] Built target actionlib_generate_messages_nodejs
+[  0%] Built target actionlib_msgs_generate_messages_lisp
+[  0%] Built target move_base_msgs_generate_messages_eus
+[  0%] Built target actionlib_msgs_generate_messages_eus
+[  0%] Built target autonomous_loader_msgs_generate_messages_py
+[  0%] Built target move_base_msgs_generate_messages_lisp
+[  0%] Built target autonomous_loader_msgs_generate_messages_lisp
+[  0%] Built target move_base_msgs_generate_messages_py
+[  0%] Built target move_base_msgs_generate_messages_nodejs
+[  0%] Built target autonomous_loader_msgs_generate_messages_cpp
+[  0%] Built target autonomous_loader_msgs_generate_messages_nodejs
+[35m[1mScanning dependencies of target autonomous_loader_bt_node[0m
+[ 66%] [32mBuilding CXX object CMakeFiles/autonomous_loader_bt_node.dir/src/loader_bt_nodes.cpp.o[0m
+[ 66%] [32mBuilding CXX object CMakeFiles/autonomous_loader_bt_node.dir/src/autonomous_loader_bt_node.cpp.o[0m
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[Kvoid autonomous_loader_bt::RegisterNodes(BT::BehaviorTreeFactory&, ros::NodeHandle&)[m[K’:
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:540:71:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Knh[m[K’ [[01;35m[K-Wunused-parameter[m[K]
+  540 | void RegisterNodes(BT::BehaviorTreeFactory& factory, [01;35m[Kros::NodeHandle& nh[m[K)
+      |                                                      [01;35m[K~~~~~~~~~~~~~~~~~^~[m[K
+In file included from [01m[K/usr/include/boost/function/detail/maybe_include.hpp:15[m[K,
+                 from [01m[K/usr/include/boost/function/detail/function_iterate.hpp:14[m[K,
+                 from [01m[K/usr/include/boost/preprocessor/iteration/detail/iter/forward1.hpp:48[m[K,
+                 from [01m[K/usr/include/boost/function.hpp:71[m[K,
+                 from [01m[K/opt/ros/noetic/include/ros/forwards.h:40[m[K,
+                 from [01m[K/opt/ros/noetic/include/ros/common.h:37[m[K,
+                 from [01m[K/opt/ros/noetic/include/ros/ros.h:43[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/loader_bt_nodes.h:7[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:1[m[K:
+/usr/include/boost/function/function_template.hpp: In instantiation of ‘[01m[Kstatic void boost::detail::function::void_function_obj_invoker0<FunctionObj, R>::invoke(boost::detail::function::function_buffer&) [with FunctionObj = std::nullptr_t; R = void][m[K’:
+[01m[K/usr/include/boost/function/function_template.hpp:931:38:[m[K   required from ‘[01m[Kvoid boost::function0<R>::assign_to(Functor) [with Functor = std::nullptr_t; R = void][m[K’
+[01m[K/usr/include/boost/function/function_template.hpp:720:7:[m[K   required from ‘[01m[Kboost::function0<R>::function0(Functor, typename boost::enable_if_<(! boost::is_integral<Functor>::value), int>::type) [with Functor = std::nullptr_t; R = void; typename boost::enable_if_<(! boost::is_integral<Functor>::value), int>::type = int][m[K’
+[01m[K/usr/include/boost/function/function_template.hpp:1068:16:[m[K   required from ‘[01m[Kboost::function<R()>::function(Functor, typename boost::enable_if_<(! boost::is_integral<Functor>::value), int>::type) [with Functor = std::nullptr_t; R = void; typename boost::enable_if_<(! boost::is_integral<Functor>::value), int>::type = int][m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/ros_topic_manager.h:63:9:[m[K   required from here
+[01m[K/usr/include/boost/function/function_template.hpp:158:11:[m[K [01;31m[Kerror: [m[Kexpression cannot be used as a function
+  158 |           [01;31m[KBOOST_FUNCTION_RETURN[m[K((*f)(BOOST_FUNCTION_ARGS));
+      |           [01;31m[K^~~~~~~~~~~~~~~~~~~~~[m[K
+In file included from [01m[K/usr/include/boost/function/detail/maybe_include.hpp:15[m[K,
+                 from [01m[K/usr/include/boost/function/detail/function_iterate.hpp:14[m[K,
+                 from [01m[K/usr/include/boost/preprocessor/iteration/detail/iter/forward1.hpp:48[m[K,
+                 from [01m[K/usr/include/boost/function.hpp:71[m[K,
+                 from [01m[K/opt/ros/noetic/include/ros/forwards.h:40[m[K,
+                 from [01m[K/opt/ros/noetic/include/ros/common.h:37[m[K,
+                 from [01m[K/opt/ros/noetic/include/ros/ros.h:43[m[K,
+                 from [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/autonomous_loader_bt_node.cpp:1[m[K:
+/usr/include/boost/function/function_template.hpp: In instantiation of ‘[01m[Kstatic void boost::detail::function::void_function_obj_invoker0<FunctionObj, R>::invoke(boost::detail::function::function_buffer&) [with FunctionObj = std::nullptr_t; R = void][m[K’:
+[01m[K/usr/include/boost/function/function_template.hpp:931:38:[m[K   required from ‘[01m[Kvoid boost::function0<R>::assign_to(Functor) [with Functor = std::nullptr_t; R = void][m[K’
+[01m[K/usr/include/boost/function/function_template.hpp:720:7:[m[K   required from ‘[01m[Kboost::function0<R>::function0(Functor, typename boost::enable_if_<(! boost::is_integral<Functor>::value), int>::type) [with Functor = std::nullptr_t; R = void; typename boost::enable_if_<(! boost::is_integral<Functor>::value), int>::type = int][m[K’
+[01m[K/usr/include/boost/function/function_template.hpp:1068:16:[m[K   required from ‘[01m[Kboost::function<R()>::function(Functor, typename boost::enable_if_<(! boost::is_integral<Functor>::value), int>::type) [with Functor = std::nullptr_t; R = void; typename boost::enable_if_<(! boost::is_integral<Functor>::value), int>::type = int][m[K’
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/include/autonomous_loader_bt/ros_topic_manager.h:63:9:[m[K   required from here
+[01m[K/usr/include/boost/function/function_template.hpp:158:11:[m[K [01;31m[Kerror: [m[Kexpression cannot be used as a function
+  158 |           [01;31m[KBOOST_FUNCTION_RETURN[m[K((*f)(BOOST_FUNCTION_ARGS));
+      |           [01;31m[K^~~~~~~~~~~~~~~~~~~~~[m[K
+make[2]: *** [CMakeFiles/autonomous_loader_bt_node.dir/build.make:63：CMakeFiles/autonomous_loader_bt_node.dir/src/autonomous_loader_bt_node.cpp.o] 错误 1
+make[2]: *** 正在等待未完成的任务....
+make[2]: *** [CMakeFiles/autonomous_loader_bt_node.dir/build.make:76：CMakeFiles/autonomous_loader_bt_node.dir/src/loader_bt_nodes.cpp.o] 错误 1
+make[1]: *** [CMakeFiles/Makefile2:708：CMakeFiles/autonomous_loader_bt_node.dir/all] 错误 2
+make: *** [Makefile:141：all] 错误 2

@@ -2,156 +2,187 @@
 <root BTCPP_format="4">
 
     <BehaviorTree ID="AutonomousLoaderTree">
-        <!-- 根：响应式，优先处理停止/暂停 -->
+        <!-- Root: Reactive Fallback to prioritize Stop/Pause commands -->
         <ReactiveFallback name="ROOT">
-            
-            <!-- 1) 停止 -->
+
+            <!-- 1) Stop Sequence -->
             <Sequence name="SEQ_STOP">
                 <CheckEndTask name="CheckEndTask"/>
-                
-                <!-- 重置内部标志（兼容保留） -->
-                <ResetWorkDeviceCompleted name="ResetWorkDeviceCompleted"/>
-                <ResetScoopCompleted name="ResetScoopCompleted"/>
-                <ResetNavigationArrived name="ResetNavigationArrived"/>
-                <ResetNavigationPlanningSuccess name="ResetNavigationPlanningSuccess"/>
-                
-                <!-- 回到停车点 -->
+                <ResetNavigationArrived name="ResetStopNav"/>
                 <SendNavigationGoalParking name="SendNavigationGoalParking"/>
-                <WaitForNavigationArrival name="WaitForParking"/>
+                <WaitForNavigationArrival name="WaitForParking" message="Returning to parking spot"/>
                 
-                <UpdateTaskProgress name="StopProgress" phase="stopping" progress="100.0" message="任务结束，返回停车点"/>
+                <!-- Step 10: Reset arm and bucket at the end of the mission -->
+                <SetArmBucketState name="SetABS_1_End" code="1"/>
+                <WaitForArmBucketCompletion name="WaitABS_1_End" timeout_s="0" message="Mission ended, resetting arm and bucket"/>
+
+                <UpdateTaskProgress name="StopProgress" phase="stopping" progress="100.0" message="Mission ended, returned to park and reset."/>
             </Sequence>
-            
-            <!-- 2) 暂停 -->
+
+            <!-- 2) Pause Sequence -->
             <Sequence name="SEQ_PAUSE">
                 <CheckPauseTask name="CheckPauseTask"/>
                 <PauseNavigation name="PauseNavigation"/>
-                <UpdateTaskProgress name="PauseProgress" phase="paused" progress="0.0" message="任务暂停"/>
+                <UpdateTaskProgress name="PauseProgress" phase="paused" progress="0.0" message="Task paused"/>
             </Sequence>
-            
-            <!-- 3) 工作/空闲 -->
+
+            <!-- 3) Main Work/Idle Fallback -->
             <Fallback name="SEL_WORK_IDLE">
-                
-                <!-- 3.1 任务循环入口 -->
+
+                <!-- 3.1 Task Loop Entry -->
                 <Sequence name="SEQ_TASK_LOOP">
                     <CheckNewTask name="CheckNewTask"/>
                     <GetAndSetCurrentTask name="GetAndSetCurrentTask"/>
-                    
-                    <!-- 每轮循环前的清理/重置（兼容保留） -->
-                    <ResetWorkDeviceCompleted name="ResetWorkDeviceCompletedStart"/>
-                    <ResetScoopCompleted name="ResetScoopCompletedStart"/>
-                    <ResetNavigationArrived name="ResetNavigationArrivedStart"/>
-                    <ResetNavigationPlanningSuccess name="ResetNavigationPlanningSuccessStart"/>
 
-                    <!-- 收到任务：ArmBucketState=2 并等待完成 -->
-                    <SetArmBucketState name="SetABS_2" code="2"/>
-                    <WaitForArmBucketCompletion name="WaitABS_2" timeout_s="0"/>
-                    
-                    <!-- 多循环 -->
+                    <!-- On new task: Set ArmBucketState=2 and wait for completion -->
+                    <SetArmBucketState name="SetABS_2_Init" code="2"/>
+                    <WaitForArmBucketCompletion name="WaitABS_2_Init" timeout_s="0" message="Task started, preparing arm"/>
+
+                    <!-- Multi-cycle loop -->
                     <KeepRunningUntilFailure name="RepeatUntilFail">
                         <Sequence name="SEQ_ONE_CYCLE">
-                            
-                            <!-- A: 铲料点选择/到达 -->
-                            <Sequence name="SEQ_SCOOP_POINT">
-                                <UpdateTaskProgress name="UP_SCP_REQ" phase="scooping" progress="20.0" message="请求铲料点"/>
+
+                            <!-- A: Select and navigate to the final scoop point -->
+                            <Sequence name="SEQ_SCOOP_POINT_NAV">
+                                <UpdateTaskProgress name="UP_SCP_REQ" phase="scooping" progress="20.0" message="Requesting scoop point"/>
                                 <RequestScoopPoint name="RequestScoopPoint"/>
-                                
+
                                 <Fallback name="SEL_HANDLE_SCOOP_POINT">
-                                    <!-- (0,0) 情况：去料仓中心 → 启动点云积累 → 等待完成 → 再次请求 -->
+                                    <!-- (0,0) case: Navigate to bin center -> Accumulate points -> Re-request scoop point -->
                                     <Sequence name="SEQ_ZERO_CASE">
                                         <CheckScoopPointZero name="CheckScoopPointZero"/>
                                         <ResetNavigationArrived name="ResetArrived_Bin"/>
-                                        <ResetNavigationPlanningSuccess name="ResetPlan_Bin"/>
+                                        <ResetDistanceToGoal name="ResetDist_Bin"/>
                                         <SendNavigationGoalBinCenter name="SendGoal_BinCenter"/>
-                                        <WaitForNavigationPlanningSuccess name="WaitPlan_BinCenter"/>
-                                        <WaitForNavigationArrival name="WaitArrive_BinCenter"/>
-
-                                        <!-- 到达中心后启动点云积累，并等待完成 -->
+                                        <WaitForNavigationArrival name="WaitArrive_BinCenter" message="Navigating to bin center"/>
                                         <SetPointAccumulationStart name="StartAccumulation"/>
-                                        <WaitForPointAccumulationDone name="WaitAccumulation" timeout_s="0"/>
-                                        
-                                        <!-- 再次请求铲料点（新计算结果） -->
+                                        <WaitForPointAccumulationDone name="WaitAccumulation" timeout_s="0" message="Arrived at bin center, waiting for point cloud calculation"/>
                                         <RequestScoopPoint name="RequestScoopPoint_Again"/>
                                     </Sequence>
-                                    
-                                    <!-- 非(0,0) 情况：直接确认 -->
-                                    <Sequence name="SEQ_NORMAL_CASE_READY">
-                                        <Inverter name="EnsureNonZero">
-                                            <CheckScoopPointZero name="CheckScoopPointNonZero"/>
-                                        </Inverter>
-                                    </Sequence>
+                                    <!-- Non-(0,0) case: Proceed directly -->
+                                    <Inverter><CheckScoopPointZero/></Inverter>
                                 </Fallback>
 
-                                <!-- 导航到最终铲料点 -->
-                                <Sequence name="SEQ_NAV_FINAL_SCOOP_POINT">
-                                    <ResetNavigationArrived name="ResetNavigationArrivedFinalScoop"/>
-                                    <ResetNavigationPlanningSuccess name="ResetNavigationPlanningSuccessFinalScoop"/>
-                                    <SendNavigationGoalScoopPoint name="SendNavigationGoalScoopPointFinal"/>
-                                    <WaitForNavigationPlanningSuccess name="WaitPlan_ScoopPointFinal"/>
-                                </Sequence>
+                                <!-- Navigate to the final scoop point -->
+                                <ResetNavigationArrived name="ResetArrived_FinalScoop"/>
+                                <ResetDistanceToGoal name="ResetDist_FinalScoop"/>
+                                <SendNavigationGoalScoopPoint name="SendGoal_ScoopPointFinal"/>
                             </Sequence>
-                            
-                            <!-- B: 距离≤3m 放平铲斗 ArmBucketState=3 → 等待完成；若到达铲料点仍未完成则失败 -->
-                            <ReactiveFallback name="SEQ_LOWER_BUCKET">
-                                <!-- 若已经完成可直接跳过 -->
-                                <WaitForArmBucketCompletion name="CheckABS_3_Completed" timeout_s="0.1"/>
-                                <Sequence name="DO_LOWER_BUCKET">
+
+                            <!-- B & C: Serially handle bucket lowering and scooping -->
+                            <Sequence name="SEQUENTIAL_SCOOP_ACTIONS">
+                                <!-- B: On approach to scoop point, lower the bucket -->
+                                <Sequence name="SEQ_LOWER_BUCKET_ON_APPROACH">
                                     <CheckDistanceThreshold name="CH_LOWER_DIST" threshold_name="lower_bucket_distance"/>
                                     <SetArmBucketState name="SetABS_3" code="3"/>
-                                    <WaitForArmBucketCompletion name="WaitABS_3" timeout_s="0"/>
+                                    <WaitForArmBucketCompletion name="WaitABS_3" timeout_s="0" message="Approaching scoop point (<=3m), lowering bucket"/>
                                 </Sequence>
-                            </ReactiveFallback>
 
-                            <!-- C: 到达铲料点后执行铲料动作 (ArmBucketState=7) -->
-                            <Sequence name="SEQ_EXECUTE_SCOOP_STAGE">
-                                <WaitForNavigationArrival name="WaitArrive_FinalScoopPoint"/>
-                                <SetArmBucketState name="SetABS_7" code="7"/>
-                                <WaitForArmBucketCompletion name="WaitABS_7" timeout_s="0"/>
+                                <!-- C: On arrival at scoop point, start scooping -->
+                                <Sequence name="SEQ_SCOOP_ON_ARRIVAL">
+                                    <WaitForNavigationArrival name="WaitArrive_FinalScoopPoint" message="Navigating to final scoop point"/>
+                                    <SetArmBucketState name="SetABS_7" code="7"/>
+                                    <WaitForArmBucketCompletion name="WaitABS_7" timeout_s="0" message="Arrived at scoop point, executing scoop"/>
+                                </Sequence>
                             </Sequence>
 
-                            <!-- D: 铲料阶段完成提示 -->
-                            <UpdateTaskProgress name="UP_SCOOP_DONE" phase="scooping" progress="50.0" message="铲料阶段完成或由下游触发"/>
-
-                            <!-- D: 卸料阶段：前往料斗 → 距离≤7m 抬臂(4) → 守护至≤4m必须完成 → 到点卸料(6) -->
+                            <!-- D: Dumping Phase -->
                             <Sequence name="SEQ_DUMP">
-                                <UpdateTaskProgress name="UP_DUMP_START" phase="dumping" progress="60.0" message="卸料阶段：前往料斗"/>
+                                <UpdateTaskProgress name="UP_DUMP_START" phase="dumping" progress="60.0" message="Dumping phase: Navigating to hopper"/>
                                 <ResetNavigationArrived name="ResetArrived_Hopper"/>
-                                <ResetNavigationPlanningSuccess name="ResetPlan_Hopper"/>
+                                <ResetDistanceToGoal name="ResetDist_Hopper"/>
                                 <SendNavigationGoalHopper name="SendGoal_Hopper"/>
-                                <WaitForNavigationPlanningSuccess name="WaitPlan_Hopper"/>
-                                
-                                <!-- ≤7m 抬大臂(4)并等待完成 -->
-                                <ReactiveFallback name="SEQ_RAISE_ARM_AT_7M">
-                                    <WaitForArmBucketCompletion name="CheckABS_4_Completed" timeout_s="0.1"/>
-                                    <Sequence name="DO_RAISE_ARM">
+
+                                <!-- Serially handle arm raising and dumping on arrival -->
+                                <Sequence name="SEQUENTIAL_DUMP_ACTIONS">
+                                    <!-- D.1: On approach to hopper, raise the arm -->
+                                    <Sequence name="SEQ_RAISE_ARM_ON_APPROACH">
                                         <CheckDistanceThreshold name="CH_RAISE_DIST" threshold_name="raise_arm_distance"/>
                                         <SetArmBucketState name="SetABS_4" code="4"/>
-                                        <WaitForArmBucketCompletion name="WaitABS_4" timeout_s="0"/>
+                                        <!-- Guard: Fail if arm is not raised by the guard distance -->
+                                        <Fallback name="GUARD_RAISE_ARM">
+                                            <WaitForArmBucketCompletion name="WaitABS_4" timeout_s="0" message="Approaching hopper (<=7m), raising arm"/>
+                                            <Sequence>
+                                                <CheckDistanceThreshold name="CH_GUARD_4M" threshold_name="dump_guard_distance"/>
+                                                <AlwaysFailure/>
+                                            </Sequence>
+                                        </Fallback>
                                     </Sequence>
-                                </ReactiveFallback>
 
-                                <!-- 守护：≤4m 若仍未完成则快速失败（-4由执行模块写入） -->
-                                <Sequence name="GUARD_RAISE_BY_4M">
-                                    <CheckDistanceThreshold name="CH_GUARD_4M" threshold_name="dump_guard_distance"/>
-                                    <WaitForArmBucketCompletion name="GuardABS_4_FastCheck" timeout_s="0.2"/>
+                                    <!-- D.2: On arrival at hopper, start dumping -->
+                                    <Sequence name="SEQ_DUMP_ON_ARRIVAL">
+                                        <WaitForNavigationArrival name="WaitArrive_Hopper" message="Navigating to hopper"/>
+                                        <SetArmBucketState name="SetABS_6" code="6"/>
+                                        <WaitForArmBucketCompletion name="WaitABS_6" timeout_s="0" message="Arrived at hopper, executing dump"/>
+                                    </Sequence>
+                                </Sequence>
+                            </Sequence>
+
+                            <!-- E: After dumping, decide next step and lower arm in parallel -->
+                            <Fallback name="FALLBACK_AFTER_DUMP">
+                                <!-- E.1: If there is a new task -->
+                                <Sequence name="SEQ_HAS_NEXT_TASK">
+                                    <CheckForNextCycle name="CheckForNextCycle"/>
+                                    <Parallel name="PARALLEL_NAV_AND_LOWER_ARM_NEXT" success_count="-1" failure_count="1">
+                                        <!-- Navigate to the new scoop point -->
+                                        <Sequence name="SEQ_NAV_TO_NEXT_SCOOP">
+                                            <GetAndSetCurrentTask name="GetNextTask"/>
+                                            <RequestScoopPoint name="RequestNextScoopPoint"/>
+                                            <!-- (0,0) logic for the next point -->
+                                            <Fallback name="SEL_HANDLE_NEXT_SCOOP_POINT">
+                                                <Sequence name="SEQ_NEXT_ZERO_CASE">
+                                                    <CheckScoopPointZero/>
+                                                    <ResetNavigationArrived/>
+                                                    <ResetDistanceToGoal/>
+                                                    <SendNavigationGoalBinCenter/>
+                                                    <WaitForNavigationArrival message="Next task is (0,0), navigating to bin center"/>
+                                                    <SetPointAccumulationStart/>
+                                                    <WaitForPointAccumulationDone message="Waiting for point cloud for next task"/>
+                                                    <RequestScoopPoint/>
+                                                </Sequence>
+                                                <Inverter><CheckScoopPointZero/></Inverter>
+                                            </Fallback>
+                                            <ResetNavigationArrived/>
+                                            <ResetDistanceToGoal/>
+                                            <SendNavigationGoalScoopPoint/>
+                                            <WaitForNavigationArrival message="Navigating to next scoop point"/>
+                                        </Sequence>
+                                        <!-- Lower the arm after leaving the hopper -->
+                                        <Sequence name="SEQ_LOWER_ARM_WHILE_NAV_NEXT">
+                                            <CheckDistanceFromLastHopper distance_gt="4.0"/>
+                                            <SetArmBucketState code="5"/>
+                                            <WaitForArmBucketCompletion message="Lowering arm while navigating to next task"/>
+                                        </Sequence>
+                                    </Parallel>
                                 </Sequence>
 
-                                <!-- 到达卸料点后：卸料(6)并等待完成 -->
-                                <WaitForNavigationArrival name="WaitArrive_Hopper"/>
-                                <SetArmBucketState name="SetABS_6" code="6"/>
-                                <WaitForArmBucketCompletion name="WaitABS_6" timeout_s="0"/>
-                            </Sequence>
-                            
-                            <!-- E: 检查是否继续下一个循环 -->
-                            <CheckForNextCycle name="CheckForNextCycle"/>
+                                <!-- E.2: If there are no new tasks -->
+                                <Sequence name="SEQ_NO_NEXT_TASK">
+                                    <Parallel name="PARALLEL_NAV_AND_LOWER_ARM_PARK" success_count="-1" failure_count="1">
+                                        <!-- Navigate to the parking spot -->
+                                        <Sequence name="SEQ_NAV_TO_PARK">
+                                            <ResetNavigationArrived/>
+                                            <ResetDistanceToGoal/>
+                                            <SendNavigationGoalParking/>
+                                            <WaitForNavigationArrival message="No new tasks, returning to park"/>
+                                        </Sequence>
+                                        <!-- Lower the arm after leaving the hopper -->
+                                        <Sequence name="SEQ_LOWER_ARM_WHILE_NAV_PARK">
+                                            <CheckDistanceFromLastHopper distance_gt="4.0"/>
+                                            <SetArmBucketState code="5"/>
+                                            <WaitForArmBucketCompletion message="Lowering arm while returning to park"/>
+                                        </Sequence>
+                                    </Parallel>
+                                </Sequence>
+                            </Fallback>
                         </Sequence>
                     </KeepRunningUntilFailure>
                 </Sequence>
-                
-                <!-- 无任务：空闲提示 -->
-                <UpdateTaskProgress name="IdleStatus" phase="idle" progress="100.0" message="保持空闲状态，等待调度任务"/>
+
+                <!-- If no tasks, remain idle -->
+                <UpdateTaskProgress name="IdleStatus" phase="idle" progress="100.0" message="Idle, waiting for tasks"/>
             </Fallback>
-            
+
         </ReactiveFallback>
     </BehaviorTree>
 

@@ -131,7 +131,7 @@ class ArmBucketParamSimulator:
         self._point_param = f"{bt_ns}/PointAccumulation"
         self._arm_delay = rospy.get_param(
             "~arm_stage_delay",
-            {2: 1.0, 3: 1.0, 4: 1.5, 7: 2.5, 6: 1.0, 1: 1.0},
+            {2: 1.0, 3: 1.0, 4: 1.5, 7: 2.5, 6: 1.0, 5: 1.5, 1: 1.0},
         )
         self._point_delay = rospy.get_param("~point_accum_delay", 1.0)
         self._inject_failure_cycle = rospy.get_param("~inject_raise_arm_failure_after", -1)

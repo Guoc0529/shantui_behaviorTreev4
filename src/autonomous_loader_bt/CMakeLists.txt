@@ -88,5 +88,7 @@ install(DIRECTORY trees/
 install(PROGRAMS 
   scripts/module_simulator.py
   scripts/test_full_workflow.py
+  scripts/interactive_tester.py
+  scripts/mock_spading_service.py
   DESTINATION lib/${PROJECT_NAME}
 )

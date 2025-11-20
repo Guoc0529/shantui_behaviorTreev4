@@ -1,0 +1,4 @@
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp: In function ‘void autonomous_loader_bt::RegisterNodes(BT::BehaviorTreeFactory&, ros::NodeHandle&)’:
+/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:540:71: warning: unused parameter ‘nh’ [-Wunused-parameter]
+  540 | void RegisterNodes(BT::BehaviorTreeFactory& factory, ros::NodeHandle& nh)
+      |                                                      ~~~~~~~~~~~~~~~~~^~
