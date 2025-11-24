@@ -5,6 +5,7 @@ find_package(catkin REQUIRED COMPONENTS
   message_generation
   std_msgs
   geometry_msgs
+  actionlib_msgs
 )
 
 add_message_files(
@@ -19,12 +20,18 @@ add_service_files(
   spadingPose.srv
 )
 
+add_action_files(
+  FILES
+  Navigate.action
+)
+
 generate_messages(
   DEPENDENCIES
   std_msgs
   geometry_msgs
+  actionlib_msgs
 )
 
 catkin_package(
-  CATKIN_DEPENDS message_runtime std_msgs geometry_msgs
+  CATKIN_DEPENDS message_runtime std_msgs geometry_msgs actionlib_msgs
 )

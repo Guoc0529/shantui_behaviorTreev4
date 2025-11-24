@@ -7,7 +7,7 @@
 #include <geometry_msgs/PoseStamped.h>
 #include <functional>
 #include <actionlib/client/simple_action_client.h>
-#include <move_base_msgs/MoveBaseAction.h>
+#include <autonomous_loader_msgs/NavigateAction.h>
 #include <cmath>
 #include "autonomous_loader_msgs/spadingPose.h"
 
@@ -17,7 +17,7 @@ namespace autonomous_loader_bt
 class ROSTopicManager
 {
 public:
-    using MoveBaseClient = actionlib::SimpleActionClient<move_base_msgs::MoveBaseAction>;
+    using NavigateClient = actionlib::SimpleActionClient<autonomous_loader_msgs::NavigateAction>;
 
     static ROSTopicManager& getInstance()
     {
@@ -32,41 +32,57 @@ public:
         // Service client for scoop point
         spading_pose_client_ = nh.serviceClient<autonomous_loader_msgs::spadingPose>("/spadingPose");
         
-        // Action client for navigation
-        move_base_client_.reset(new MoveBaseClient("/move_base", true));
-        ROS_INFO("Waiting for /move_base action server...");
-        move_base_client_->waitForServer();
-        ROS_INFO("/move_base action server connected.");
-        
+        // Action client for custom navigation
+        std::string action_name;
+        nh_.param<std::string>("navigate_action_name", action_name, std::string("/navigate"));
+        nav_client_.reset(new NavigateClient(action_name, true));
+        ROS_INFO("Waiting for %s action server...", action_name.c_str());
+        nav_client_->waitForServer();
+        ROS_INFO("%s action server connected.", action_name.c_str());
+
         ROS_INFO("ROS Topic Manager initialized.");
     }
 
     // Callbacks for wiring feedback to GlobalState
     void setDistanceUpdateCallback(const std::function<void(double)>& cb) { on_distance_update_ = cb; }
     void setArrivalCallback(const std::function<void(bool)>& cb) { on_arrival_ = cb; }
+    // Pose updates not required in distance-reduction mode; keeping API for compatibility
     void setPoseUpdateCallback(const std::function<void(const geometry_msgs::PoseStamped&)>& cb) { on_pose_update_ = cb; }
     
-    // Navigation APIs
-    void sendMoveBaseGoal(const geometry_msgs::PoseStamped& goal)
+    // Navigation APIs (using custom Navigate.action)
+    void sendMoveBaseGoal(const geometry_msgs::PoseStamped& goal, const std::string& status = "其他")
     {
         last_goal_ = goal;
-        move_base_msgs::MoveBaseGoal mb_goal;
-        mb_goal.target_pose = goal;
+
+        autonomous_loader_msgs::NavigateGoal nav_goal;
+        nav_goal.end_pose = goal;
+        nav_goal.status = status;
         
         if (on_arrival_) on_arrival_(false);
         
-        move_base_client_->sendGoal(
-            mb_goal,
-            boost::bind(&ROSTopicManager::onMoveBaseResult, this, _1, _2),
-            MoveBaseClient::SimpleActiveCallback(), // Use an empty, valid callback
-            boost::bind(&ROSTopicManager::onMoveBaseFeedback, this, _1)
+        nav_client_->sendGoal(
+            nav_goal,
+            // doneCb
+            [this](const actionlib::SimpleClientGoalState& state,
+                   const autonomous_loader_msgs::NavigateResultConstPtr& res)
+            {
+                bool ok = (res && res->reached_goal && state == actionlib::SimpleClientGoalState::SUCCEEDED);
+                if (on_arrival_) on_arrival_(ok);
+            },
+            // activeCb
+            NavigateClient::SimpleActiveCallback(),
+            // feedbackCb
+            [this](const autonomous_loader_msgs::NavigateFeedbackConstPtr& fb)
+            {
+                if (fb && on_distance_update_) on_distance_update_(fb->distance_to_goal);
+            }
         );
     }
 
     void cancelMoveBaseGoal()
     {
-        if (move_base_client_ && move_base_client_->isServerConnected()) {
-            move_base_client_->cancelAllGoals();
+        if (nav_client_ && nav_client_->isServerConnected()) {
+            nav_client_->cancelAllGoals();
         }
     }
     
@@ -89,29 +105,9 @@ public:
 private:
     ROSTopicManager() = default;
 
-    void onMoveBaseFeedback(const move_base_msgs::MoveBaseFeedbackConstPtr& fb)
-    {
-        // Update current pose
-        if (on_pose_update_) {
-            on_pose_update_(fb->base_position);
-        }
-
-        // Update distance to goal
-        const double dx = last_goal_.pose.position.x - fb->base_position.pose.position.x;
-        const double dy = last_goal_.pose.position.y - fb->base_position.pose.position.y;
-        if (on_distance_update_) {
-            on_distance_update_(std::sqrt(dx*dx + dy*dy));
-        }
-    }
-
-    void onMoveBaseResult(const actionlib::SimpleClientGoalState& state, const move_base_msgs::MoveBaseResultConstPtr&)
-    {
-        if (on_arrival_) on_arrival_(state == actionlib::SimpleClientGoalState::SUCCEEDED);
-    }
-
     ros::NodeHandle nh_;
     ros::ServiceClient spading_pose_client_;
-    std::unique_ptr<MoveBaseClient> move_base_client_;
+    std::unique_ptr<NavigateClient> nav_client_;
     geometry_msgs::PoseStamped last_goal_;
 
     std::function<void(double)> on_distance_update_;

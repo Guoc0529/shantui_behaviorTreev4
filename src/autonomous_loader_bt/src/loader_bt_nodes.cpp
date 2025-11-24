@@ -281,6 +281,37 @@ void GlobalState::resetDistanceToGoal()
     ROS_INFO("Reset distance_to_goal to 1000.0");
 }
 
+void GlobalState::resetDistanceReduction()
+{
+    std::lock_guard<std::mutex> lock(mutex_);
+    segment_start_distance_ = -1.0;
+    segment_max_reduction_ = 0.0;
+    ROS_INFO("[DistReduce] Reset segment distance reduction trackers");
+}
+
+void GlobalState::updateDistanceReduction(double current_distance_to_goal)
+{
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (current_distance_to_goal < 0.0 || !std::isfinite(current_distance_to_goal)) {
+        return;
+    }
+    if (segment_start_distance_ < 0.0) {
+        segment_start_distance_ = current_distance_to_goal;
+        segment_max_reduction_ = 0.0;
+        return;
+    }
+    double reduction = segment_start_distance_ - current_distance_to_goal;
+    if (reduction > segment_max_reduction_) {
+        segment_max_reduction_ = reduction;
+    }
+}
+
+double GlobalState::getMaxDistanceReduction() const
+{
+    std::lock_guard<std::mutex> lock(mutex_);
+    return segment_max_reduction_;
+}
+
 
 // ========== 条件节点实现 ==========
 
@@ -340,17 +371,10 @@ BT::NodeStatus CheckDistanceFromLastHopper::tick()
     if (!getInput("distance_gt", distance_gt)) { return BT::NodeStatus::FAILURE; }
 
     auto& state = GlobalState::getInstance();
-    auto& config = ConfigManager::getInstance();
+    double reduced = state.getMaxDistanceReduction();
 
-    geometry_msgs::PoseStamped current_pose = state.getCurrentPose();
-    geometry_msgs::PoseStamped hopper_pose = config.getHopperPose(state.getCurrentTask().hopper_id);
-
-    double dx = current_pose.pose.position.x - hopper_pose.pose.position.x;
-    double dy = current_pose.pose.position.y - hopper_pose.pose.position.y;
-    double distance = std::sqrt(dx*dx + dy*dy);
-
-    if (distance > distance_gt) {
-        ROS_INFO("[CheckDist] Distance from last hopper (%.2f m) is > threshold (%.2f m). Success.", distance, distance_gt);
+    if (reduced >= distance_gt) {
+        ROS_INFO("[CheckDist] Reduced distance since segment start: %.2f m >= threshold %.2f m. Success.", reduced, distance_gt);
         return BT::NodeStatus::SUCCESS;
     }
     return BT::NodeStatus::RUNNING;
@@ -451,6 +475,8 @@ BT::NodeStatus RequestScoopPoint::tick()
     
     geometry_msgs::PoseStamped scoop_point;
     auto& topic_manager = ROSTopicManager::getInstance();
+    GlobalState::getInstance().resetDistanceReduction();
+    GlobalState::getInstance().resetDistanceReduction();
     
     if (topic_manager.requestScoopPoint(pileID, scoop_point)) {
         if (std::abs(scoop_point.pose.position.x) > 1e-3 || std::abs(scoop_point.pose.position.y) > 1e-3) {
@@ -468,14 +494,16 @@ BT::NodeStatus SendNavigationGoalBinCenter::tick()
     auto& state = GlobalState::getInstance();
     auto& config = ConfigManager::getInstance();
     auto& topic_manager = ROSTopicManager::getInstance();
-    topic_manager.sendMoveBaseGoal(config.getBinCenter(state.getCurrentTask().bin_id));
+    GlobalState::getInstance().resetDistanceReduction();
+    topic_manager.sendMoveBaseGoal(config.getBinCenter(state.getCurrentTask().bin_id), "铲料");
     return BT::NodeStatus::SUCCESS;
 }
 
 BT::NodeStatus SendNavigationGoalScoopPoint::tick()
 {
     auto& topic_manager = ROSTopicManager::getInstance();
-    topic_manager.sendMoveBaseGoal(GlobalState::getInstance().getScoopPoint());
+    GlobalState::getInstance().resetDistanceReduction();
+    topic_manager.sendMoveBaseGoal(GlobalState::getInstance().getScoopPoint(), "铲料");
     return BT::NodeStatus::SUCCESS;
 }
 
@@ -484,7 +512,8 @@ BT::NodeStatus SendNavigationGoalHopper::tick()
     auto& state = GlobalState::getInstance();
     auto& config = ConfigManager::getInstance();
     auto& topic_manager = ROSTopicManager::getInstance();
-    topic_manager.sendMoveBaseGoal(config.getHopperPose(state.getCurrentTask().hopper_id));
+    GlobalState::getInstance().resetDistanceReduction();
+    topic_manager.sendMoveBaseGoal(config.getHopperPose(state.getCurrentTask().hopper_id), "卸料");
     return BT::NodeStatus::SUCCESS;
 }
 
@@ -492,6 +521,7 @@ BT::NodeStatus SendNavigationGoalParking::tick()
 {
     auto& config = ConfigManager::getInstance();
     auto& topic_manager = ROSTopicManager::getInstance();
+    GlobalState::getInstance().resetDistanceReduction();
     topic_manager.sendMoveBaseGoal(config.getParkingPose("main_parking"));
     return BT::NodeStatus::SUCCESS;
 }

@@ -1,14 +1,10 @@
 # Goal
-geometry_msgs/PoseStamped target_pose
-float64 xy_tolerance
-float64 yaw_tolerance
+geometry_msgs/PoseStamped end_pose
+string status  # 当前状态：'铲料' | '卸料' | '其他'
 ---
 # Result
-bool success
-string message
-geometry_msgs/PoseStamped final_pose
+bool plan_succeeded       # 是否规划成功
+bool reached_goal         # 是否到达目标点位
 ---
 # Feedback
-float64 distance_to_goal
-string state
-
+float64 distance_to_goal  # 距离目标（米）

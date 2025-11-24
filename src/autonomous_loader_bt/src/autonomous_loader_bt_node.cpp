@@ -58,14 +58,17 @@ public:
 
         // 将Action的反馈连接到GlobalState
         topic_manager.setDistanceUpdateCallback([](double dist){
-            autonomous_loader_bt::GlobalState::getInstance().setDistanceToGoal(dist);
+            auto& gs = autonomous_loader_bt::GlobalState::getInstance();
+            gs.setDistanceToGoal(dist);
+            gs.updateDistanceReduction(dist);
         });
         topic_manager.setArrivalCallback([](bool arrived){
             autonomous_loader_bt::GlobalState::getInstance().setNavigationArrived(arrived);
         });
-        topic_manager.setPoseUpdateCallback([](const geometry_msgs::PoseStamped& pose){
-            autonomous_loader_bt::GlobalState::getInstance().setCurrentPose(pose);
-        });
+        // Pose updates are no longer required in distance-reduction mode
+        // topic_manager.setPoseUpdateCallback([](const geometry_msgs::PoseStamped& pose){
+        //     autonomous_loader_bt::GlobalState::getInstance().setCurrentPose(pose);
+        // });
 
         // 创建BehaviorTree工厂
         BT::BehaviorTreeFactory factory;

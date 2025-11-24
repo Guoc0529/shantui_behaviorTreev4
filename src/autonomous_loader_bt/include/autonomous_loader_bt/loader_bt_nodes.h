@@ -86,6 +86,11 @@ public:
     bool isNavigationArrived() const;
     double getDistanceToGoal() const;
     geometry_msgs::PoseStamped getCurrentPose() const;
+
+    // Distance reduction (segment-based) APIs
+    void resetDistanceReduction();
+    void updateDistanceReduction(double current_distance_to_goal);
+    double getMaxDistanceReduction() const;
     
     void setScoopPoint(const geometry_msgs::PoseStamped& point);
     geometry_msgs::PoseStamped getScoopPoint() const;
@@ -109,6 +114,10 @@ private:
     bool navigation_arrived_ = false;
     double distance_to_goal_ = 1000.0;
     geometry_msgs::PoseStamped current_pose_;
+
+    // Distance reduction tracking for current navigation segment
+    double segment_start_distance_ = -1.0; // D0, <0 means uninitialized
+    double segment_max_reduction_ = 0.0;   // max(D0 - D)
     
     geometry_msgs::PoseStamped scoop_point_;
     
