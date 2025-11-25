@@ -27,6 +27,81 @@ bool ConfigManager::loadConfig(const std::string& config_file)
     }
 }
 
+bool ConfigManager::parsePoseEntry(const YAML::Node& entry,
+                                   geometry_msgs::PoseStamped& pose,
+                                   const std::string& context)
+{
+    if (!entry) {
+        return false;
+    }
+
+    pose.header.stamp = ros::Time::now();
+    pose.header.frame_id = entry["frame_id"] ? entry["frame_id"].as<std::string>() : "map";
+
+    auto fill_position = [&](const YAML::Node& node) -> bool {
+        if (!node || !node["x"] || !node["y"]) {
+            return false;
+        }
+        pose.pose.position.x = node["x"].as<double>();
+        pose.pose.position.y = node["y"].as<double>();
+        pose.pose.position.z = node["z"] ? node["z"].as<double>() : 0.0;
+        return true;
+    };
+
+    auto fill_orientation_from_quat = [&](const YAML::Node& node) -> bool {
+        if (!node || !node["x"] || !node["y"] || !node["z"] || !node["w"]) {
+            return false;
+        }
+        pose.pose.orientation.x = node["x"].as<double>();
+        pose.pose.orientation.y = node["y"].as<double>();
+        pose.pose.orientation.z = node["z"].as<double>();
+        pose.pose.orientation.w = node["w"].as<double>();
+        return true;
+    };
+
+    auto fill_orientation_from_yaw = [&](const YAML::Node& node) -> bool {
+        if (!node || !node["yaw"]) {
+            return false;
+        }
+        double yaw = node["yaw"].as<double>();
+        tf2::Quaternion q;
+        q.setRPY(0.0, 0.0, yaw);
+        pose.pose.orientation = tf2::toMsg(q);
+        return true;
+    };
+
+    // Preferred: ROS PoseStamped layout
+    const YAML::Node pose_node = entry["pose"];
+    bool position_ok = false;
+    bool orientation_ok = false;
+    if (pose_node) {
+        if (pose_node["position"] || pose_node["orientation"]) {
+            position_ok = fill_position(pose_node["position"] ? pose_node["position"] : pose_node);
+            orientation_ok = fill_orientation_from_quat(pose_node["orientation"])
+                             || fill_orientation_from_yaw(pose_node);
+        } else {
+            position_ok = fill_position(pose_node);
+            orientation_ok = fill_orientation_from_yaw(pose_node);
+        }
+    }
+
+    // Legacy flat format fallback
+    if (!position_ok) {
+        position_ok = fill_position(entry);
+    }
+    if (!orientation_ok) {
+        orientation_ok = fill_orientation_from_quat(entry)
+                         || fill_orientation_from_yaw(entry);
+    }
+
+    if (!position_ok || !orientation_ok) {
+        ROS_WARN("Failed to parse pose for %s (position_ok=%d, orientation_ok=%d)",
+                 context.c_str(), static_cast<int>(position_ok), static_cast<int>(orientation_ok));
+    }
+
+    return position_ok && orientation_ok;
+}
+
 geometry_msgs::PoseStamped ConfigManager::getBinCenter(int bin_id)
 {
     geometry_msgs::PoseStamped pose;
@@ -37,21 +112,26 @@ geometry_msgs::PoseStamped ConfigManager::getBinCenter(int bin_id)
         ROS_WARN("Config file not loaded, using default bin location");
         pose.pose.position.x = 10.0;
         pose.pose.position.y = 10.0;
+        tf2::Quaternion q; q.setRPY(0, 0, 0);
+        pose.pose.orientation = tf2::toMsg(q);
         return pose;
     }
     
     std::string cang_key = std::to_string(bin_id);
     if (config_["cang"][cang_key]) {
-        auto cang_pose = config_["cang"][cang_key];
-        pose.pose.position.x = cang_pose["x"].as<double>();
-        pose.pose.position.y = cang_pose["y"].as<double>();
-        double yaw = cang_pose["yaw"].as<double>();
-        tf2::Quaternion q; q.setRPY(0, 0, yaw);
-        pose.pose.orientation = tf2::toMsg(q);
+        if (!parsePoseEntry(config_["cang"][cang_key], pose, "cang[" + cang_key + "]")) {
+            ROS_WARN("Bin %d pose parse failed, falling back to default", bin_id);
+            pose.pose.position.x = 10.0;
+            pose.pose.position.y = 10.0;
+            tf2::Quaternion q; q.setRPY(0, 0, 0);
+            pose.pose.orientation = tf2::toMsg(q);
+        }
     } else {
         ROS_WARN("Bin %d config not found, using default location", bin_id);
         pose.pose.position.x = 10.0;
         pose.pose.position.y = 10.0;
+        tf2::Quaternion q; q.setRPY(0, 0, 0);
+        pose.pose.orientation = tf2::toMsg(q);
     }
     return pose;
 }
@@ -66,21 +146,26 @@ geometry_msgs::PoseStamped ConfigManager::getHopperPose(int hopper_id)
         ROS_WARN("Config file not loaded, using default hopper location");
         pose.pose.position.x = 5.0;
         pose.pose.position.y = 5.0;
+        tf2::Quaternion q; q.setRPY(0, 0, 0);
+        pose.pose.orientation = tf2::toMsg(q);
         return pose;
     }
     
     std::string dou_key = std::to_string(hopper_id);
     if (config_["dou"][dou_key]) {
-        auto dou_pose = config_["dou"][dou_key];
-        pose.pose.position.x = dou_pose["x"].as<double>();
-        pose.pose.position.y = dou_pose["y"].as<double>();
-        double yaw = dou_pose["yaw"].as<double>();
-        tf2::Quaternion q; q.setRPY(0, 0, yaw);
-        pose.pose.orientation = tf2::toMsg(q);
+        if (!parsePoseEntry(config_["dou"][dou_key], pose, "dou[" + dou_key + "]")) {
+            ROS_WARN("Hopper %d pose parse failed, falling back to default", hopper_id);
+            pose.pose.position.x = 5.0;
+            pose.pose.position.y = 5.0;
+            tf2::Quaternion q; q.setRPY(0, 0, 0);
+            pose.pose.orientation = tf2::toMsg(q);
+        }
     } else {
         ROS_WARN("Hopper %d config not found, using default location", hopper_id);
         pose.pose.position.x = 5.0;
         pose.pose.position.y = 5.0;
+        tf2::Quaternion q; q.setRPY(0, 0, 0);
+        pose.pose.orientation = tf2::toMsg(q);
     }
     return pose;
 }
@@ -93,18 +178,21 @@ geometry_msgs::PoseStamped ConfigManager::getParkingPose(const std::string& park
     
     if (!config_loaded_) {
         ROS_WARN("Config file not loaded, using default parking location");
+        tf2::Quaternion q; q.setRPY(0, 0, 0);
+        pose.pose.orientation = tf2::toMsg(q);
         return pose;
     }
     
     if (config_["parking"][parking_name]) {
-        auto pose_config = config_["parking"][parking_name]["pose"];
-        pose.pose.position.x = pose_config["x"].as<double>();
-        pose.pose.position.y = pose_config["y"].as<double>();
-        double yaw = pose_config["yaw"].as<double>();
-        tf2::Quaternion q; q.setRPY(0, 0, yaw);
-        pose.pose.orientation = tf2::toMsg(q);
+        if (!parsePoseEntry(config_["parking"][parking_name], pose, "parking[" + parking_name + "]")) {
+            ROS_WARN("Parking %s pose parse failed, using default", parking_name.c_str());
+            tf2::Quaternion q; q.setRPY(0, 0, 0);
+            pose.pose.orientation = tf2::toMsg(q);
+        }
     } else {
         ROS_WARN("Parking point %s config not found, using default location", parking_name.c_str());
+        tf2::Quaternion q; q.setRPY(0, 0, 0);
+        pose.pose.orientation = tf2::toMsg(q);
     }
     return pose;
 }

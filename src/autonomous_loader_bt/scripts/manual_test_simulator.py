@@ -9,8 +9,8 @@ A minimal simulator for manually testing the Behavior Tree.
 This script ONLY provides the necessary background services that cannot be easily
 run from the command line:
 
-1.  **Navigation Simulator**: A mock /move_base Action Server that automatically
-    accepts goals, simulates travel, and returns success.
+1.  **Navigation Simulator**: A mock /navigate Action Server (NavigateAction) that automatically
+    accepts goals, simulates travel (publishes distance_to_goal feedback), and returns success.
 
 2.  **Scoop Point Service**: A mock /spadingPose Service that allows you to
     interactively toggle its response between (0,0) and a real point.
@@ -33,32 +33,51 @@ import tty
 
 import actionlib
 import rospy
-from geometry_msgs.msg import Pose, PoseStamped
-from move_base_msgs.msg import MoveBaseAction, MoveBaseFeedback, MoveBaseResult
+from geometry_msgs.msg import Pose
+from autonomous_loader_msgs.msg import NavigateAction, NavigateFeedback, NavigateResult
 from autonomous_loader_msgs.srv import spadingPose, spadingPoseResponse
 
-class MoveBaseMockServer:
-    """Minimal mock /move_base Action Server."""
+class NavigateMockServer:
+    """Minimal mock /navigate NavigateAction Server."""
     def __init__(self):
-        self._server = actionlib.SimpleActionServer("/move_base", MoveBaseAction, execute_cb=self._execute_cb, auto_start=False)
-        self._speed = rospy.get_param("~mock_nav_speed", 2.0)
+        self._server = actionlib.SimpleActionServer("/navigate", NavigateAction, execute_cb=self._execute_cb, auto_start=False)
+        self._speed = rospy.get_param("~mock_nav_speed", 2.0)  # m/s
         self._feedback_rate = rospy.Rate(10)
         self._current_x = 0.0
         self._current_y = 0.0
         self._server.start()
-        rospy.loginfo("[MockNav] /move_base action server is ready.")
+        rospy.loginfo("[MockNav] /navigate action server is ready (speed=%.2f m/s)", self._speed)
 
     def _execute_cb(self, goal):
-        goal_x = goal.target_pose.pose.position.x
-        goal_y = goal.target_pose.pose.position.y
+        goal_x = goal.end_pose.pose.position.x
+        goal_y = goal.end_pose.pose.position.y
         distance = max(math.hypot(goal_x - self._current_x, goal_y - self._current_y), 0.1)
         duration = distance / self._speed
-        rospy.loginfo(f"[MockNav] Received goal ({goal_x:.2f}, {goal_y:.2f}). Simulating {duration:.2f}s travel.")
-        rospy.sleep(duration) # Simplified simulation
+        rospy.loginfo("[MockNav] Received goal (%.2f, %.2f), status='%s'. Simulating %.2fs travel.",
+                      goal_x, goal_y, getattr(goal, 'status', ''), duration)
+        # Publish feedback decreasing distance_to_goal to 0
+        start = rospy.Time.now()
+        while not rospy.is_shutdown():
+            if self._server.is_preempt_requested():
+                rospy.logwarn("[MockNav] Goal preempted")
+                self._server.set_preempted()
+                return
+            elapsed = (rospy.Time.now() - start).to_sec()
+            progress = min(elapsed / duration, 1.0)
+            dist_remaining = max(distance * (1.0 - progress), 0.0)
+            fb = NavigateFeedback()
+            fb.distance_to_goal = dist_remaining
+            self._server.publish_feedback(fb)
+            if progress >= 1.0:
+                break
+            self._feedback_rate.sleep()
         self._current_x = goal_x
         self._current_y = goal_y
-        rospy.loginfo(f"[MockNav] Goal reached at ({self._current_x:.2f}, {self._current_y:.2f})")
-        self._server.set_succeeded(MoveBaseResult(), "goal reached")
+        rospy.loginfo("[MockNav] Goal reached at (%.2f, %.2f)", self._current_x, self._current_y)
+        res = NavigateResult()
+        res.plan_succeeded = True
+        res.reached_goal = True
+        self._server.set_succeeded(res, "goal reached")
 
 class MockSpadingService:
     """Interactive mock /spadingPose service."""
@@ -93,7 +112,7 @@ class MockSpadingService:
 
 def main():
     rospy.init_node('manual_test_simulator')
-    _ = MoveBaseMockServer()
+    _ = NavigateMockServer()
     spading_service = MockSpadingService()
 
     old_settings = termios.tcgetattr(sys.stdin)
@@ -112,4 +131,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

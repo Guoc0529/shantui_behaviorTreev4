@@ -141,6 +141,22 @@ if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_
 endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/autonomous_loader_msgs/action" TYPE FILE FILES "/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_msgs/action/Navigate.action")
+endif()
+
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/autonomous_loader_msgs/msg" TYPE FILE FILES
+    "/home/wh/shantui/behaviorTreev4_ws/devel/.private/autonomous_loader_msgs/share/autonomous_loader_msgs/msg/NavigateAction.msg"
+    "/home/wh/shantui/behaviorTreev4_ws/devel/.private/autonomous_loader_msgs/share/autonomous_loader_msgs/msg/NavigateActionGoal.msg"
+    "/home/wh/shantui/behaviorTreev4_ws/devel/.private/autonomous_loader_msgs/share/autonomous_loader_msgs/msg/NavigateActionResult.msg"
+    "/home/wh/shantui/behaviorTreev4_ws/devel/.private/autonomous_loader_msgs/share/autonomous_loader_msgs/msg/NavigateActionFeedback.msg"
+    "/home/wh/shantui/behaviorTreev4_ws/devel/.private/autonomous_loader_msgs/share/autonomous_loader_msgs/msg/NavigateGoal.msg"
+    "/home/wh/shantui/behaviorTreev4_ws/devel/.private/autonomous_loader_msgs/share/autonomous_loader_msgs/msg/NavigateResult.msg"
+    "/home/wh/shantui/behaviorTreev4_ws/devel/.private/autonomous_loader_msgs/share/autonomous_loader_msgs/msg/NavigateFeedback.msg"
+    )
+endif()
+
+if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/autonomous_loader_msgs/cmake" TYPE FILE FILES "/home/wh/shantui/behaviorTreev4_ws/build/autonomous_loader_msgs/catkin_generated/installspace/autonomous_loader_msgs-msg-paths.cmake")
 endif()
 

@@ -39,7 +39,7 @@ public:
         ROS_INFO("Waiting for %s action server...", action_name.c_str());
         nav_client_->waitForServer();
         ROS_INFO("%s action server connected.", action_name.c_str());
-
+        
         ROS_INFO("ROS Topic Manager initialized.");
     }
 

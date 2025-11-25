@@ -54,7 +54,7 @@ CMAKE_BINARY_DIR = /home/wh/shantui/behaviorTreev4_ws/build/autonomous_loader_ms
 include CMakeFiles/_autonomous_loader_msgs_generate_messages_check_deps_ScoopPointRequest.dir/progress.make
 
 CMakeFiles/_autonomous_loader_msgs_generate_messages_check_deps_ScoopPointRequest:
-	catkin_generated/env_cached.sh /usr/bin/python3 /opt/ros/noetic/share/genmsg/cmake/../../../lib/genmsg/genmsg_check_deps.py autonomous_loader_msgs /home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_msgs/msg/ScoopPointRequest.msg geometry_msgs/Quaternion:geometry_msgs/Point:geometry_msgs/PoseStamped:std_msgs/Header:geometry_msgs/Pose
+	catkin_generated/env_cached.sh /usr/bin/python3 /opt/ros/noetic/share/genmsg/cmake/../../../lib/genmsg/genmsg_check_deps.py autonomous_loader_msgs /home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_msgs/msg/ScoopPointRequest.msg geometry_msgs/Quaternion:geometry_msgs/Pose:geometry_msgs/Point:std_msgs/Header:geometry_msgs/PoseStamped
 
 _autonomous_loader_msgs_generate_messages_check_deps_ScoopPointRequest: CMakeFiles/_autonomous_loader_msgs_generate_messages_check_deps_ScoopPointRequest
 _autonomous_loader_msgs_generate_messages_check_deps_ScoopPointRequest: CMakeFiles/_autonomous_loader_msgs_generate_messages_check_deps_ScoopPointRequest.dir/build.make

@@ -1,64 +1,64 @@
 [  0%] Built target std_srvs_generate_messages_lisp
-[  0%] Built target shuju_generate_messages_py
-[  0%] Built target autonomous_loader_msgs_generate_messages_eus
 [  0%] Built target shuju_generate_messages_lisp
+[  0%] Built target std_srvs_generate_messages_eus
+[  0%] Built target autonomous_loader_msgs_generate_messages_eus
+[  0%] Built target shuju_generate_messages_py
+[  0%] Built target std_srvs_generate_messages_nodejs
 [  0%] Built target geometry_msgs_generate_messages_eus
 [  0%] Built target shuju_generate_messages_nodejs
-[  0%] Built target std_srvs_generate_messages_eus
-[  0%] Built target std_srvs_generate_messages_nodejs
 [  0%] Built target std_msgs_generate_messages_py
+[  0%] Built target std_srvs_generate_messages_cpp
 [  0%] Built target std_msgs_generate_messages_cpp
 [  0%] Built target std_msgs_generate_messages_nodejs
-[  0%] Built target std_srvs_generate_messages_cpp
 [  0%] Built target rosgraph_msgs_generate_messages_nodejs
 [  0%] Built target actionlib_generate_messages_cpp
-[  0%] Built target actionlib_msgs_generate_messages_py
 [  0%] Built target roscpp_generate_messages_lisp
+[  0%] Built target actionlib_msgs_generate_messages_py
 [  0%] Built target std_msgs_generate_messages_lisp
-[  0%] Built target rosgraph_msgs_generate_messages_py
-[  0%] Built target topic_tools_generate_messages_py
 [  0%] Built target rosgraph_msgs_generate_messages_lisp
-[  0%] Built target roscpp_generate_messages_cpp
+[  0%] Built target rosgraph_msgs_generate_messages_py
 [  0%] Built target roscpp_generate_messages_py
 [  0%] Built target geometry_msgs_generate_messages_py
+[  0%] Built target topic_tools_generate_messages_py
+[  0%] Built target roscpp_generate_messages_cpp
 [  0%] Built target roscpp_generate_messages_eus
-[  0%] Built target topic_tools_generate_messages_cpp
+[  0%] Built target geometry_msgs_generate_messages_cpp
+[  0%] Built target topic_tools_generate_messages_nodejs
 [  0%] Built target rosgraph_msgs_generate_messages_eus
 [  0%] Built target std_srvs_generate_messages_py
-[  0%] Built target geometry_msgs_generate_messages_cpp
 [  0%] Built target geometry_msgs_generate_messages_lisp
 [  0%] Built target roscpp_generate_messages_nodejs
-[  0%] Built target topic_tools_generate_messages_nodejs
+[  0%] Built target topic_tools_generate_messages_cpp
 [  0%] Built target topic_tools_generate_messages_eus
 [  0%] Built target topic_tools_generate_messages_lisp
-[  0%] Built target shuju_generate_messages_eus
+[  0%] Built target geometry_msgs_generate_messages_nodejs
 [  0%] Built target move_base_msgs_generate_messages_cpp
 [  0%] Built target rosgraph_msgs_generate_messages_cpp
-[  0%] Built target actionlib_generate_messages_eus
 [  0%] Built target actionlib_generate_messages_lisp
-[  0%] Built target geometry_msgs_generate_messages_nodejs
+[  0%] Built target actionlib_generate_messages_eus
 [  0%] Built target shuju_generate_messages_cpp
-[  0%] Built target actionlib_generate_messages_py
-[  0%] Built target actionlib_msgs_generate_messages_nodejs
-[  0%] Built target actionlib_generate_messages_nodejs
-[  0%] Built target actionlib_msgs_generate_messages_lisp
 [  0%] Built target actionlib_msgs_generate_messages_cpp
+[  0%] Built target actionlib_msgs_generate_messages_lisp
+[  0%] Built target actionlib_generate_messages_nodejs
+[  0%] Built target actionlib_generate_messages_py
+[  0%] Built target shuju_generate_messages_eus
+[  0%] Built target actionlib_msgs_generate_messages_nodejs
 [  0%] Built target std_msgs_generate_messages_eus
 [  0%] Built target move_base_msgs_generate_messages_eus
 [  0%] Built target move_base_msgs_generate_messages_lisp
-[  0%] Built target autonomous_loader_msgs_generate_messages_lisp
 [  0%] Built target autonomous_loader_msgs_generate_messages_py
-[  0%] Built target autonomous_loader_msgs_generate_messages_cpp
-[  0%] Built target actionlib_msgs_generate_messages_eus
 [  0%] Built target move_base_msgs_generate_messages_nodejs
+[  0%] Built target actionlib_msgs_generate_messages_eus
+[  0%] Built target autonomous_loader_msgs_generate_messages_lisp
+[  0%] Built target autonomous_loader_msgs_generate_messages_cpp
 [  0%] Built target move_base_msgs_generate_messages_py
 [  0%] Built target autonomous_loader_msgs_generate_messages_nodejs
 [35m[1mScanning dependencies of target autonomous_loader_bt_node[0m
-[ 66%] [32mBuilding CXX object CMakeFiles/autonomous_loader_bt_node.dir/src/loader_bt_nodes.cpp.o[0m
 [ 66%] [32mBuilding CXX object CMakeFiles/autonomous_loader_bt_node.dir/src/autonomous_loader_bt_node.cpp.o[0m
+[ 66%] [32mBuilding CXX object CMakeFiles/autonomous_loader_bt_node.dir/src/loader_bt_nodes.cpp.o[0m
 [01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:[m[K In function ‘[01m[Kvoid autonomous_loader_bt::RegisterNodes(BT::BehaviorTreeFactory&, ros::NodeHandle&)[m[K’:
-[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:552:71:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Knh[m[K’ [[01;35m[K-Wunused-parameter[m[K]
-  552 | void RegisterNodes(BT::BehaviorTreeFactory& factory, [01;35m[Kros::NodeHandle& nh[m[K)
+[01m[K/home/wh/shantui/behaviorTreev4_ws/src/autonomous_loader_bt/src/loader_bt_nodes.cpp:589:71:[m[K [01;35m[Kwarning: [m[Kunused parameter ‘[01m[Knh[m[K’ [[01;35m[K-Wunused-parameter[m[K]
+  589 | void RegisterNodes(BT::BehaviorTreeFactory& factory, [01;35m[Kros::NodeHandle& nh[m[K)
       |                                                      [01;35m[K~~~~~~~~~~~~~~~~~^~[m[K
 [100%] [32m[1mLinking CXX executable /home/wh/shantui/behaviorTreev4_ws/devel/.private/autonomous_loader_bt/lib/autonomous_loader_bt/autonomous_loader_bt_node[0m
 [100%] Built target autonomous_loader_bt_node

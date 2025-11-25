@@ -1,8 +1,6 @@
 (cl:in-package autonomous_loader_msgs-msg)
-(cl:export '(SUCCESS-VAL
-          SUCCESS
-          MESSAGE-VAL
-          MESSAGE
-          FINAL_POSE-VAL
-          FINAL_POSE
+(cl:export '(PLAN_SUCCEEDED-VAL
+          PLAN_SUCCEEDED
+          REACHED_GOAL-VAL
+          REACHED_GOAL
 ))

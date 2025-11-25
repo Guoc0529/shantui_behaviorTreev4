@@ -14,7 +14,7 @@ class DummyNavigateServer:
     def __init__(self, server_name='navigate'):
         self._as = actionlib.SimpleActionServer(server_name, NavigateAction, execute_cb=self.execute_cb, auto_start=False)
         self._as.start()
-        # publish distance on the state machine node's private namespace topic
+        # optional: publish a Float64 for distance_to_goal (not required by current BT)
         self._dist_pub = rospy.Publisher('/autonomous_loader_bt_node/navigation/distance_to_goal', Float64, queue_size=10, latch=True)
         rospy.loginfo("[Test] Dummy Navigate Action Server '%s' started", server_name)
 

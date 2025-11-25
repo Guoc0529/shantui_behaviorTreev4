@@ -49,6 +49,10 @@ public:
     
 private:
     ConfigManager() = default;
+    bool parsePoseEntry(const YAML::Node& entry,
+                        geometry_msgs::PoseStamped& pose,
+                        const std::string& context);
+
     YAML::Node config_;
     bool config_loaded_ = false;
 };
@@ -86,7 +90,7 @@ public:
     bool isNavigationArrived() const;
     double getDistanceToGoal() const;
     geometry_msgs::PoseStamped getCurrentPose() const;
-
+    
     // Distance reduction (segment-based) APIs
     void resetDistanceReduction();
     void updateDistanceReduction(double current_distance_to_goal);

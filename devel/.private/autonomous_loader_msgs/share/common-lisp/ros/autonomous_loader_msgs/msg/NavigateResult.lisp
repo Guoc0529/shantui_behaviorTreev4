@@ -7,21 +7,16 @@
 ;//! \htmlinclude NavigateResult.msg.html
 
 (cl:defclass <NavigateResult> (roslisp-msg-protocol:ros-message)
-  ((success
-    :reader success
-    :initarg :success
+  ((plan_succeeded
+    :reader plan_succeeded
+    :initarg :plan_succeeded
     :type cl:boolean
     :initform cl:nil)
-   (message
-    :reader message
-    :initarg :message
-    :type cl:string
-    :initform "")
-   (final_pose
-    :reader final_pose
-    :initarg :final_pose
-    :type geometry_msgs-msg:PoseStamped
-    :initform (cl:make-instance 'geometry_msgs-msg:PoseStamped)))
+   (reached_goal
+    :reader reached_goal
+    :initarg :reached_goal
+    :type cl:boolean
+    :initform cl:nil))
 )
 
 (cl:defclass NavigateResult (<NavigateResult>)
@@ -32,43 +27,24 @@
   (cl:unless (cl:typep m 'NavigateResult)
     (roslisp-msg-protocol:msg-deprecation-warning "using old message class name autonomous_loader_msgs-msg:<NavigateResult> is deprecated: use autonomous_loader_msgs-msg:NavigateResult instead.")))
 
-(cl:ensure-generic-function 'success-val :lambda-list '(m))
-(cl:defmethod success-val ((m <NavigateResult>))
-  (roslisp-msg-protocol:msg-deprecation-warning "Using old-style slot reader autonomous_loader_msgs-msg:success-val is deprecated.  Use autonomous_loader_msgs-msg:success instead.")
-  (success m))
+(cl:ensure-generic-function 'plan_succeeded-val :lambda-list '(m))
+(cl:defmethod plan_succeeded-val ((m <NavigateResult>))
+  (roslisp-msg-protocol:msg-deprecation-warning "Using old-style slot reader autonomous_loader_msgs-msg:plan_succeeded-val is deprecated.  Use autonomous_loader_msgs-msg:plan_succeeded instead.")
+  (plan_succeeded m))
 
-(cl:ensure-generic-function 'message-val :lambda-list '(m))
-(cl:defmethod message-val ((m <NavigateResult>))
-  (roslisp-msg-protocol:msg-deprecation-warning "Using old-style slot reader autonomous_loader_msgs-msg:message-val is deprecated.  Use autonomous_loader_msgs-msg:message instead.")
-  (message m))
-
-(cl:ensure-generic-function 'final_pose-val :lambda-list '(m))
-(cl:defmethod final_pose-val ((m <NavigateResult>))
-  (roslisp-msg-protocol:msg-deprecation-warning "Using old-style slot reader autonomous_loader_msgs-msg:final_pose-val is deprecated.  Use autonomous_loader_msgs-msg:final_pose instead.")
-  (final_pose m))
+(cl:ensure-generic-function 'reached_goal-val :lambda-list '(m))
+(cl:defmethod reached_goal-val ((m <NavigateResult>))
+  (roslisp-msg-protocol:msg-deprecation-warning "Using old-style slot reader autonomous_loader_msgs-msg:reached_goal-val is deprecated.  Use autonomous_loader_msgs-msg:reached_goal instead.")
+  (reached_goal m))
 (cl:defmethod roslisp-msg-protocol:serialize ((msg <NavigateResult>) ostream)
   "Serializes a message object of type '<NavigateResult>"
-  (cl:write-byte (cl:ldb (cl:byte 8 0) (cl:if (cl:slot-value msg 'success) 1 0)) ostream)
-  (cl:let ((__ros_str_len (cl:length (cl:slot-value msg 'message))))
-    (cl:write-byte (cl:ldb (cl:byte 8 0) __ros_str_len) ostream)
-    (cl:write-byte (cl:ldb (cl:byte 8 8) __ros_str_len) ostream)
-    (cl:write-byte (cl:ldb (cl:byte 8 16) __ros_str_len) ostream)
-    (cl:write-byte (cl:ldb (cl:byte 8 24) __ros_str_len) ostream))
-  (cl:map cl:nil #'(cl:lambda (c) (cl:write-byte (cl:char-code c) ostream)) (cl:slot-value msg 'message))
-  (roslisp-msg-protocol:serialize (cl:slot-value msg 'final_pose) ostream)
+  (cl:write-byte (cl:ldb (cl:byte 8 0) (cl:if (cl:slot-value msg 'plan_succeeded) 1 0)) ostream)
+  (cl:write-byte (cl:ldb (cl:byte 8 0) (cl:if (cl:slot-value msg 'reached_goal) 1 0)) ostream)
 )
 (cl:defmethod roslisp-msg-protocol:deserialize ((msg <NavigateResult>) istream)
   "Deserializes a message object of type '<NavigateResult>"
-    (cl:setf (cl:slot-value msg 'success) (cl:not (cl:zerop (cl:read-byte istream))))
-    (cl:let ((__ros_str_len 0))
-      (cl:setf (cl:ldb (cl:byte 8 0) __ros_str_len) (cl:read-byte istream))
-      (cl:setf (cl:ldb (cl:byte 8 8) __ros_str_len) (cl:read-byte istream))
-      (cl:setf (cl:ldb (cl:byte 8 16) __ros_str_len) (cl:read-byte istream))
-      (cl:setf (cl:ldb (cl:byte 8 24) __ros_str_len) (cl:read-byte istream))
-      (cl:setf (cl:slot-value msg 'message) (cl:make-string __ros_str_len))
-      (cl:dotimes (__ros_str_idx __ros_str_len msg)
-        (cl:setf (cl:char (cl:slot-value msg 'message) __ros_str_idx) (cl:code-char (cl:read-byte istream)))))
-  (roslisp-msg-protocol:deserialize (cl:slot-value msg 'final_pose) istream)
+    (cl:setf (cl:slot-value msg 'plan_succeeded) (cl:not (cl:zerop (cl:read-byte istream))))
+    (cl:setf (cl:slot-value msg 'reached_goal) (cl:not (cl:zerop (cl:read-byte istream))))
   msg
 )
 (cl:defmethod roslisp-msg-protocol:ros-datatype ((msg (cl:eql '<NavigateResult>)))
@@ -79,26 +55,24 @@
   "autonomous_loader_msgs/NavigateResult")
 (cl:defmethod roslisp-msg-protocol:md5sum ((type (cl:eql '<NavigateResult>)))
   "Returns md5sum for a message object of type '<NavigateResult>"
-  "60706faa32ac790a1c964729297a6f70")
+  "0f1aadd3fc3a3b52e2bc210e4faa204c")
 (cl:defmethod roslisp-msg-protocol:md5sum ((type (cl:eql 'NavigateResult)))
   "Returns md5sum for a message object of type 'NavigateResult"
-  "60706faa32ac790a1c964729297a6f70")
+  "0f1aadd3fc3a3b52e2bc210e4faa204c")
 (cl:defmethod roslisp-msg-protocol:message-definition ((type (cl:eql '<NavigateResult>)))
   "Returns full string definition for message of type '<NavigateResult>"
-  (cl:format cl:nil "# ====== DO NOT MODIFY! AUTOGENERATED FROM AN ACTION DEFINITION ======~%# Result~%bool success~%string message~%geometry_msgs/PoseStamped final_pose~%~%================================================================================~%MSG: geometry_msgs/PoseStamped~%# A Pose with reference coordinate frame and timestamp~%Header header~%Pose pose~%~%================================================================================~%MSG: std_msgs/Header~%# Standard metadata for higher-level stamped data types.~%# This is generally used to communicate timestamped data ~%# in a particular coordinate frame.~%# ~%# sequence ID: consecutively increasing ID ~%uint32 seq~%#Two-integer timestamp that is expressed as:~%# * stamp.sec: seconds (stamp_secs) since epoch (in Python the variable is called 'secs')~%# * stamp.nsec: nanoseconds since stamp_secs (in Python the variable is called 'nsecs')~%# time-handling sugar is provided by the client library~%time stamp~%#Frame this data is associated with~%string frame_id~%~%================================================================================~%MSG: geometry_msgs/Pose~%# A representation of pose in free space, composed of position and orientation. ~%Point position~%Quaternion orientation~%~%================================================================================~%MSG: geometry_msgs/Point~%# This contains the position of a point in free space~%float64 x~%float64 y~%float64 z~%~%================================================================================~%MSG: geometry_msgs/Quaternion~%# This represents an orientation in free space in quaternion form.~%~%float64 x~%float64 y~%float64 z~%float64 w~%~%~%"))
+  (cl:format cl:nil "# ====== DO NOT MODIFY! AUTOGENERATED FROM AN ACTION DEFINITION ======~%# Result~%bool plan_succeeded       # 是否规划成功~%bool reached_goal         # 是否到达目标点位~%~%~%"))
 (cl:defmethod roslisp-msg-protocol:message-definition ((type (cl:eql 'NavigateResult)))
   "Returns full string definition for message of type 'NavigateResult"
-  (cl:format cl:nil "# ====== DO NOT MODIFY! AUTOGENERATED FROM AN ACTION DEFINITION ======~%# Result~%bool success~%string message~%geometry_msgs/PoseStamped final_pose~%~%================================================================================~%MSG: geometry_msgs/PoseStamped~%# A Pose with reference coordinate frame and timestamp~%Header header~%Pose pose~%~%================================================================================~%MSG: std_msgs/Header~%# Standard metadata for higher-level stamped data types.~%# This is generally used to communicate timestamped data ~%# in a particular coordinate frame.~%# ~%# sequence ID: consecutively increasing ID ~%uint32 seq~%#Two-integer timestamp that is expressed as:~%# * stamp.sec: seconds (stamp_secs) since epoch (in Python the variable is called 'secs')~%# * stamp.nsec: nanoseconds since stamp_secs (in Python the variable is called 'nsecs')~%# time-handling sugar is provided by the client library~%time stamp~%#Frame this data is associated with~%string frame_id~%~%================================================================================~%MSG: geometry_msgs/Pose~%# A representation of pose in free space, composed of position and orientation. ~%Point position~%Quaternion orientation~%~%================================================================================~%MSG: geometry_msgs/Point~%# This contains the position of a point in free space~%float64 x~%float64 y~%float64 z~%~%================================================================================~%MSG: geometry_msgs/Quaternion~%# This represents an orientation in free space in quaternion form.~%~%float64 x~%float64 y~%float64 z~%float64 w~%~%~%"))
+  (cl:format cl:nil "# ====== DO NOT MODIFY! AUTOGENERATED FROM AN ACTION DEFINITION ======~%# Result~%bool plan_succeeded       # 是否规划成功~%bool reached_goal         # 是否到达目标点位~%~%~%"))
 (cl:defmethod roslisp-msg-protocol:serialization-length ((msg <NavigateResult>))
   (cl:+ 0
      1
-     4 (cl:length (cl:slot-value msg 'message))
-     (roslisp-msg-protocol:serialization-length (cl:slot-value msg 'final_pose))
+     1
 ))
 (cl:defmethod roslisp-msg-protocol:ros-message-to-list ((msg <NavigateResult>))
   "Converts a ROS message object to a list"
   (cl:list 'NavigateResult
-    (cl:cons ':success (success msg))
-    (cl:cons ':message (message msg))
-    (cl:cons ':final_pose (final_pose msg))
+    (cl:cons ':plan_succeeded (plan_succeeded msg))
+    (cl:cons ':reached_goal (reached_goal msg))
 ))

@@ -13,7 +13,7 @@ interactive_tester.py
     - 通过键盘按键 ('e') 手动发送结束任务指令。
 
 2.  **代替导航模块**:
-    - 启动一个假的 /move_base ActionServer。
+    - 启动一个假的 /navigate ActionServer（autonomous_loader_msgs/NavigateAction）。会按 10Hz 发布 distance_to_goal 反馈，直到 0 后返回成功。
     - 自动接受导航目标，模拟移动过程（发布feedback），并在到达后返回成功结果。
 
 3.  **不模拟工作模块**:
@@ -32,35 +32,35 @@ import tty
 import actionlib
 import rospy
 from geometry_msgs.msg import PoseStamped
-from move_base_msgs.msg import MoveBaseAction, MoveBaseFeedback, MoveBaseResult
+from autonomous_loader_msgs.msg import NavigateAction, NavigateFeedback, NavigateResult
 from std_msgs.msg import Bool
 from autonomous_loader_msgs.msg import TaskCommand
 
 
-class MoveBaseMockServer:
-    """简易的 move_base ActionServer，用于模拟导航反馈与结果。"""
+class NavigateMockServer:
+    """简易的 NavigateAction ActionServer，用于模拟导航反馈与结果。"""
 
     def __init__(self):
         self._server = actionlib.SimpleActionServer(
-            "/move_base", MoveBaseAction, execute_cb=self._execute_cb, auto_start=False
+            "/navigate", NavigateAction, execute_cb=self._execute_cb, auto_start=False
         )
         self._speed = rospy.get_param("~mock_nav_speed", 1.5)  # m/s
         self._feedback_rate = rospy.Rate(10)
         self._current_x = 0.0
         self._current_y = 0.0
         self._server.start()
-        rospy.loginfo("[MockNav] /move_base action server started (speed=%.2f m/s)", self._speed)
+        rospy.loginfo("[MockNav] /navigate action server started (speed=%.2f m/s)", self._speed)
 
     def _execute_cb(self, goal):
-        goal_x = goal.target_pose.pose.position.x
-        goal_y = goal.target_pose.pose.position.y
+        goal_x = goal.end_pose.pose.position.x
+        goal_y = goal.end_pose.pose.position.y
         dx = goal_x - self._current_x
         dy = goal_y - self._current_y
         distance = max(math.hypot(dx, dy), 0.1)
         duration = distance / self._speed
         start_time = rospy.Time.now()
 
-        rospy.loginfo("[MockNav] Received goal (%.2f, %.2f), simulating %.2f sec travel.", goal_x, goal_y, duration)
+        rospy.loginfo("[MockNav] Received goal (%.2f, %.2f), status='%s', simulating %.2f sec travel.", goal_x, goal_y, getattr(goal, 'status', ''), duration)
 
         while not rospy.is_shutdown():
             if self._server.is_preempt_requested():
@@ -73,11 +73,10 @@ class MoveBaseMockServer:
             current_x = self._current_x + dx * progress
             current_y = self._current_y + dy * progress
 
-            feedback = MoveBaseFeedback()
-            feedback.base_position.header.stamp = rospy.Time.now()
-            feedback.base_position.header.frame_id = "map"
-            feedback.base_position.pose.position.x = current_x
-            feedback.base_position.pose.position.y = current_y
+            feedback = NavigateFeedback()
+            # Publish remaining distance to goal
+            dist_remaining = max(distance * (1.0 - progress), 0.0)
+            feedback.distance_to_goal = dist_remaining
             self._server.publish_feedback(feedback)
 
             if progress >= 1.0:
@@ -88,7 +87,10 @@ class MoveBaseMockServer:
         self._current_x = goal_x
         self._current_y = goal_y
         rospy.loginfo("[MockNav] Goal reached at (%.2f, %.2f)", self._current_x, self._current_y)
-        self._server.set_succeeded(MoveBaseResult(), "goal reached")
+        result = NavigateResult()
+        result.plan_succeeded = True
+        result.reached_goal = True
+        self._server.set_succeeded(result, "goal reached")
 
 
 class InteractiveTester:
@@ -139,7 +141,7 @@ def main():
     rospy.init_node("interactive_tester")
     
     # 启动假的导航服务
-    _move_base_mock = MoveBaseMockServer()
+    _navigate_mock = NavigateMockServer()
     
     # 启动交互控制器
     tester = InteractiveTester()
