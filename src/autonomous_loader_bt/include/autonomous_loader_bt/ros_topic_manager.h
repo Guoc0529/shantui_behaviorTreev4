@@ -6,6 +6,7 @@
 #include <std_msgs/Bool.h>
 #include <geometry_msgs/PoseStamped.h>
 #include <functional>
+#include <cstdint>
 #include <actionlib/client/simple_action_client.h>
 #include <autonomous_loader_msgs/NavigateAction.h>
 #include <cmath>
@@ -14,10 +15,28 @@
 namespace autonomous_loader_bt
 {
 
+enum class NavigationStatus : int8_t
+{
+    SCOOP = 0,
+    DUMP = 1,
+    OTHER = 2
+};
+
 class ROSTopicManager
 {
 public:
     using NavigateClient = actionlib::SimpleActionClient<autonomous_loader_msgs::NavigateAction>;
+
+    // Helper to print human-readable navigation status labels
+    static const char* statusToLabel(NavigationStatus s)
+    {
+        switch (s)
+        {
+            case NavigationStatus::SCOOP: return "铲料";
+            case NavigationStatus::DUMP:  return "卸料";
+            default:                      return "其他";
+        }
+    }
 
     static ROSTopicManager& getInstance()
     {
@@ -31,6 +50,9 @@ public:
         
         // Service client for scoop point
         spading_pose_client_ = nh.serviceClient<autonomous_loader_msgs::spadingPose>("/spadingPose");
+        
+        // Publisher for the current navigation goal
+        goal_publisher_ = nh.advertise<geometry_msgs::PoseStamped>("/bt_navigation/current_goal", 1, true); // Latching publisher
         
         // Action client for custom navigation
         std::string action_name;
@@ -46,35 +68,74 @@ public:
     // Callbacks for wiring feedback to GlobalState
     void setDistanceUpdateCallback(const std::function<void(double)>& cb) { on_distance_update_ = cb; }
     void setArrivalCallback(const std::function<void(bool)>& cb) { on_arrival_ = cb; }
+    void setResultCallback(const std::function<void(const autonomous_loader_msgs::NavigateResult&)>& cb) { on_result_ = cb; }
+    void setPlanningFeedbackCallback(const std::function<void(bool)>& cb) { on_planning_feedback_ = cb; }
     // Pose updates not required in distance-reduction mode; keeping API for compatibility
     void setPoseUpdateCallback(const std::function<void(const geometry_msgs::PoseStamped&)>& cb) { on_pose_update_ = cb; }
     
     // Navigation APIs (using custom Navigate.action)
-    void sendMoveBaseGoal(const geometry_msgs::PoseStamped& goal, const std::string& status = "其他")
+    void sendMoveBaseGoal(const geometry_msgs::PoseStamped& goal,
+                          NavigationStatus status, uint8_t current_id, uint8_t last_id)
     {
+        // Publish the goal to the dedicated topic
+        goal_publisher_.publish(goal);
+
         last_goal_ = goal;
 
         autonomous_loader_msgs::NavigateGoal nav_goal;
         nav_goal.end_pose = goal;
-        nav_goal.status = status;
+        nav_goal.last_status = static_cast<uint8_t>(last_status_);
+        nav_goal.current_status = static_cast<uint8_t>(status);
+        nav_goal.current_id = current_id;
+        nav_goal.last_id = last_id;
+        ROS_INFO("[NAV] Sending goal (%.2f, %.2f), status: %d -> %d",
+                 goal.pose.position.x, goal.pose.position.y,
+                 static_cast<int>(nav_goal.last_status),
+                 static_cast<int>(nav_goal.current_status));
+        // last_status_ will be updated in doneCb when navigation succeeds
+        // last_status_ = status;
         
         if (on_arrival_) on_arrival_(false);
         
         nav_client_->sendGoal(
             nav_goal,
             // doneCb
-            [this](const actionlib::SimpleClientGoalState& state,
+            [this, status](const actionlib::SimpleClientGoalState& state,
                    const autonomous_loader_msgs::NavigateResultConstPtr& res)
             {
-                bool ok = (res && res->reached_goal && state == actionlib::SimpleClientGoalState::SUCCEEDED);
-                if (on_arrival_) on_arrival_(ok);
+                if (res) {
+                    if (on_result_) on_result_(*res);
+                    // The action is done, so we have "arrived" at a result.
+                    // The quality of that result is checked by the BT itself.
+                    if (on_arrival_) on_arrival_(true);
+                    // Update last_status_ only if navigation succeeded
+                    if(state == actionlib::SimpleClientGoalState::SUCCEEDED && res->success)
+                    {
+                        last_status_ = status;
+                    }
+                } else {
+                    // 如果结果为空，说明Action失败，创建一个默认的失败结果
+                    autonomous_loader_msgs::NavigateResult default_res;
+                    default_res.success = false;
+                    if (on_result_) on_result_(default_res);
+                    // The action is done, so we have "arrived" at a result.
+                    if (on_arrival_) on_arrival_(true);
+                }
             },
             // activeCb
             NavigateClient::SimpleActiveCallback(),
             // feedbackCb
             [this](const autonomous_loader_msgs::NavigateFeedbackConstPtr& fb)
             {
-                if (fb && on_distance_update_) on_distance_update_(fb->distance_to_goal);
+                if (!fb) return;
+                // Always update distance
+                if (on_distance_update_) on_distance_update_(fb->distance_to_goal);
+
+                // Additionally, check for the planning feedback. 
+                // The action server should send this immediately after planning.
+                if (on_planning_feedback_) {
+                    on_planning_feedback_(fb->plan_succeeded);
+                }
             }
         );
     }
@@ -102,17 +163,27 @@ public:
         return false;
     }
 
+    void setLastStatus(NavigationStatus status)
+    {
+        last_status_ = status;
+    }
+
 private:
     ROSTopicManager() = default;
 
     ros::NodeHandle nh_;
     ros::ServiceClient spading_pose_client_;
+    ros::Publisher goal_publisher_; // Publisher for the current navigation goal
     std::unique_ptr<NavigateClient> nav_client_;
     geometry_msgs::PoseStamped last_goal_;
 
     std::function<void(double)> on_distance_update_;
     std::function<void(bool)> on_arrival_;
+    std::function<void(const autonomous_loader_msgs::NavigateResult&)> on_result_;
     std::function<void(const geometry_msgs::PoseStamped&)> on_pose_update_;
+    std::function<void(bool)> on_planning_feedback_;
+
+    NavigationStatus last_status_ = NavigationStatus::OTHER;
 };
 
 } // namespace autonomous_loader_bt

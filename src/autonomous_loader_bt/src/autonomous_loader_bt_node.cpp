@@ -3,9 +3,11 @@
 #include <behaviortree_cpp/bt_factory.h>
 #include <behaviortree_cpp/loggers/bt_cout_logger.h>
 #include <behaviortree_cpp/loggers/bt_file_logger_v2.h>
+#include <behaviortree_cpp/loggers/groot2_publisher.h>
 #include <std_msgs/String.h>
 #include <std_msgs/Bool.h>
 #include <std_msgs/Int8.h>
+#include <std_msgs/Int32.h>
 #include <cstdlib>
 #include <unistd.h>
 #include <cmath>
@@ -40,6 +42,11 @@ public:
         nh_.param<bool>("enable_logging", enable_logging, true);
         nh_.param<bool>("enable_console_logging", enable_console_logging, false);
         nh_.param<std::string>("log_file", log_file, "autonomous_loader_logs.btlog");
+        
+        bool enable_groot2;
+        int groot2_port;
+        nh_.param<bool>("enable_groot2", enable_groot2, false);
+        nh_.param<int>("groot2_port", groot2_port, 1666);
 
         ROS_INFO("Starting autonomous loader robot behavior tree node");
         ROS_INFO("Tree file: %s", tree_file.c_str());
@@ -65,10 +72,15 @@ public:
         topic_manager.setArrivalCallback([](bool arrived){
             autonomous_loader_bt::GlobalState::getInstance().setNavigationArrived(arrived);
         });
-        // Pose updates are no longer required in distance-reduction mode
-        // topic_manager.setPoseUpdateCallback([](const geometry_msgs::PoseStamped& pose){
-        //     autonomous_loader_bt::GlobalState::getInstance().setCurrentPose(pose);
-        // });
+        topic_manager.setResultCallback([](const autonomous_loader_msgs::NavigateResult& result){
+            autonomous_loader_bt::GlobalState::getInstance().setNavigationResult(result);
+        });
+        topic_manager.setPlanningFeedbackCallback([](bool success){
+            // Only set feedback if it hasn't been received yet for this goal
+            if (!autonomous_loader_bt::GlobalState::getInstance().hasReceivedPlanningFeedback()) {
+                autonomous_loader_bt::GlobalState::getInstance().setPlanningFeedback(success);
+            }
+        });
 
         // 创建BehaviorTree工厂
         BT::BehaviorTreeFactory factory;
@@ -87,6 +99,11 @@ public:
             // 设置日志记录器
             if (enable_logging) {
                 setupLoggers(log_file, enable_console_logging);
+            }
+            
+            // 设置 Groot2 监控（如果启用）
+            if (enable_groot2) {
+                setupGroot2(groot2_port);
             }
 
             // 创建定时器
@@ -171,9 +188,11 @@ private:
 
     void setupROSTopics()
     {
+        nh_.setParam("/workstate", 4);
         // 发布者
         status_pub_ = nh_.advertise<std_msgs::String>("state_machine/status", 10);
-        workstate_pub_ = nh_.advertise<std_msgs::Int8>("workstate", 10);
+        workstate_pub_ = nh_.advertise<std_msgs::Int8>("/workstate", 10);
+        task_id_pub_ = nh_.advertise<std_msgs::Int32>("/current_task_id", 1, true); // Latching publisher
         
         // 订阅者
         start_task_sub_ = nh_.subscribe("scheduler/start_task", 10, &AutonomousLoaderBTNode::startTaskCallback, this);
@@ -204,17 +223,30 @@ private:
             ROS_WARN("Failed to create file logger: %s", e.what());
         }
     }
+    
+    void setupGroot2(int port)
+    {
+        try {
+            groot2_publisher_ = std::make_unique<BT::Groot2Publisher>(tree_, port);
+            ROS_INFO("Groot2 monitoring enabled on port %d", port);
+            ROS_INFO("Connect Groot2 to: tcp://localhost:%d", port);
+        } catch (const std::exception& e) {
+            ROS_WARN("Failed to create Groot2 publisher: %s", e.what());
+            ROS_WARN("Make sure BehaviorTree.CPP was compiled with ZMQ support");
+        }
+    }
 
     void executeTree(const ros::TimerEvent&)
     {
         try {
             BT::NodeStatus status = tree_.tickOnce();
             publishStatus(status);
-            publishWorkState(status);
+            // publishWorkState(status);     
             
-            if (status == BT::NodeStatus::SUCCESS || status == BT::NodeStatus::FAILURE) {
-                tree_.haltTree();
-            }
+            // This logic is now handled in the Behavior Tree XML
+            // if (status == BT::NodeStatus::SUCCESS || status == BT::NodeStatus::FAILURE) {
+            //     tree_.haltTree();
+            // }
             
         } catch (const std::exception& e) {
             ROS_ERROR("Error executing behavior tree: %s", e.what());
@@ -234,33 +266,86 @@ private:
         status_pub_.publish(status_msg);
     }
 
+    BT::NodeStatus prev_bt_status_ = BT::NodeStatus::IDLE;
+    ros::Time last_task_complete_time_;
+
     void publishWorkState(BT::NodeStatus bt_status)
     {
-        int8_t work_state = 0;
         auto& state = autonomous_loader_bt::GlobalState::getInstance();
 
+        // Detect transition from a running state to an idle state, which signifies a task cycle has just finished.
+        if ((prev_bt_status_ == BT::NodeStatus::RUNNING) && (bt_status == BT::NodeStatus::IDLE || bt_status == BT::NodeStatus::SUCCESS))
+        {
+            // Only update the timestamp if we are not in a pause/end state.
+            if (!state.isPauseTask() && !state.isEndTask()) {
+                last_task_complete_time_ = ros::Time::now();
+                ROS_INFO("Task cycle finished. Entering 5-second cooldown (workstate=4).");
+            }
+        }
+        prev_bt_status_ = bt_status;
+
+        // Determine if we are inside the 5-second window after task completion
+        bool in_cooldown_window = false;
+        if(last_task_complete_time_.is_zero() == false)
+        {
+            ros::Duration dt = ros::Time::now() - last_task_complete_time_;
+            if (dt.toSec() < 5.0) {
+                in_cooldown_window = true;
+            }
+        }
+
+        int8_t work_state = 0; // Default to Idle
+
         if (state.isPauseTask()) {
-            work_state = 2; // 暂停中
+            work_state = 2; // Paused
         } else if (state.isEndTask()) {
-            work_state = (bt_status == BT::NodeStatus::IDLE) ? 4 : 3; // 结束中/已结束
-        } else if (bt_status == BT::NodeStatus::RUNNING || state.hasNewTask()) {
-            work_state = 1; // 执行中
+            work_state = (bt_status == BT::NodeStatus::IDLE || bt_status == BT::NodeStatus::SUCCESS) ? 4 : 3; // Ended or Ending
+        } else if (state.hasNewTask() || bt_status == BT::NodeStatus::RUNNING) {
+            work_state = 1; // Executing
+            // If we start a new task, cancel the cooldown window
+            last_task_complete_time_ = ros::Time(0);
+        } else if (in_cooldown_window) {
+            work_state = 4; // Just finished (cooldown)
         } else {
-            work_state = 0; // 空闲
+            work_state = 0; // Idle
         }
 
         std_msgs::Int8 msg; msg.data = work_state;
         workstate_pub_.publish(msg);
-        nh_.setParam("workstate", static_cast<int>(work_state));
+        nh_.setParam("/workstate", static_cast<int>(work_state));
     }
 
     // ========== ROS回调函数 ==========
 
     void startTaskCallback(const autonomous_loader_msgs::TaskCommand::ConstPtr& msg)
     {
+        // Publish the received task ID, whether it's a new task or a cancellation
+        std_msgs::Int32 task_id_msg;
+        task_id_msg.data = msg->task_id;
+        task_id_pub_.publish(task_id_msg);
+
+        if (msg->task_id == 0)
+        {
+            ROS_WARN("Received task cancellation request (task_id=0) via topic. Sending vehicle to park.");
+            auto& config = autonomous_loader_bt::ConfigManager::getInstance();
+            geometry_msgs::PoseStamped parking_goal = config.getParkingPose("main_parking");
+
+            auto& gs = autonomous_loader_bt::GlobalState::getInstance();
+            auto previous_task = gs.getPreviousTask();
+            uint8_t last_id = (previous_task.task_id != 0) ? previous_task.hopper_id : 0;
+            uint8_t current_id = 0;
+            auto& topic_manager = autonomous_loader_bt::ROSTopicManager::getInstance();
+            topic_manager.sendMoveBaseGoal(parking_goal, autonomous_loader_bt::NavigationStatus::OTHER, current_id, last_id);
+            tree_.haltTree();
+            gs.clearTasks();
+            ROS_INFO("Sent new navigation goal to parking spot and halted BT (topic).");
+            return;
+        }
+
         ROS_INFO("Received start task command - Task ID: %d, Bin: %d, Hopper: %d", msg->task_id, msg->bin_id, msg->hopper_id);
         autonomous_loader_bt::Task task(msg->task_id, msg->bin_id, msg->hopper_id, msg->task_type);
         autonomous_loader_bt::GlobalState::getInstance().addTask(task);
+
         nh_.setParam("ArmBucketState", 2);
         ROS_INFO("Set param ArmBucketState=2 (prepare raise arm)");
     }
@@ -279,14 +364,44 @@ private:
 
     bool taskServiceCallback(shuju::cangdou::Request& req, shuju::cangdou::Response& res)
     {
+        // Publish the received task ID, whether it's a new task or a cancellation
+        std_msgs::Int32 task_id_msg;
+        task_id_msg.data = req.taskID;
+        task_id_pub_.publish(task_id_msg);
+
+        if (req.taskID == 0) {
+            ROS_WARN("Received task cancellation request (taskID=0). Sending vehicle to park.");
+
+            // 1. Get the parking goal
+            auto& config = autonomous_loader_bt::ConfigManager::getInstance();
+            geometry_msgs::PoseStamped parking_goal = config.getParkingPose("main_parking");
+
+            // 2. Determine IDs for the goal message
+            auto& gs = autonomous_loader_bt::GlobalState::getInstance();
+            auto previous_task = gs.getPreviousTask();
+            uint8_t last_id = (previous_task.task_id != 0) ? previous_task.hopper_id : 0;
+            uint8_t current_id = 0; // Special ID for parking
+
+            // 3. Send the new action goal
+            auto& topic_manager = autonomous_loader_bt::ROSTopicManager::getInstance();
+            topic_manager.sendMoveBaseGoal(parking_goal, autonomous_loader_bt::NavigationStatus::OTHER, current_id, last_id);
+
+            // Also halt the behavior tree to prevent conflicts
+            tree_.haltTree();
+            gs.clearTasks();
+
+            ROS_INFO("Sent new navigation goal to parking spot and halted BT.");
+            res.huiying = true;
+            return true;
+        }
+
         ROS_INFO("Received service task: taskID=%d, bin=%d, hopper=%d", req.taskID, req.cang, req.dou);
         autonomous_loader_bt::Task task(req.taskID, req.cang, req.dou, "scoop");
         autonomous_loader_bt::GlobalState::getInstance().addTask(task);
+
         nh_.setParam("canggoal", static_cast<int>(req.cang));
         res.huiying = true;
-        std_msgs::Int8 ws; ws.data = 1;
-        workstate_pub_.publish(ws);
-        nh_.setParam("workstate", 1);
+        // The workstate will be set to 1 by the publishWorkState function on the next tick
         return true;
     }
 
@@ -296,6 +411,7 @@ private:
     
     ros::Publisher status_pub_;
     ros::Publisher workstate_pub_;
+    ros::Publisher task_id_pub_;
     
     ros::Subscriber start_task_sub_;
     ros::Subscriber pause_task_sub_;
@@ -305,6 +421,7 @@ private:
     
     std::unique_ptr<BT::StdCoutLogger> console_logger_;
     std::unique_ptr<BT::FileLogger2> file_logger_;
+    std::unique_ptr<BT::Groot2Publisher> groot2_publisher_;
 };
 
 int main(int argc, char** argv)

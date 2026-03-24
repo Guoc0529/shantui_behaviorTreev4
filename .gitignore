@@ -1,0 +1,43 @@
+# Build directories
+build/
+devel/
+install/
+
+# Catkin tools
+.catkin_tools/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+
+# ROS logs
+logs/
+
+# Compressed files
+*.zip
+*.tar
+*.tar.xz
+*.tar.gz
+*.rar
+
+# Temporary files
+*.log
+*.tmp

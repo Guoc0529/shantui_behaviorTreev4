@@ -37,6 +37,16 @@ from geometry_msgs.msg import Pose
 from autonomous_loader_msgs.msg import NavigateAction, NavigateFeedback, NavigateResult
 from autonomous_loader_msgs.srv import spadingPose, spadingPoseResponse
 
+STATUS_LABELS = {
+    0: "铲料",
+    1: "卸料",
+    2: "其他"
+}
+
+
+def format_status(code):
+    return STATUS_LABELS.get(code, f"未知({code})")
+
 class NavigateMockServer:
     """Minimal mock /navigate NavigateAction Server."""
     def __init__(self):
@@ -53,8 +63,13 @@ class NavigateMockServer:
         goal_y = goal.end_pose.pose.position.y
         distance = max(math.hypot(goal_x - self._current_x, goal_y - self._current_y), 0.1)
         duration = distance / self._speed
-        rospy.loginfo("[MockNav] Received goal (%.2f, %.2f), status='%s'. Simulating %.2fs travel.",
-                      goal_x, goal_y, getattr(goal, 'status', ''), duration)
+        last_status_code = getattr(goal, 'last_status', 2)
+        current_status_code = getattr(goal, 'current_status', 2)
+        rospy.loginfo("[MockNav] Received goal (%.2f, %.2f), status=%s -> %s. Simulating %.2fs travel.",
+                      goal_x, goal_y,
+                      format_status(last_status_code),
+                      format_status(current_status_code),
+                      duration)
         # Publish feedback decreasing distance_to_goal to 0
         start = rospy.Time.now()
         while not rospy.is_shutdown():
@@ -76,7 +91,7 @@ class NavigateMockServer:
         rospy.loginfo("[MockNav] Goal reached at (%.2f, %.2f)", self._current_x, self._current_y)
         res = NavigateResult()
         res.plan_succeeded = True
-        res.reached_goal = True
+        res.success = True
         self._server.set_succeeded(res, "goal reached")
 
 class MockSpadingService:

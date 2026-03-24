@@ -36,6 +36,16 @@ from autonomous_loader_msgs.msg import NavigateAction, NavigateFeedback, Navigat
 from std_msgs.msg import Bool
 from autonomous_loader_msgs.msg import TaskCommand
 
+STATUS_LABELS = {
+    0: "铲料",
+    1: "卸料",
+    2: "其他"
+}
+
+
+def format_status(code):
+    return STATUS_LABELS.get(code, f"未知({code})")
+
 
 class NavigateMockServer:
     """简易的 NavigateAction ActionServer，用于模拟导航反馈与结果。"""
@@ -60,7 +70,13 @@ class NavigateMockServer:
         duration = distance / self._speed
         start_time = rospy.Time.now()
 
-        rospy.loginfo("[MockNav] Received goal (%.2f, %.2f), status='%s', simulating %.2f sec travel.", goal_x, goal_y, getattr(goal, 'status', ''), duration)
+        last_status_code = getattr(goal, 'last_status', 2)
+        current_status_code = getattr(goal, 'current_status', 2)
+        rospy.loginfo("[MockNav] Received goal (%.2f, %.2f), status: %s -> %s, simulating %.2f sec travel.",
+                      goal_x, goal_y,
+                      format_status(last_status_code),
+                      format_status(current_status_code),
+                      duration)
 
         while not rospy.is_shutdown():
             if self._server.is_preempt_requested():
@@ -89,7 +105,7 @@ class NavigateMockServer:
         rospy.loginfo("[MockNav] Goal reached at (%.2f, %.2f)", self._current_x, self._current_y)
         result = NavigateResult()
         result.plan_succeeded = True
-        result.reached_goal = True
+        result.success = True
         self._server.set_succeeded(result, "goal reached")
 
 
@@ -106,11 +122,12 @@ class InteractiveTester:
 
         self.print_help()
 
-    def send_task(self):
+    def send_task(self, bin_id=None, hopper_id=None):
+        """发送任务。如果 bin_id 和 hopper_id 为 None，则使用随机值。"""
         task = TaskCommand()
         task.task_id = random.randint(100, 999)
-        task.bin_id = random.randint(1, 3)
-        task.hopper_id = random.randint(1, 2)
+        task.bin_id = bin_id if bin_id is not None else random.randint(1, 2)
+        task.hopper_id = hopper_id if hopper_id is not None else random.randint(1, 5)
         task.task_type = "scoop"
 
         self._task_pub.publish(task)
@@ -126,7 +143,7 @@ class InteractiveTester:
         print("\n" + "="*40)
         print("  Interactive Tester for Behavior Tree")
         print("="*40)
-        print("  s: Send a new random task")
+        print("  s: Send a new task (will prompt for bin_id and hopper_id)")
         print("  e: Send end task command")
         print("  h: Show this help message")
         print("  q: Quit")
@@ -135,6 +152,21 @@ class InteractiveTester:
         print("  rosparam set /autonomous_loader_bt_node/ArmBucketState 10")
         print("  rosparam set /autonomous_loader_bt_node/PointAccumulation 10")
         print("="*40)
+
+
+def get_user_input(prompt, old_settings):
+    """临时恢复终端设置，获取用户输入，然后恢复原始模式。"""
+    # 恢复终端设置以允许正常输入
+    termios.tcsetattr(sys.stdin, termios.TCSADRAIN, old_settings)
+    try:
+        print(f"\n{prompt}", end='', flush=True)
+        user_input = input().strip()
+        return user_input
+    except (EOFError, KeyboardInterrupt):
+        return None
+    finally:
+        # 恢复原始输入模式
+        tty.setraw(sys.stdin.fileno())
 
 
 def main():
@@ -154,7 +186,31 @@ def main():
             if select.select([sys.stdin], [], [], 0.1)[0]:
                 key = sys.stdin.read(1)
                 if key == 's':
-                    tester.send_task()
+                    # 获取用户输入的 bin_id 和 hopper_id
+                    user_input = get_user_input("请输入 bin_id 和 hopper_id (用空格分隔，直接回车使用随机值): ", old_settings)
+                    if user_input is None:
+                        continue
+                    
+                    if user_input.strip() == '':
+                        # 用户直接回车，使用随机值
+                        tester.send_task()
+                    else:
+                        try:
+                            parts = user_input.split()
+                            if len(parts) >= 2:
+                                bin_id = int(parts[0])
+                                hopper_id = int(parts[1])
+                                tester.send_task(bin_id=bin_id, hopper_id=hopper_id)
+                            elif len(parts) == 1:
+                                # 只输入了一个数字，作为 bin_id，hopper_id 随机
+                                bin_id = int(parts[0])
+                                tester.send_task(bin_id=bin_id)
+                            else:
+                                rospy.logwarn("[Tester] 输入格式错误，使用随机值")
+                                tester.send_task()
+                        except ValueError:
+                            rospy.logwarn("[Tester] 输入格式错误，使用随机值")
+                            tester.send_task()
                 elif key == 'e':
                     tester.send_end_task()
                 elif key == 'h':

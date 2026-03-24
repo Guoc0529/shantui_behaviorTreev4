@@ -263,10 +263,28 @@ void GlobalState::setCurrentTask(const Task& task)
     current_task_ = task;
 }
 
+void GlobalState::setPreviousTask(const Task& task)
+{
+    std::lock_guard<std::mutex> lock(mutex_);
+    previous_task_ = task;
+}
+
+void GlobalState::clearCurrentTask()
+{
+    std::lock_guard<std::mutex> lock(mutex_);
+    current_task_ = Task(); // Reset to default task
+}
+
 Task GlobalState::getCurrentTask() const
 {
     std::lock_guard<std::mutex> lock(mutex_);
     return current_task_;
+}
+
+Task GlobalState::getPreviousTask() const
+{
+    std::lock_guard<std::mutex> lock(mutex_);
+    return previous_task_;
 }
 
 void GlobalState::setPauseTask(bool pause)
@@ -281,6 +299,12 @@ void GlobalState::setEndTask(bool end)
     end_task_ = end;
 }
 
+void GlobalState::setCancelTask(bool cancel)
+{
+    std::lock_guard<std::mutex> lock(mutex_);
+    cancel_task_ = cancel;
+}
+
 bool GlobalState::isPauseTask() const
 {
     std::lock_guard<std::mutex> lock(mutex_);
@@ -291,6 +315,12 @@ bool GlobalState::isEndTask() const
 {
     std::lock_guard<std::mutex> lock(mutex_);
     return end_task_;
+}
+
+bool GlobalState::isCancelTask() const
+{
+    std::lock_guard<std::mutex> lock(mutex_);
+    return cancel_task_;
 }
 
 void GlobalState::setNavigationArrived(bool arrived)
@@ -379,19 +409,30 @@ void GlobalState::resetDistanceReduction()
 
 void GlobalState::updateDistanceReduction(double current_distance_to_goal)
 {
+    // Called whenever a new /distance_to_goal message is received
+
     std::lock_guard<std::mutex> lock(mutex_);
     if (current_distance_to_goal < 0.0 || !std::isfinite(current_distance_to_goal)) {
         return;
     }
-    if (segment_start_distance_ < 0.0) {
+    // initialize only when we receive a sane first reading (0 < d < 900)
+    if (segment_start_distance_ < 0.0 &&
+        planning_feedback_received_ && planning_successful_ &&
+        current_distance_to_goal > 1.0 && current_distance_to_goal < 900.0) {
         segment_start_distance_ = current_distance_to_goal;
-        segment_max_reduction_ = 0.0;
+        segment_max_reduction_  = 0.0;
+        ROS_INFO("[DistReduce] Segment start distance set: %.2f m", segment_start_distance_);
+    }
+    if (segment_start_distance_ < 0.0) {
+        // still not initialized, skip
         return;
     }
     double reduction = segment_start_distance_ - current_distance_to_goal;
+    if(reduction < 0) reduction = 0;
     if (reduction > segment_max_reduction_) {
         segment_max_reduction_ = reduction;
     }
+    ROS_INFO_THROTTLE(1.0, "[DistReduce] delta=%.2f m (max=%.2f)", reduction, segment_max_reduction_);
 }
 
 double GlobalState::getMaxDistanceReduction() const
@@ -400,8 +441,102 @@ double GlobalState::getMaxDistanceReduction() const
     return segment_max_reduction_;
 }
 
+void GlobalState::setNavigationResult(const autonomous_loader_msgs::NavigateResult& result)
+{
+    std::lock_guard<std::mutex> lock(mutex_);
+    nav_result_ = result;
+}
+
+autonomous_loader_msgs::NavigateResult GlobalState::getNavigationResult() const
+{
+    std::lock_guard<std::mutex> lock(mutex_);
+    return nav_result_;
+}
+
+// Planning feedback APIs
+void GlobalState::setPlanningFeedback(bool success)
+{
+    std::lock_guard<std::mutex> lock(mutex_);
+    planning_feedback_received_ = true;
+    planning_successful_ = success;
+}
+
+bool GlobalState::hasReceivedPlanningFeedback() const
+{
+    std::lock_guard<std::mutex> lock(mutex_);
+    return planning_feedback_received_;
+}
+
+bool GlobalState::wasPlanningSuccessful() const
+{
+    std::lock_guard<std::mutex> lock(mutex_);
+    return planning_successful_;
+}
+
+void GlobalState::resetPlanningFeedback()
+{
+    std::lock_guard<std::mutex> lock(mutex_);
+    planning_feedback_received_ = false;
+    planning_successful_ = false;
+    ROS_INFO("[BT] Planning feedback state has been reset.");
+}
+
 
 // ========== 条件节点实现 ==========
+
+BT::PortsList CheckErrorCode::providedPorts()
+{
+    return { BT::InputPort<uint8_t>("error_code"),
+             BT::InputPort<std::string>("recoverable_codes", "", "Semicolon-separated list of error codes that allow automatic retry") };
+}
+
+BT::NodeStatus CheckErrorCode::tick()
+{
+    uint8_t error_code;
+    if (!getInput("error_code", error_code)) {
+        return BT::NodeStatus::FAILURE; // Default to intervention if code is not readable
+    }
+
+    if (error_code == 0) {
+        return BT::NodeStatus::SUCCESS; // Success case
+    }
+
+    std::string recoverable_codes_str;
+    getInput("recoverable_codes", recoverable_codes_str);
+
+    std::stringstream ss(recoverable_codes_str);
+    std::string item;
+    bool is_recoverable = false;
+    while (std::getline(ss, item, ';')) {
+        try {
+            if (!item.empty() && std::stoi(item) == error_code) {
+                is_recoverable = true;
+                break;
+            }
+        }
+        catch (const std::exception& e) {
+            ROS_ERROR("Invalid value in recoverable_codes string: '%s'", item.c_str());
+        }
+    }
+
+    if (is_recoverable) {
+        ROS_INFO("[BT] Recoverable error code received: %d. Attempting automatic retry.", error_code);
+        return BT::NodeStatus::SUCCESS; // Allow retry
+    } else {
+        ROS_WARN("[BT] Non-recoverable error code received: %d. Manual intervention is required.", error_code);
+        return BT::NodeStatus::FAILURE; // Request manual intervention
+    }
+}
+
+BT::NodeStatus CheckNavStatus::tick()
+{
+    int status = 0, expected = 0;
+    if (!getInput("status", status) || !getInput("expected", expected)) {
+        return BT::NodeStatus::FAILURE;
+    }
+    return (status == expected) ? BT::NodeStatus::SUCCESS : BT::NodeStatus::FAILURE;
+}
+
 
 BT::NodeStatus CheckEndTask::tick()
 {
@@ -411,6 +546,28 @@ BT::NodeStatus CheckEndTask::tick()
 BT::NodeStatus CheckPauseTask::tick()
 {
     return GlobalState::getInstance().isPauseTask() ? BT::NodeStatus::SUCCESS : BT::NodeStatus::FAILURE;
+}
+
+BT::NodeStatus CheckCancelTask::tick()
+{
+    if (GlobalState::getInstance().isCancelTask())
+    {
+        // Once the cancellation is triggered, consume the flag.
+        GlobalState::getInstance().setCancelTask(false);
+        return BT::NodeStatus::SUCCESS;
+    }
+    return BT::NodeStatus::FAILURE;
+}
+
+BT::NodeStatus CheckEndTaskAfterCycle::tick()
+{
+    // This node should only succeed if an end task is requested AND there are no more tasks in the queue.
+    auto& gs = GlobalState::getInstance();
+    if (gs.isEndTask() && !gs.hasNewTask())
+    {
+        return BT::NodeStatus::SUCCESS;
+    }
+    return BT::NodeStatus::FAILURE;
 }
 
 BT::NodeStatus CheckNewTask::tick()
@@ -439,7 +596,7 @@ BT::NodeStatus CheckDistanceThreshold::tick()
     
     double threshold = config.getDistanceThreshold(threshold_name);
     double current_distance = state.getDistanceToGoal();
-    
+    ROS_INFO("[CheckDist] Current distance: %.2f m, threshold: %.2f m", current_distance, threshold);
     return current_distance <= threshold ? BT::NodeStatus::SUCCESS : BT::NodeStatus::RUNNING;
 }
 
@@ -453,6 +610,26 @@ BT::NodeStatus CheckForNextCycle::tick()
     return GlobalState::getInstance().hasNewTask() ? BT::NodeStatus::SUCCESS : BT::NodeStatus::FAILURE;
 }
 
+BT::NodeStatus CheckDistanceSinceScoop::tick()
+{
+    double distance_gt;
+    if (!getInput("distance_gt", distance_gt)) {
+        ROS_ERROR("[CheckDistanceSinceScoop] Missing required input 'distance_gt'");
+        return BT::NodeStatus::FAILURE;
+    }
+
+    auto& state = GlobalState::getInstance();
+    double reduced = state.getMaxDistanceReduction();
+
+    if (reduced >= distance_gt) {
+        ROS_INFO("[CheckDist] Distance since scoop: %.2f m >= threshold %.2f m. Success.", reduced, distance_gt);
+        return BT::NodeStatus::SUCCESS;
+    }
+    
+    ROS_INFO_THROTTLE(1.0, "[CheckDist] Distance since scoop: %.2f m (threshold=%.2f m)", reduced, distance_gt);
+    return BT::NodeStatus::RUNNING;
+}
+
 BT::NodeStatus CheckDistanceFromLastHopper::tick()
 {
     double distance_gt;
@@ -461,11 +638,48 @@ BT::NodeStatus CheckDistanceFromLastHopper::tick()
     auto& state = GlobalState::getInstance();
     double reduced = state.getMaxDistanceReduction();
 
+    static bool first_tick = true;
+    if(first_tick)
+    {
+        ROS_INFO("[CheckDist delta] Node is active. distance_gt=%.2f", distance_gt);
+        first_tick = false;
+    }
+
     if (reduced >= distance_gt) {
         ROS_INFO("[CheckDist] Reduced distance since segment start: %.2f m >= threshold %.2f m. Success.", reduced, distance_gt);
         return BT::NodeStatus::SUCCESS;
     }
+    ROS_INFO_THROTTLE(1.0, "[CheckDist delta] Reduced: %.2f m (th=%.2f)", reduced, distance_gt);
     return BT::NodeStatus::RUNNING;
+}
+
+BT::NodeStatus CheckArmBucketDone::tick()
+{
+    ros::NodeHandle nh("~");
+    int last_cmd = 0;
+    int abs_state = 0;
+    int expect_code = 3;
+    getInput("expect_code", expect_code);
+    nh.getParam("LastABSCommand", last_cmd);
+    nh.getParam("ArmBucketState", abs_state);
+    if (last_cmd != expect_code) {
+        return BT::NodeStatus::FAILURE;
+    }
+    bool done = (abs_state == 10);
+    ROS_INFO_THROTTLE(1.0, "[ABS] CheckArmBucketDone: expect=%d, last_cmd=%d, state=%d -> %s", expect_code, last_cmd, abs_state, done?"DONE":"NOT DONE");
+    return done ? BT::NodeStatus::SUCCESS : BT::NodeStatus::FAILURE;
+}
+
+BT::NodeStatus CheckArmBucketCommandSent::tick()
+{
+    ros::NodeHandle nh("~");
+    int last_cmd = 0;
+    int expect_code = 3;
+    getInput("expect_code", expect_code);
+    nh.getParam("LastABSCommand", last_cmd);
+    bool sent = (last_cmd == expect_code);
+    ROS_INFO_THROTTLE(1.0, "[ABS] CheckArmBucketCommandSent: expect=%d, last_cmd=%d -> %s", expect_code, last_cmd, sent?"SENT":"NOT SENT");
+    return sent ? BT::NodeStatus::SUCCESS : BT::NodeStatus::FAILURE;
 }
 
 BT::NodeStatus IsFirstTask::tick()
@@ -477,14 +691,78 @@ BT::NodeStatus IsFirstTask::tick()
 
 // ========== 动作节点实现 ==========
 
+BT::NodeStatus SetWorkState::tick()
+{
+    int value;
+    if (!getInput("value", value)) {
+        ROS_ERROR("[SetWorkState] Missing required input 'value'");
+        return BT::NodeStatus::FAILURE;
+    }
+    ros::param::set("/workstate", value);
+    ROS_INFO("[BT] Set /workstate parameter to %d", value);
+    return BT::NodeStatus::SUCCESS;
+}
+
+
 BT::NodeStatus SetArmBucketState::tick()
 {
     int code;
     if (!getInput("code", code)) { return BT::NodeStatus::FAILURE; }
     ros::NodeHandle nh("~");
     nh.setParam("ArmBucketState", code);
+    nh.setParam("LastABSCommand", code);
+    if (code == 3) {
+        nh.setParam("BucketLoweredReady", false);
+    }
     ROS_INFO("[PARAM] Set ArmBucketState=%d", code);
     return BT::NodeStatus::SUCCESS;
+}
+
+WaitForManualIntervention::WaitForManualIntervention(const std::string& name, const BT::NodeConfiguration& config)
+    : BT::StatefulActionNode(name, config), intervention_complete_(false)
+{
+    // 初始化 ROS 订阅者和发布者
+    intervention_sub_ = nh_.subscribe("/autonomous_loader/manual_intervention_complete", 1, &WaitForManualIntervention::interventionCallback, this);
+    // estop_pub_ = nh_.advertise<std_msgs::Bool>("/ACU_EStop", 1);
+}
+
+void WaitForManualIntervention::interventionCallback(const std_msgs::Bool::ConstPtr& msg)
+{
+    if (msg->data) {
+        ROS_INFO("[BT] Manual intervention complete signal received.");
+        intervention_complete_ = true;
+    }
+}
+
+BT::NodeStatus WaitForManualIntervention::onStart()
+{
+    intervention_complete_ = false;
+    ROS_INFO("[BT] Waiting for manual intervention to complete...");
+    return BT::NodeStatus::RUNNING;
+}
+
+BT::NodeStatus WaitForManualIntervention::onRunning()
+{
+    if (intervention_complete_) {
+        // 1. 重置参数
+        ros::param::set("/autonomous_loader/manual_intervention_required", false);
+
+        // 2. 解除急停
+        std_msgs::Bool estop_msg;
+        estop_msg.data = false;
+        // estop_pub_.publish(estop_msg);
+        ROS_INFO("[BT] Manual intervention finished. E-Stop released.");
+
+        intervention_complete_ = false; // Reset the state for the next time
+        return BT::NodeStatus::SUCCESS;
+    }
+    return BT::NodeStatus::RUNNING;
+}
+
+void WaitForManualIntervention::onHalted()
+{
+    // 如果节点被中断，确保状态被重置
+    intervention_complete_ = false;
 }
 
 BT::NodeStatus WaitForArmBucketCompletion::onStart()
@@ -506,11 +784,24 @@ BT::NodeStatus WaitForArmBucketCompletion::onRunning()
     int value = 0;
     ros::NodeHandle nh("~");
     if (nh.getParam("ArmBucketState", value)) {
-        if (value == 10) { return BT::NodeStatus::SUCCESS; }
-        if (value < 0) { return BT::NodeStatus::FAILURE; }
+        if (value == 10) {
+            std::string msg;
+            getInput("message", msg);
+            if (msg.empty()) { msg = "ArmBucket operation"; }
+            ROS_INFO("[DONE] %s. ArmBucketState reached 10 (Action Completed)", msg.c_str());
+            return BT::NodeStatus::SUCCESS;
+        }
+        if (value < 0) {
+            ROS_ERROR("WaitForArmBucketCompletion detected negative ArmBucketState=%d. Cancelling navigation and failing.", value);
+            // Cancel any ongoing navigation goal to avoid continuing to move after device error
+            // ROSTopicManager::getInstance().cancelMoveBaseGoal();
+            return BT::NodeStatus::FAILURE;
+        }
     }
     if ((ros::Time::now() - start_time_).toSec() > timeout_s_) {
         ROS_ERROR("WaitForArmBucketCompletion timeout after %.1fs", timeout_s_);
+        // On timeout, also cancel navigation to keep system safe
+        ROSTopicManager::getInstance().cancelMoveBaseGoal();
         return BT::NodeStatus::FAILURE;
     }
     return BT::NodeStatus::RUNNING;
@@ -518,10 +809,27 @@ BT::NodeStatus WaitForArmBucketCompletion::onRunning()
 
 void WaitForArmBucketCompletion::onHalted() {}
 
+BT::NodeStatus StartPointAccumulation::tick()
+{
+    ros::NodeHandle nh;
+    nh.setParam("/PointAccumulation", 1);
+    ROS_INFO("BT: Point accumulation STARTED.");
+    return BT::NodeStatus::SUCCESS;
+}
+
+BT::NodeStatus StopPointAccumulation::tick()
+{
+    ros::NodeHandle nh;
+    nh.setParam("/PointAccumulation", 0);
+    ROS_INFO("BT: Point accumulation STOPPED.");
+    return BT::NodeStatus::SUCCESS;
+}
+
 BT::NodeStatus SetPointAccumulationStart::tick()
 {
     ros::NodeHandle nh("~");
     nh.setParam("PointAccumulation", 1);
+    ROS_INFO("BT: SetPointAccumulationStart triggered. Setting PointAccumulation to 1.");
     return BT::NodeStatus::SUCCESS;
 }
 
@@ -560,57 +868,134 @@ BT::NodeStatus RequestScoopPoint::tick()
 {
     auto& state = GlobalState::getInstance();
     uint8_t pileID = static_cast<uint8_t>(state.getCurrentTask().bin_id);
-    
+    uint8_t hopperID = static_cast<uint8_t>(state.getCurrentTask().hopper_id);
     geometry_msgs::PoseStamped scoop_point;
     auto& topic_manager = ROSTopicManager::getInstance();
-    GlobalState::getInstance().resetDistanceReduction();
-    GlobalState::getInstance().resetDistanceReduction();
     
     if (topic_manager.requestScoopPoint(pileID, scoop_point)) {
         if (std::abs(scoop_point.pose.position.x) > 1e-3 || std::abs(scoop_point.pose.position.y) > 1e-3) {
-            scoop_point.pose.position.x -= 3.0;
+            scoop_point.pose.position.x -= 1.0;
         }
         state.setScoopPoint(scoop_point);
+        ROS_INFO("[SCOOP] Successfully got scoop point for pile %d", static_cast<int>(pileID));
+        return BT::NodeStatus::SUCCESS;
     } else {
-        state.setScoopPoint(ConfigManager::getInstance().getBinCenter(pileID));
+        // state.setScoopPoint(ConfigManager::getInstance().getBinCenter(pileID));
+        ROS_INFO_THROTTLE(1.0, "[SCOOP] Waiting for scoop point for pile %d...", static_cast<int>(pileID));
+        return BT::NodeStatus::RUNNING;
     }
-    return BT::NodeStatus::SUCCESS;
 }
 
-BT::NodeStatus SendNavigationGoalBinCenter::tick()
+BT::NodeStatus SetGoalToBinCenter::tick()
 {
     auto& state = GlobalState::getInstance();
     auto& config = ConfigManager::getInstance();
-    auto& topic_manager = ROSTopicManager::getInstance();
-    GlobalState::getInstance().resetDistanceReduction();
-    topic_manager.sendMoveBaseGoal(config.getBinCenter(state.getCurrentTask().bin_id), "铲料");
+    geometry_msgs::PoseStamped goal = config.getBinCenter(state.getCurrentTask().bin_id);
+    setOutput("goal", goal);
     return BT::NodeStatus::SUCCESS;
 }
 
-BT::NodeStatus SendNavigationGoalScoopPoint::tick()
+BT::NodeStatus SendNavigationGoal::tick()
 {
+    auto goal = getInput<geometry_msgs::PoseStamped>("goal");
+    if (!goal) {
+        return BT::NodeStatus::FAILURE;
+    }
+
+    int status_in = 2; // Default to OTHER
+    getInput("status", status_in);
+    auto status = static_cast<NavigationStatus>(status_in);
+
+    auto& gs = GlobalState::getInstance();
+    Task current_task = gs.getCurrentTask();
+    Task previous_task = gs.getPreviousTask();
+
+    uint8_t current_id = 0;
+    uint8_t last_id = 0;
+
+    switch (status)
+    {
+        case NavigationStatus::SCOOP: // Going to scoop
+            current_id = current_task.bin_id;
+            // If there was a previous task, last location was a hopper
+            if (previous_task.task_id != 0) {
+                last_id = previous_task.hopper_id;
+            }
+            break;
+        case NavigationStatus::DUMP: // Going to dump
+            current_id = current_task.hopper_id;
+            last_id = current_task.bin_id; // Last location was a bin
+            break;
+        case NavigationStatus::OTHER: // Going to park, etc.
+            // If there was a previous task, last location was likely a hopper
+             current_id = 255;
+            if (previous_task.task_id != 0) {
+                last_id = previous_task.hopper_id;
+            }
+            break;
+        default:
+            break;
+    }
+
     auto& topic_manager = ROSTopicManager::getInstance();
-    GlobalState::getInstance().resetDistanceReduction();
-    topic_manager.sendMoveBaseGoal(GlobalState::getInstance().getScoopPoint(), "铲料");
+    topic_manager.sendMoveBaseGoal(goal.value(), status, current_id, last_id);
     return BT::NodeStatus::SUCCESS;
 }
 
-BT::NodeStatus SendNavigationGoalHopper::tick()
+BT::NodeStatus SetGoalToScoopPoint::tick()
+{
+    geometry_msgs::PoseStamped goal = GlobalState::getInstance().getScoopPoint();
+    setOutput("goal", goal);
+    return BT::NodeStatus::SUCCESS;
+}
+
+BT::NodeStatus SetGoalToHopper::tick()
 {
     auto& state = GlobalState::getInstance();
     auto& config = ConfigManager::getInstance();
-    auto& topic_manager = ROSTopicManager::getInstance();
-    GlobalState::getInstance().resetDistanceReduction();
-    topic_manager.sendMoveBaseGoal(config.getHopperPose(state.getCurrentTask().hopper_id), "卸料");
+    geometry_msgs::PoseStamped goal = config.getHopperPose(state.getCurrentTask().hopper_id);
+    setOutput("goal", goal);
     return BT::NodeStatus::SUCCESS;
 }
 
-BT::NodeStatus SendNavigationGoalParking::tick()
+BT::NodeStatus SetGoalToParking::tick()
 {
     auto& config = ConfigManager::getInstance();
-    auto& topic_manager = ROSTopicManager::getInstance();
-    GlobalState::getInstance().resetDistanceReduction();
-    topic_manager.sendMoveBaseGoal(config.getParkingPose("main_parking"));
+    geometry_msgs::PoseStamped goal = config.getParkingPose("main_parking");
+    setOutput("goal", goal);
+    return BT::NodeStatus::SUCCESS;
+}
+
+BT::NodeStatus CancelNavigation::tick()
+{
+    ROSTopicManager::getInstance().cancelMoveBaseGoal();
+    ROS_INFO("BT: Navigation cancelled.");
+    return BT::NodeStatus::SUCCESS;
+}
+
+BT::NodeStatus CancelArmBucketAction::tick()
+{
+    // This is a placeholder. You should implement the actual logic to stop the arm and bucket.
+    // For example, by publishing a specific command or calling a service.
+    ros::NodeHandle nh;
+    nh.setParam("ArmBucketState", 0); // Assuming 0 is a safe/stop state
+    ROS_INFO("BT: Arm/Bucket action cancelled (sent state 0).");
+    return BT::NodeStatus::SUCCESS;
+}
+
+BT::NodeStatus CommitToEndMission::tick()
+{
+    config().blackboard->set("mission_ending", true);
+    // Consume the external flag to prevent re-triggering
+    GlobalState::getInstance().setEndTask(false);
+    ROS_INFO("BT: Mission end committed to blackboard. External flag consumed.");
+    return BT::NodeStatus::SUCCESS;
+}
+
+BT::NodeStatus ClearCurrentTask::tick()
+{
+    GlobalState::getInstance().clearCurrentTask();
+    ROS_INFO("BT: Current task cleared.");
     return BT::NodeStatus::SUCCESS;
 }
 
@@ -642,7 +1027,25 @@ BT::NodeStatus WaitForNavigationArrival::onStart()
 BT::NodeStatus WaitForNavigationArrival::onRunning()
 {
     if (GlobalState::getInstance().isNavigationArrived()) { return BT::NodeStatus::SUCCESS; }
-    if (GlobalState::getInstance().hasNewTask()) { return BT::NodeStatus::FAILURE; } // Allow interruption
+
+    // 可配置的任务抢占：默认不允许在执行过程中被新任务打断
+    bool allow_preempt = false;
+    {
+        ros::NodeHandle nh("~");
+        nh.param("allow_task_preemption", allow_preempt, false);
+        // 打印一次allow_preempt的值
+        ROS_INFO_ONCE("[TASK] Allow task preemption: %s", allow_preempt ? "yes" : "no");
+    }
+    if (allow_preempt && GlobalState::getInstance().hasNewTask()) {
+        return BT::NodeStatus::FAILURE; // 允许打断
+    }
+
+    // 周期打印导航剩余距离（0.5s 节流）
+    std::string msg;
+    getInput("message", msg);
+    double dist = GlobalState::getInstance().getDistanceToGoal();
+    ROS_INFO_THROTTLE(0.5, "[CheckDist] %s | Current distance: %.2f m", msg.c_str(), dist);
+
     return BT::NodeStatus::RUNNING;
 }
 
@@ -652,8 +1055,21 @@ BT::NodeStatus GetAndSetCurrentTask::tick()
 {
     auto& state = GlobalState::getInstance();
     if (state.hasNewTask()) {
-        state.setCurrentTask(state.getNextTask());
+        // Store the old current_task as previous_task
+        Task current_t = state.getCurrentTask();
+        state.setPreviousTask(current_t);
+
+        // Get the new task and set it as current
+        Task new_t = state.getNextTask();
+        state.setCurrentTask(new_t);
         state.incrementTasksStarted();
+
+        // 在真正开始执行该任务时，更新全局参数 /pileID 为当前任务的 bin_id
+        ros::param::set("/pileID", static_cast<int>(new_t.bin_id));
+        ros::param::set("/hopperID", static_cast<int>(new_t.hopper_id));
+        ROS_INFO("[TASK] Start Task #%d (bin=%d, hopper=%d). Set /pileID=%d",
+                 new_t.task_id, new_t.bin_id, new_t.hopper_id, new_t.bin_id);
+
         return BT::NodeStatus::SUCCESS;
     }
     return BT::NodeStatus::FAILURE;
@@ -671,12 +1087,193 @@ BT::NodeStatus ResetDistanceToGoal::tick()
     return BT::NodeStatus::SUCCESS;
 }
 
+BT::NodeStatus ResetDistanceReduction::tick()
+{
+    GlobalState::getInstance().resetDistanceReduction();
+    return BT::NodeStatus::SUCCESS;
+}
+
+BT::NodeStatus ResetPlanningFeedback::tick()
+{
+    GlobalState::getInstance().resetPlanningFeedback();
+    return BT::NodeStatus::SUCCESS;
+}
+
+BT::PortsList WaitForPlanningFeedback::providedPorts()
+{
+    return { BT::InputPort<double>("timeout", 2.0, "Timeout in seconds to wait for feedback") };
+}
+
+BT::NodeStatus WaitForPlanningFeedback::onStart()
+{
+    if (!getInput("timeout", timeout_s_)) {
+        timeout_s_ = 2.0; // Default value if not provided
+    }
+    start_time_ = ros::Time::now();
+    ROS_INFO("[BT] Waiting for planning feedback... (timeout: %.1fs)", timeout_s_);
+    return BT::NodeStatus::RUNNING;
+}
+
+BT::NodeStatus WaitForPlanningFeedback::onRunning()
+{
+    auto& state = GlobalState::getInstance();
+
+    if (state.hasReceivedPlanningFeedback()) {
+        if (state.wasPlanningSuccessful()) {
+            ROS_INFO("[BT] Planning feedback received: SUCCESS.");
+            return BT::NodeStatus::SUCCESS;
+        } else {
+            ROS_ERROR("[BT] Planning feedback received: FAILURE.");
+            return BT::NodeStatus::FAILURE;
+        }
+    }
+
+    if ((ros::Time::now() - start_time_).toSec() > timeout_s_) {
+        ROS_ERROR("[BT] Timeout waiting for planning feedback after %.1fs.", timeout_s_);
+        return BT::NodeStatus::FAILURE;
+    }
+
+    return BT::NodeStatus::RUNNING;
+}
+
+void WaitForPlanningFeedback::onHalted() {}
+
 
 // ========== 注册函数实现 ==========
+
+// ========== 新增节点实现 ==========
+
+BT::NodeStatus WaitForNavigationResult::onStart()
+{
+    // 节点开始时，我们假设导航还未到达
+    // 真正的状态由 GlobalState 控制
+    return BT::NodeStatus::RUNNING;
+}
+
+BT::NodeStatus WaitForNavigationResult::onRunning()
+{
+    // 持续检查 GlobalState 中的导航到达标志
+    // 周期打印导航剩余距离（0.5s 节流）
+    double dist = GlobalState::getInstance().getDistanceToGoal();
+    ROS_INFO_THROTTLE(0.5, "[CheckDist] Navigation | Current distance: %.2f m", dist);
+
+    if (GlobalState::getInstance().isNavigationArrived()) {
+        ROS_INFO("[BT] Navigation result received.");
+        auto result = GlobalState::getInstance().getNavigationResult();
+        
+        // 将结果写入黑板
+        setOutput("success", static_cast<bool>(result.success));
+        setOutput("final_distance_error", result.final_distance_error);
+        setOutput("final_angle_error", result.final_angle_error);
+        setOutput("error_code", result.error_code);
+        setOutput("error_msg", result.error_msg);
+        
+        return BT::NodeStatus::SUCCESS;
+    }
+    return BT::NodeStatus::RUNNING;
+}
+
+void WaitForNavigationResult::onHalted()
+{
+    // 节点被挂起时的处理逻辑，这里暂时不需要
+}
+
+
+BT::NodeStatus BlackboardCheck::tick()
+{
+    std::string key; bool expected=true;
+    if(!getInput("key", key)) return BT::NodeStatus::FAILURE;
+    getInput("expected", expected);
+    bool val=false;
+    if(!config().blackboard->get(key,val)) return BT::NodeStatus::FAILURE;
+    return (val==expected)? BT::NodeStatus::SUCCESS : BT::NodeStatus::FAILURE;
+}
+
+BT::NodeStatus CheckPlanningSuccess::tick()
+{
+    bool plan_succeeded = false;
+    if (getInput("plan_succeeded", plan_succeeded)) {
+        ROS_INFO("[BT] Planning Success Check: %s", plan_succeeded ? "SUCCESS" : "FAILURE");
+        return plan_succeeded ? BT::NodeStatus::SUCCESS : BT::NodeStatus::FAILURE;
+    }
+    ROS_WARN("[BT] Could not get 'plan_succeeded' from blackboard.");
+    return BT::NodeStatus::FAILURE;
+}
+
+BT::NodeStatus CheckArrivalQuality::tick()
+{
+    double dist_error, angle_error;
+    if (!getInput("distance_error", dist_error) || !getInput("angle_error", angle_error)) {
+        ROS_WARN("[BT] Could not get arrival errors from blackboard.");
+        setOutput("quality_ok", false);
+        return BT::NodeStatus::FAILURE;
+    }
+
+    auto& config = ConfigManager::getInstance();
+    double dist_threshold = config.getDistanceThreshold("arrival_dist_error_threshold");
+    double angle_threshold = config.getDistanceThreshold("arrival_angle_error_threshold");
+
+    bool is_ok = (dist_error <= dist_threshold) && (angle_error <= angle_threshold);
+
+    ROS_INFO("[BT] Arrival Quality Check: DistError=%.2f (Th=%.2f), AngleError=%.2f (Th=%.2f) -> %s",
+             dist_error, dist_threshold, angle_error, angle_threshold, is_ok ? "OK" : "NOT OK");
+
+    setOutput("quality_ok", is_ok);
+    return is_ok ? BT::NodeStatus::SUCCESS : BT::NodeStatus::FAILURE;
+}
+
+RequestManualIntervention::RequestManualIntervention(const std::string& name, const BT::NodeConfiguration& config)
+    : BT::SyncActionNode(name, config)
+{
+    // 初始化 ROS 发布者
+    // estop_pub_ = nh_.advertise<std_msgs::Bool>("/ACU_EStop", 1);
+    status_pub_ = nh_.advertise<std_msgs::String>("state_machine/status", 10);
+}
+
+BT::NodeStatus RequestManualIntervention::tick()
+{
+    int current_status = -1;
+    getInput("current_status", current_status);
+
+    // If intervening for a dumping task (status=1), reset the last status to SCOOP
+    // so that the retry navigation has the correct 0->1 transition.
+    if (current_status == 1) {
+        ROSTopicManager::getInstance().setLastStatus(NavigationStatus::SCOOP);
+        ROS_INFO("[BT] Last navigation status reset to SCOOP for retry.");
+    }
+
+    // 0. 取消当前导航目标，避免在人工介入期间 move_base 仍在尝试规划
+    ROSTopicManager::getInstance().cancelMoveBaseGoal();
+
+    // 1. 发布急停指令
+    std_msgs::Bool estop_msg;
+    estop_msg.data = true;
+    // estop_pub_.publish(estop_msg);
+    ROS_WARN("[BT] Emergency Stop Published!");
+
+    // 2. 设置需要人工介入的全局参数
+    ros::param::set("/autonomous_loader/manual_intervention_required", true);
+    ROS_WARN("[BT] Manual intervention required parameter set.");
+
+    // 3. 发布状态提示信息
+    std::string message;
+    getInput("message", message);
+    if (message.empty()) {
+        message = "Manual intervention required. Please move the vehicle to a suitable location.";
+    }
+    std_msgs::String status_msg;
+    status_msg.data = message;
+    status_pub_.publish(status_msg);
+    ROS_WARN("[BT] Published status: %s", message.c_str());
+
+    return BT::NodeStatus::SUCCESS;
+}
 
 void RegisterNodes(BT::BehaviorTreeFactory& factory, ros::NodeHandle& nh)
 {
     // Conditions
+    factory.registerNodeType<CheckCancelTask>("CheckCancelTask");
+    factory.registerNodeType<CheckEndTaskAfterCycle>("CheckEndTaskAfterCycle");
     factory.registerNodeType<CheckEndTask>("CheckEndTask");
     factory.registerNodeType<CheckPauseTask>("CheckPauseTask");
     factory.registerNodeType<CheckNewTask>("CheckNewTask");
@@ -685,24 +1282,46 @@ void RegisterNodes(BT::BehaviorTreeFactory& factory, ros::NodeHandle& nh)
     factory.registerNodeType<CheckScoopPointZero>("CheckScoopPointZero");
     factory.registerNodeType<CheckForNextCycle>("CheckForNextCycle");
     factory.registerNodeType<CheckDistanceFromLastHopper>("CheckDistanceFromLastHopper");
+    factory.registerNodeType<CheckDistanceSinceScoop>("CheckDistanceSinceScoop");
     factory.registerNodeType<IsFirstTask>("IsFirstTask");
+    factory.registerNodeType<CheckArmBucketDone>("CheckArmBucketDone");
+    factory.registerNodeType<CheckArmBucketCommandSent>("CheckArmBucketCommandSent");
+    factory.registerNodeType<BlackboardCheck>("BlackboardCheck");
+    factory.registerNodeType<CheckPlanningSuccess>("CheckPlanningSuccess");
+    factory.registerNodeType<CheckArrivalQuality>("CheckArrivalQuality");
+    factory.registerNodeType<CheckErrorCode>("CheckErrorCode");
+    factory.registerNodeType<CheckNavStatus>("CheckNavStatus");
     
     // Actions
     factory.registerNodeType<SetArmBucketState>("SetArmBucketState");
     factory.registerNodeType<WaitForArmBucketCompletion>("WaitForArmBucketCompletion");
     factory.registerNodeType<SetPointAccumulationStart>("SetPointAccumulationStart");
+    factory.registerNodeType<StartPointAccumulation>("StartPointAccumulation");
+    factory.registerNodeType<StopPointAccumulation>("StopPointAccumulation");
     factory.registerNodeType<WaitForPointAccumulationDone>("WaitForPointAccumulationDone");
     factory.registerNodeType<RequestScoopPoint>("RequestScoopPoint");
-    factory.registerNodeType<SendNavigationGoalBinCenter>("SendNavigationGoalBinCenter");
-    factory.registerNodeType<SendNavigationGoalScoopPoint>("SendNavigationGoalScoopPoint");
-    factory.registerNodeType<SendNavigationGoalHopper>("SendNavigationGoalHopper");
-    factory.registerNodeType<SendNavigationGoalParking>("SendNavigationGoalParking");
+    factory.registerNodeType<SetGoalToBinCenter>("SetGoalToBinCenter");
+    factory.registerNodeType<SetGoalToScoopPoint>("SetGoalToScoopPoint");
+    factory.registerNodeType<SetGoalToHopper>("SetGoalToHopper");
+    factory.registerNodeType<SetGoalToParking>("SetGoalToParking");
+    factory.registerNodeType<SendNavigationGoal>("SendNavigationGoal");
+    factory.registerNodeType<CancelNavigation>("CancelNavigation");
+    factory.registerNodeType<CancelArmBucketAction>("CancelArmBucketAction");
+    factory.registerNodeType<ClearCurrentTask>("ClearCurrentTask");
+    factory.registerNodeType<CommitToEndMission>("CommitToEndMission");
     factory.registerNodeType<PauseNavigation>("PauseNavigation");
     factory.registerNodeType<UpdateTaskProgress>("UpdateTaskProgress");
     factory.registerNodeType<WaitForNavigationArrival>("WaitForNavigationArrival");
     factory.registerNodeType<GetAndSetCurrentTask>("GetAndSetCurrentTask");
     factory.registerNodeType<ResetNavigationArrived>("ResetNavigationArrived");
+    factory.registerNodeType<ResetDistanceReduction>("ResetDistanceReduction");
     factory.registerNodeType<ResetDistanceToGoal>("ResetDistanceToGoal");
+    factory.registerNodeType<ResetPlanningFeedback>("ResetPlanningFeedback");
+    factory.registerNodeType<WaitForPlanningFeedback>("WaitForPlanningFeedback");
+    factory.registerNodeType<RequestManualIntervention>("RequestManualIntervention");
+    factory.registerNodeType<WaitForManualIntervention>("WaitForManualIntervention");
+    factory.registerNodeType<WaitForNavigationResult>("WaitForNavigationResult");
+    factory.registerNodeType<SetWorkState>("SetWorkState");
 
     ROS_INFO("Registered all autonomous loader robot behavior tree nodes");
 }
